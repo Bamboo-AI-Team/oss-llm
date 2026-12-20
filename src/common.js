@@ -63,10 +63,10 @@ const main=$('#main'),panel=$('#panel')
 let notice
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(notice);notice=setTimeout(()=>t.classList.remove('on'),2600)}
 document.documentElement.dataset.theme=storage('theme')||'light'
-const navs={home:'模型总览',rank:'智能榜单',arch:'架构图谱',log:'更新日志'}
+const navs={home:'模型总览',evolution:'模型演化',rank:'智能榜单',arch:'架构图谱',log:'更新日志'}
 function header(page){
  $('nav').innerHTML=Object.entries(navs).map(([p,t])=>`<a href="#${p}" ${page===p?'aria-current="page"':''}>${t}</a>`).join('')
  $('#tools').innerHTML=`<a class="fresh" href="#log">${ic('clock',16)}更新于 ${date(updated)}</a><button class="icon theme" data-action="theme" aria-label="切换明暗主题">${ic(document.documentElement.dataset.theme==='light'?'moon':'sun',20)}</button>`
- $('#footer').innerHTML=`<span>OpenAtlas <b>·</b> ${models.length} 个开放权重模型</span><div class="credit" lang="en">Published by <a href="https://zhuyue.io/" target="_blank" rel="noopener noreferrer">Zhuyue AI</a></div><span><a href="#log">更新记录</a><button data-action="method">数据口径与来源</button></span>`
+ $('#footer').innerHTML=`<span>OpenAtlas <b>·</b> ${models.length} 个开放权重模型</span><div class="credit" lang="en">Published by <a href="https://zhuyue.io/" target="_blank" rel="noopener noreferrer">Zhuyue AI</a> · <a href="https://github.com/Bamboo-AI-Team/oss-llm" target="_blank" rel="noopener noreferrer">GitHub</a></div><span><a href="#log">更新记录</a><button data-action="method">数据口径与来源</button></span>`
 }
 

@@ -22,7 +22,7 @@ writeFileSync('docs/openatlas.svg',shell('OpenAtlas · Open-weight LLMs for infe
 <g clip-path="url(#rounded)">
 <rect width="1200" height="354" fill="url(#bg)"/>
 <rect width="1200" height="354" fill="url(#dots)"/>
-${hero}
+${hero.replace(/[ \t]+$/gm,"")}
 <rect x="510" width="202" height="354" fill="url(#shade)"/>
 <g transform="translate(62 50)">${logo}</g>
 <text x="110" y="76" font-weight="600" font-size="18" letter-spacing="3.2" fill="#bcd8ff">ZHUYUE AI</text>
@@ -46,3 +46,27 @@ writeFileSync('docs/dsa.svg',shell('DeepSeek Sparse Attention, illustrated with 
 <text x="30" y="52" font-size="30" font-weight="700" fill="#142752">DeepSeek Sparse Attention</text>
 <text x="1167" y="50" text-anchor="end" font-size="19" fill="#466188">Illustration · 12 positions · k = 4</text>
 ${dsa}`))
+
+// Export the actual country layout. Omit browser controls from the static README.
+const data = JSON.parse(readFileSync('src/data.json','utf8'))
+const charts = ['land','plots'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
+const { mapPlot, atlasScale } = runInNewContext(charts+'\n;({mapPlot,atlasScale})', {
+  models:data.models, pretty:m=>m.name,
+  score:m=>data.aa.models.find(a=>a.id===m.id),
+  safe:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),
+  params:n=>n>=1000?n/1000+'T':n+'B'
+})
+const world = mapPlot(data.models,'total')
+  .replace(/ (?:data-(?:at|id)|tabindex|role|aria-label|aria-hidden)="[^"]*"/g,'')
+  .replace('<svg ', '<svg x="0" y="0" width="1200" height="502" ')
+const legend = [...atlasScale,[0,'No score','#8192ac']].map(([,label,ink],i)=>
+  `<g transform="translate(${252+i*148} 534)"><circle r="8" fill="${ink}"/><text x="16" y="6" fill="#d2e4ff" font-size="18">${label.replace('<','&lt;')}</text></g>`
+).join('')
+writeFileSync('docs/evolution.svg',shell('OpenAtlas · Model releases by country, bubble area by total parameters, color by Intelligence Index',570,`
+<defs><clipPath id="map-frame"><rect width="1200" height="570" rx="22"/></clipPath></defs>
+<g clip-path="url(#map-frame)">
+  <rect width="1200" height="570" fill="#06122a"/>
+  ${world}
+  <text x="40" y="541" fill="white" font-weight="600" font-size="20">AA Index v${data.aa.version}</text>
+  ${legend}
+</g>`))

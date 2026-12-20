@@ -1,6 +1,6 @@
 function home(){
  main.innerHTML=`<section class="hero" aria-label="本周焦点" aria-roledescription="轮播">${hero()}</section>
- <section class="catalogue"><div class="toolbar"><h2>模型库 <span id="count"></span></h2>
+ <section class="catalogue"><div class="toolbar"><div class="at-library"><h2>模型库 <span id="count"></span></h2><a href="#evolution/map" class="at-invite">${ic("play",14)} 演化地图</a></div>
  <div class="controls"><label class="search">${ic('search')}<input type="search" placeholder="搜索模型、机构、架构" value="${safe(query)}" aria-label="搜索模型、机构、架构"><kbd>/</kbd></label>
  <button class="btn" id="filter" aria-label="筛选模型" data-action="filter">${ic('filter')}筛选</button>
  <label class="select">${ic('sort')}<select id="sort" aria-label="模型排序">${opt({date:'最新发布',score:'智能指数',downloads:'下载量',likes:'点赞数',total:'总参数量',active:'激活量从小到大',context:'上下文长度'},sortBy)}</select>${ic('down',15)}</label>
@@ -21,7 +21,6 @@ function matches(){
  }).sort((a,b)=>(sortBy==='score'?(score(b)?.score??-1)-(score(a)?.score??-1):sortBy==='date'?0:sortBy==='active'?(a.active??Infinity)-(b.active??Infinity):b[sortBy]-a[sortBy])||b.date.localeCompare(a.date))
 }
 const pretty=m=>m.name.replace(/ 1214$| Preview$/,'')
-const tags=m=>`<div class="tags"><span class="tag type">${safe(m.type)}</span>${m.highlight.split(' + ').map(t=>`<span class="tag">${safe(t)}</span>`).join('')}</div>`
 const meta=m=>`<div class="meta"><span>${safe(m.org)}</span><b>·</b><span>${flag(m.country)}</span><b>·</b><time>${date(m.date)}</time></div>`
 const identity=m=>`<div class="identity">${logo(m,39)}<div><h3>${safe(pretty(m))}</h3>${meta(m)}</div></div>`
 const compareBtn=m=>`<button data-compare="${m.id}" aria-pressed="${compare.includes(m.id)}" class="addcompare">${compare.includes(m.id)?ic('check',15)+'已加入':ic('plus',15)+'对比'}</button>`
@@ -77,8 +76,9 @@ function recalc(){
 function modelPage(m){
  const b=score(m)
  main.innerHTML=homeCrumb(m.name)+`<section class="cardbox profile"><div class="row"><div class="identity">${logo(m,56)}<div><h1>${safe(m.name)}</h1>${meta(m)}</div></div><div class="actions">${saveBtn(m)}${compareBtn(m)}${ext('https://huggingface.co/'+m.hf,'Hugging Face','btn primary')}</div></div>
- <p>${safe(m.summary)}</p>${tags(m)}
+ <p>${safe(m.summary)}</p>${tags(m,true)}
  <div class="nums">${val(m.checkpoint?'主干参数':'总参数',params(m.total))}${val(m.prefill?'激活 · 预填充 / 解码':'激活参数',(m.prefill?params(m.prefill)+' / ':'')+params(m.active))}${val('上下文',ctx(m.context))}${val('智能指数',b?.score??'—','blue')}${val('近 30 天下载',compact(m.downloads))}${val('HF 点赞',compact(m.likes))}</div></section>
+ ${stackBoard(m)}
  <div class="detailgrid"><div class="col">
  <section class="cardbox module"><h3>${ic('layers',20)}${safe(m.highlight)}</h3><p>${inlineMath(m.mechanism)}</p>
  ${composition(m)}<div class="pipeline" role="button" tabindex="0" aria-label="播放模型架构" data-view="pipeline"><span>输入<br><b>${m.hidden?safe(m.hidden)+' 维':'独立上下文'}</b></span>${ic('next')}<span>序列混合<br><b>${inlineMath(m.attention)}</b></span>${ic('next')}<span>${m.type==='MoE'?'专家路由':'前馈网络'}<br><b>${m.type==='MoE'?safe(m.topk)+' / '+safe(m.experts):'Dense'}</b></span></div><p class="note"><button class="playflow" data-view="pipeline">${ic("play",16)} 播放模型架构</button>　点开下方机制查看读写路径和复杂度。</p><div class="linkset">${archLinks(m)}</div></section>
@@ -91,6 +91,7 @@ function modelPage(m){
  <section class="cardbox module"><h3>${ic('book',20)}原始资料</h3><div class="linkset">${m.sources.map(s=>ext(s.url,s.label,'chiplink')).join('')}</div><p class="note">Hugging Face 热度采集于 ${date(m.popDate)}，${ext(m.popSource||'https://huggingface.co/'+m.hf,m.hf)}。近 30 天下载 ${fmt(m.downloads)} 次，${m.likesRounded?'约 ':''}${fmt(m.likes)} 个赞。</p></section></div>
  <aside class="col">${specList(m,1)}${specList(m,0)}<div class="cardbox module"><h3>相关模型</h3>${models.filter(o=>o.id!==m.id).sort((x,y)=>similar(m,y)-similar(m,x)).slice(0,3).map(o=>`<a class="related" href="#model/${o.id}">${logo(o,24)}${safe(o.name)}</a>`).join('')}</div></aside></div>`
  recalc()
+ selectLayer(m,0)
 }
 function similar(m,o){return (o.org===m.org?4:0)+o.arch.filter(i=>m.arch.includes(i)).length+(score(o)?.score||0)/100}
 function tray(){
@@ -101,7 +102,7 @@ function comparePage(){
  main.innerHTML=homeCrumb('参数对比')+`<div class="toolbar"><h2>模型对比</h2><button class="btn" data-action="clearCompare">清空对比</button></div>
  <div class="picker">${ms.map(m=>`<button class="btn" data-compare="${m.id}">${logo(m,20)}${safe(pretty(m))}${ic('x',16)}</button>`).join('')}${ms.length<4?`<label class="select">${ic('plus')}<select id="pick" aria-label="添加模型">${opt({'':'添加模型',...Object.fromEntries(models.filter(m=>!compare.includes(m.id)).map(m=>[m.id,m.name]))},'')}</select>${ic('down',15)}</label>`:''}</div>
  ${ms.length<2?`<div class="empty">${ic('compare',30)}<h3>请选择 2 至 4 个模型</h3><a class="btn" href="#home">浏览模型库</a></div>`:
- `<div class="cardbox tablebox comparison"><table><thead><tr><th>规格</th>${ms.map(m=>`<th><a href="#model/${m.id}">${logo(m,25)}${safe(m.name)}</a></th>`).join('')}</tr></thead>
+ `${shortlistPlots(ms)}<div class="cardbox tablebox comparison"><table><thead><tr><th>规格</th>${ms.map(m=>`<th><a href="#model/${m.id}">${logo(m,25)}${safe(m.name)}</a></th>`).join('')}</tr></thead>
  <tbody>${[specs[2],specs[0],specs[1],['工程关注点',[['架构亮点',m=>m.summary],['推理',m=>m.inference],['训练',m=>m.training]]]].map(([head,lines])=>`<tr class="section"><td colspan="${ms.length+1}">${safe(head)}</td></tr>${lines.filter(([,fn])=>ms.some(m=>fn(m)!=null)).map(([k,fn])=>`<tr><td>${safe(k)}</td>${ms.map(m=>`<td>${inlineMath(fn(m))}</td>`).join('')}</tr>`).join('')}`).join('')}</tbody></table></div><p class="note">同版综合分限已核实的权重与评测配置。横向滑动查看全部模型。</p>`}`
 }
 

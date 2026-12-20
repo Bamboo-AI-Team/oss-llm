@@ -7,6 +7,7 @@ function current(){
  return {name:name||'home',id}
 }
 function route(){
+ atlasTimer()
  if(viewer.open)viewer.close();if(panel.open)panel.close()
  const {name,id}=current()
  const pg=navs[name]?name:'home'
@@ -17,6 +18,7 @@ function route(){
  else if(name==='compare')comparePage()
  else if(name==='rank')ranks()
  else if(name==='arch')architecture(getA(id)||arch[0])
+ else if(name==='evolution')evolutionPage(id)
  else if(name==='log')logPage()
  else home()
  tray()

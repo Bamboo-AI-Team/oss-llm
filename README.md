@@ -13,6 +13,19 @@
 
 The **20 December 2026** release includes **32 model cards**, **15 architecture walkthroughs** and **18 evaluations** from Artificial Analysis Intelligence Index v5.1. [See what changed →](https://oss-llm.zhuyue.io/#log)
 
+## Watch the catalog grow
+
+[![World map of open-weight models grouped by country. Each circle represents a checkpoint. Area shows total parameters and color shows the current Intelligence Index.](docs/evolution.svg)](https://oss-llm.zhuyue.io/#evolution/map)
+
+[Play the release timeline](https://oss-llm.zhuyue.io/#evolution/map) or scrub to a specific date. The map covers the checkpoints in this catalog. Colors use a single evaluation snapshot across the entire replay. Gray means no matching score.
+
+| View | What to look for |
+| --- | --- |
+| [Parameter bubbles](https://oss-llm.zhuyue.io/#evolution/size) | Toggle total and per-token active parameters. The area of each circle scales linearly with the selected count. |
+| [Specification bars](https://oss-llm.zhuyue.io/#evolution/bars) | Compare context windows, total weights, active weights and layer counts. Submodules are labeled separately when the counting conventions differ. |
+| [Architecture matrix](https://oss-llm.zhuyue.io/#evolution/links) | Select KDA and DSA together. Pick any matching row to find neighbors by Jaccard overlap of their architecture tags. |
+| [Layer inspector](https://oss-llm.zhuyue.io/#model/kimi-k31-pro) | Select layers 91, 92 and 93 or use the arrow keys. See why the last two layers are both Gated DSA. Open a mechanism tag to play its diagram. |
+
 ## Start with an engineering question
 
 | Question | Try this |

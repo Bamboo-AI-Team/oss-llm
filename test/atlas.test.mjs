@@ -10,7 +10,7 @@ const data=JSON.parse($('#atlas-data').textContent)
 const location={hash:''}, localStorage=new Map()
 $('#panel').showModal=function(){this.open=true}
 $('#panel').close=function(){this.open=false}
-const env={document, window:{addEventListener(){},scrollTo(){},innerWidth:1440},performance,scrollY:0, location,history:{},localStorage:{getItem:k=>localStorage.get(k),setItem:(k,v)=>localStorage.set(k,v)},setTimeout(fn,time){env.timer=fn},clearTimeout(){env.timer=null},console}
+const env={document, window:{addEventListener(){},scrollTo(){},innerWidth:1440},performance,scrollY:0, location,history:{},localStorage:{getItem:k=>localStorage.get(k),setItem:(k,v)=>localStorage.set(k,v)},setTimeout(fn,time){env.timer=fn;return fn},clearTimeout(id){if(id===env.timer)env.timer=null},console}
 Object.defineProperty(document,'compatMode',{value:'CSS1Compat'})
 const context=vm.createContext(env)
 const run=t=>vm.runInContext(t,context)
@@ -21,7 +21,7 @@ v.showModal=function(){this.open=true}
 v.close=function(){this.open=false;v.dispatchEvent(new window.Event('close'))}
 
 const route=hash=>{location.hash=hash;run('route()')}
-const click=selector=>{let el=$(selector);assert(el,selector);el.click()}
+const click=selector=>{let el=$(selector);assert(el,selector);if(el.click)el.click();else el.dispatchEvent(new window.Event('click',{bubbles:true}))}
 const check=()=>{assert(!/undefined|NaN|\[object Object\]/.test($('#main').textContent),location.hash);for(const a of all('a[href]')){let link=a.getAttribute('href');assert(/^(https:\/\/|#)/.test(link),link);if(link.startsWith('#model/'))assert(data.models.some(m=>link==='#model/'+m.id),link);if(link.startsWith('#arch/'))assert(data.arch.some(m=>link==='#arch/'+m.id),link)}}
 check()
 assert.equal(all('.card').length,data.models.length)
@@ -119,3 +119,84 @@ for(const sel of ['.rankbar','.taskrow','.rankscore']){
 }
 console.log('Pinch, pan, zoom, carousel wrap, sorting, publisher, charts and all model players passed')
 
+
+// Each current checkpoint has an order and matching mechanism links.
+for(const m of data.models){
+  route('#model/'+m.id)
+  const cells=all('[data-level]')
+  if(!m.stack){assert(!cells.length);continue}
+  assert.equal(cells.length,parseInt(m.layers,10))
+  for(const id of m.arch)assert($('.profile .tags a[href="#arch/'+id+'"]'),m.id+' '+id)
+  for(const i of new Set([...m.stack.order])){
+    click('[data-level="'+m.stack.order.indexOf(i)+'"]')
+    assert($('#layer-title').textContent.includes(m.stack.kinds[+i][0]))
+    if(m.stack.kinds[+i][1]){
+      click('[data-demo]')
+      assert(v.open)
+      click('[data-tool=close]')
+    }
+  }
+}
+route('#model/kimi-k31-pro')
+assert.equal(all('.stack-grid button').length,93)
+assert.equal(all('.stack-legend a').length,2)
+assert.equal($('.profile .tags a[href="#arch/kda"]').textContent,'KDA')
+for(const n of [4,8,92,93]){
+  click('[data-level="'+(n-1)+'"]')
+  assert($('#layer-title').textContent.includes('Gated DSA'))
+}
+click('[data-jump="1"]')
+assert($('#layer-title').textContent.includes('第 1 层 · KDA'))
+route('#evolution/map');check()
+const spots=()=>all('.at-scene .at-dot')
+const numVisible=()=>all('.at-list button').length
+const use=(op,id)=>click('[data-at="'+op+'"][data-id="'+id+'"]')
+assert.equal(spots().length,data.models.filter(m=>m.total!=null).length)
+assert.equal(numVisible(),data.models.length)
+for(const k of ['active','total']){
+  for(const c of Object.keys(run('atlasCenters'))){
+    const points=run(`countryPack(models.filter(m=>m.country==='${c}'),'${k}',47)`)
+    for(const p of points)for(const q of points){
+      if(p===q)continue
+      assert(Math.hypot(p.x-q.x,p.y-q.y)>p.r+q.r)
+      assert(Math.abs((p.r/q.r)**2-p.m[k]/q.m[k])<1e-7)
+    }
+  }
+}
+changeRange('#at-range',$('#at-range').getAttribute('min'))
+assert.equal(numVisible(),data.models.filter(m=>m.date===run('evolutionDays[0]')).length)
+click('[data-at=play]');assert(run('evo.timer!=null'))
+env.timer()
+assert.equal(run('isoDay(evo.day)'),run('evolutionDays[1]'))
+click('[data-at=play]');assert(run('evo.timer==null'))
+click('[data-at=latest]')
+use('region','CN')
+assert.equal(numVisible(),data.models.filter(m=>m.country==='CN').length)
+use('region','')
+use('radius','active')
+assert.equal(spots().length,data.models.filter(m=>m.active!=null).length)
+click('[data-at=expand]');assert.equal(run('frames.length'),new Set(data.models.map(m=>m.date)).size)
+click('[data-tool=close]')
+route('#evolution/size');check()
+use('radius','total')
+use('pick','kimi-k31-pro');assert($('#at-focus').textContent.includes('Kimi K3.1 Pro'))
+route('#evolution/bars');check()
+for(const key of ['context','total','active','layers']){
+  use('metric',key)
+  assert.equal(all('.at-bar').length,data.models.length)
+  assert.equal(all('.at-bar .na').length,data.models.filter(m=>!Number.isFinite(m[key])).length)
+  assert.equal($('.at-bar i b').style.width,'100%')
+}
+route('#evolution/links');check()
+for(const code of ['kda','dsa'])use('tag',code)
+assert.equal(all('.at-matrix tbody tr').length,data.models.filter(m=>m.arch.includes('kda')&&m.arch.includes('dsa')).length)
+use('pick','kimi-k31-pro')
+assert($('.at-simhead a').textContent.includes('Kimi K3.1 Pro'))
+click('[data-at=clear-tags]');use('tag','msa')
+assert.equal(all('.at-matrix tbody tr').length,data.models.filter(m=>m.arch.includes('msa')).length)
+route('#home')
+for(const m of data.models.slice(0,3))click('[data-compare="'+m.id+'"]')
+route('#compare')
+assert.equal(all('.at-short .at-bars').length,4)
+assert.equal(all('.at-short .at-bar').length,12)
+console.log('Verified maps, dates, comparisons, architecture matrix and layer diagrams')

@@ -29,6 +29,31 @@
   "history": [
     {
       "date": "2026-12-20",
+      "title": "新增发布地图、参数对比和模型层序图",
+      "items": [
+        {
+          "text": "按发布日回放各国模型。气泡面积编码总参数或激活参数，颜色取当前同版智能指数。可切换到指标柱状图和架构共现矩阵。",
+          "url": "https://github.com/Bamboo-AI-Team/oss-llm/blob/main/src/plots.js"
+        },
+        {
+          "text": "对照逐层配置绘制主干。Kimi K3.1 Pro 最后两层连续使用 Gated DSA。",
+          "id": "kimi-k31-pro",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/config.json"
+        },
+        {
+          "text": "核对 MiniMax M3 的稀疏注意力开关，区分前三层全局注意力和后 57 层 MSA。",
+          "id": "minimax-m3",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/config.json"
+        },
+        {
+          "text": "依据 Hydra 自身的权重配置补录 45 层主干和注意力排列。保留已验证上下文和激活量的缺失值。",
+          "id": "hydra-1-flash",
+          "url": "https://huggingface.co/perplexity-ai/hydra-1-flash/blob/main/config.json"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
       "title": "新增两种部署场景，复核 32 个原始仓库",
       "items": [
         {
@@ -243,7 +268,25 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro"
+      "popSource": "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro",
+      "stack": {
+        "order": "000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100011",
+        "kinds": [
+          [
+            "KDA",
+            "kda"
+          ],
+          [
+            "Gated DSA",
+            "dsa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/config.json",
+        "field": "linear_attn_config · dsa_config",
+        "caption": "每 4 层末尾用一次 Gated DSA，第 92、93 层连续使用。",
+        "ffn": "DMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "id": "kimi-k3",
@@ -347,7 +390,25 @@
         ]
       ],
       "likesRounded": true,
-      "popSource": "https://huggingface.co/moonshotai/Kimi-K3"
+      "popSource": "https://huggingface.co/moonshotai/Kimi-K3",
+      "stack": {
+        "order": "000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100011",
+        "kinds": [
+          [
+            "KDA",
+            "kda"
+          ],
+          [
+            "Gated MLA",
+            "mla"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/moonshotai/Kimi-K3/blob/main/config.json",
+        "field": "linear_attn_config",
+        "caption": "每 4 层末尾用一次 Gated MLA，第 92、93 层连续使用。",
+        "ffn": "DMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "id": "kimi-linear",
@@ -451,7 +512,25 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct"
+      "popSource": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct",
+      "stack": {
+        "order": "000100010001000100010001001",
+        "kinds": [
+          [
+            "KDA",
+            "kda"
+          ],
+          [
+            "MLA",
+            "mla"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/blob/main/config.json",
+        "field": "linear_attn_config",
+        "caption": "每 4 层末尾接入 MLA，最后一组为 2 层 KDA 和 1 层 MLA。",
+        "ffn": "DMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "id": "deepseek-v41-flash",
@@ -550,7 +629,24 @@
       ],
       "mixUnit": "主干模块",
       "likesRounded": true,
-      "popSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      "popSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "stack": {
+        "order": "0000000000000000000011111111111111111111",
+        "kinds": [
+          [
+            "因果编码器",
+            "csa2"
+          ],
+          [
+            "解码器",
+            "csa2"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/config.json",
+        "field": "compress_ratios · kv_source_layer_ids",
+        "caption": "前 20 层生成可复用的上下文，后 20 层按需解码。下图按编码和解码阶段分色。"
+      }
     },
     {
       "id": "deepseek-v4-pro",
@@ -641,7 +737,24 @@
         "moe"
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+      "popSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+      "stack": {
+        "order": "0010101010101010101010101010101010101010101010101010101010101",
+        "kinds": [
+          [
+            "HCA",
+            "csa"
+          ],
+          [
+            "CSA",
+            "csa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/blob/main/config.json",
+        "field": "compress_ratios",
+        "caption": "前两层使用 HCA，之后交替使用 CSA 和 HCA。两类层都保留局部滑窗。"
+      }
     },
     {
       "id": "deepseek-v32",
@@ -737,7 +850,21 @@
       ],
       "checkpoint": 685,
       "likesRounded": true,
-      "popSource": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2"
+      "popSource": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+      "stack": {
+        "order": "0000000000000000000000000000000000000000000000000000000000000",
+        "kinds": [
+          [
+            "DSA + MLA",
+            "dsa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/blob/main/config.json",
+        "field": "num_hidden_layers · index_topk",
+        "caption": "DSA 选择历史位置，MLA 压缩缓存。两种机制在同一层协作。",
+        "ffn": "DDDMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "country": "CN",
@@ -835,7 +962,24 @@
       "indexTopK": "512 组 × 4",
       "vocab": "248,320（补齐后）",
       "likesRounded": false,
-      "popSource": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B"
+      "popSource": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
+      "stack": {
+        "order": "0001000100010001000100010001000100010001",
+        "kinds": [
+          [
+            "Gated DeltaNet",
+            "gdn"
+          ],
+          [
+            "QSA",
+            "qsa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/config.json",
+        "field": "layer_types · full_attention_interval",
+        "caption": "每 4 层中，前三层递推更新状态，第四层回看历史。"
+      }
     },
     {
       "country": "CN",
@@ -917,7 +1061,24 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B"
+      "popSource": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B",
+      "stack": {
+        "order": "0001000100010001000100010001000100010001000100010001000100010001",
+        "kinds": [
+          [
+            "Gated DeltaNet",
+            "gdn"
+          ],
+          [
+            "GQA",
+            "gqa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json",
+        "field": "layer_types · full_attention_interval",
+        "caption": "每 4 层中，前三层递推更新状态，第四层回看历史。"
+      }
     },
     {
       "country": "CN",
@@ -1000,7 +1161,25 @@
       "checkpoint": 753,
       "indexTopK": 2048,
       "likesRounded": true,
-      "popSource": "https://huggingface.co/zai-org/GLM-5.3"
+      "popSource": "https://huggingface.co/zai-org/GLM-5.3",
+      "stack": {
+        "order": "000111011101110111011101110111011101110111011101110111011101110111011101110111",
+        "kinds": [
+          [
+            "独立索引",
+            "dsa"
+          ],
+          [
+            "复用索引",
+            "dsa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/zai-org/GLM-5.3/blob/main/config.json",
+        "field": "indexer_types",
+        "caption": "主干均使用稀疏注意力，颜色区分索引重算和跨层复用。",
+        "ffn": "DDDMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "country": "CN",
@@ -1088,7 +1267,25 @@
         ]
       ],
       "likesRounded": true,
-      "popSource": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+      "popSource": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+      "stack": {
+        "order": "000100010001000100010001000100010001000100010",
+        "kinds": [
+          [
+            "KDA",
+            "kda"
+          ],
+          [
+            "DSA",
+            "dsa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/config.json",
+        "field": "layer_types · linear_attn_config",
+        "caption": "每 3 层 KDA 接 1 层 DSA，完成 11 组后再以 1 层 KDA 收尾。",
+        "ffn": "DDDMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "country": "CN",
@@ -1168,7 +1365,25 @@
         "moe"
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
+      "popSource": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+      "stack": {
+        "order": "111111111111111111111111111111111111111111111111111111111111",
+        "kinds": [
+          [
+            "全局 GQA",
+            "gqa"
+          ],
+          [
+            "MSA",
+            "msa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/blob/main/config.json",
+        "field": "sparse_attention_config.sparse_attention_freq",
+        "caption": "全部 60 层均采用 MSA，前三层仍使用稠密前馈。",
+        "ffn": "DDDMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "country": "CN",
@@ -1259,7 +1474,25 @@
         ]
       ],
       "likesRounded": true,
-      "popSource": "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+      "popSource": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "stack": {
+        "order": "000111111111111111111111111111111111111111111111111111111111",
+        "kinds": [
+          [
+            "全局 GQA",
+            "gqa"
+          ],
+          [
+            "MSA",
+            "msa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/config.json",
+        "field": "sparse_attention_config.sparse_attention_freq",
+        "caption": "前 3 层使用全局注意力，第 4 层开始连续使用 57 层 MSA。",
+        "ffn": "DDDMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "country": "CN",
@@ -1346,7 +1579,25 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+      "popSource": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+      "stack": {
+        "order": "0111111011111110111111101111111011111110111111101111111011111101111110",
+        "kinds": [
+          [
+            "全局 GQA",
+            "gqa"
+          ],
+          [
+            "SWA",
+            "swa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/config.json",
+        "field": "hybrid_layer_pattern",
+        "caption": "首尾均为全局层，中间大多每 7 个局部窗口层插入一个全局层。",
+        "ffn": "DMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "org": "Mistral AI",
@@ -1433,7 +1684,32 @@
       ],
       "indexTopK": 2048,
       "likesRounded": false,
-      "popSource": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+      "popSource": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "stack": {
+        "order": "03030120202012020201202020120202012020201202020120202020120202012020201202020120202012020303",
+        "kinds": [
+          [
+            "GDP",
+            "gdp"
+          ],
+          [
+            "DSA",
+            "dsa"
+          ],
+          [
+            "MoE",
+            "moe"
+          ],
+          [
+            "Dense",
+            ""
+          ]
+        ],
+        "unit": "子层",
+        "source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/params.json",
+        "field": "hybrid_layer_pattern",
+        "caption": "按配置的执行顺序展开。序列混合与前馈在这里分开计数。"
+      }
     },
     {
       "org": "Mistral AI",
@@ -1520,7 +1796,32 @@
       ],
       "indexTopK": 2048,
       "likesRounded": true,
-      "popSource": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      "popSource": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "stack": {
+        "order": "030301202020120202020120202020120202020120202020120202020120202012020303",
+        "kinds": [
+          [
+            "GDP",
+            "gdp"
+          ],
+          [
+            "DSA",
+            "dsa"
+          ],
+          [
+            "MoE",
+            "moe"
+          ],
+          [
+            "Dense",
+            ""
+          ]
+        ],
+        "unit": "子层",
+        "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/params.json",
+        "field": "hybrid_layer_pattern",
+        "caption": "按配置的执行顺序展开。序列混合与前馈在这里分开计数。"
+      }
     },
     {
       "id": "hy4",
@@ -1602,7 +1903,25 @@
       "checkpoint": 774.5,
       "indexTopK": 2048,
       "likesRounded": false,
-      "popSource": "https://huggingface.co/tencent/Hy4"
+      "popSource": "https://huggingface.co/tencent/Hy4",
+      "stack": {
+        "order": "001110111011101110111011101110111011101110111011101110111011101110111011101110",
+        "kinds": [
+          [
+            "独立索引",
+            "dsa"
+          ],
+          [
+            "复用索引",
+            "dsa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/tencent/Hy4/blob/main/config.json",
+        "field": "indexer_types",
+        "caption": "主干均使用稀疏注意力，颜色区分索引重算和跨层复用。",
+        "ffn": "DMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "id": "ling-3-2-flash",
@@ -1666,6 +1985,10 @@
         {
           "label": "SGLang 部署指南",
           "url": "https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.2-flash"
+        },
+        {
+          "label": "混合层选择逻辑",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/blob/main/modeling_bailing_moe_v3_vl.py#L1372"
         }
       ],
       "arch": [
@@ -1684,7 +2007,25 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/inclusionAI/Ling-3.2-flash"
+      "popSource": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      "stack": {
+        "order": "000000010000000100000001000000010000000100000001000000010000000100000001",
+        "kinds": [
+          [
+            "KDA",
+            "kda"
+          ],
+          [
+            "Gated MLA",
+            "mla"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/inclusionAI/Ling-3.2-flash/blob/main/config.json",
+        "field": "layer_group_size · 模型实现",
+        "caption": "每 7 层 KDA 接 1 层门控 MLA，共重复 9 组。",
+        "ffn": "DDDDMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "id": "ergo",
@@ -1766,7 +2107,25 @@
         ]
       ],
       "likesRounded": true,
-      "popSource": "https://huggingface.co/Amazon-FMR/Ergo"
+      "popSource": "https://huggingface.co/Amazon-FMR/Ergo",
+      "stack": {
+        "order": "0001000100010001000100010001000100010001000100010001000100010001",
+        "kinds": [
+          [
+            "SWA",
+            "swa"
+          ],
+          [
+            "全局 NoPE",
+            "gqa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/config.json",
+        "field": "global_attention_every_n_layers",
+        "caption": "每 3 层带旋转编码的局部滑窗接 1 层无位置编码的全局注意力。",
+        "ffn": "DMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "id": "inkling-2-mini",
@@ -1849,7 +2208,24 @@
       ],
       "mixUnit": "主干模块",
       "likesRounded": false,
-      "popSource": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Mini"
+      "popSource": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Mini",
+      "stack": {
+        "order": "000001000001000001000001",
+        "kinds": [
+          [
+            "SWA",
+            "swa"
+          ],
+          [
+            "全局",
+            ""
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/main/config.json",
+        "field": "local_layer_ids",
+        "caption": "每 5 层局部注意力接 1 层全局注意力。第 7 到 18 层共享权重并执行三轮，24 个独立层展开为 48 次层计算。"
+      }
     },
     {
       "id": "inkling-2-small",
@@ -1930,7 +2306,24 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/thinkingmachines/Inkling-2-Small"
+      "popSource": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+      "stack": {
+        "order": "000001000001000001000001000001000001000001000001",
+        "kinds": [
+          [
+            "SWA",
+            "swa"
+          ],
+          [
+            "全局",
+            ""
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/main/config.json",
+        "field": "local_layer_ids",
+        "caption": "每 5 层局部注意力接 1 层全局注意力。共 8 组。"
+      }
     },
     {
       "id": "beam-1",
@@ -2012,7 +2405,25 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/reflection/Beam-1.0-501B-A23B"
+      "popSource": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+      "stack": {
+        "order": "0000010000010000010000010000010000010000010000010001",
+        "kinds": [
+          [
+            "SWA",
+            "swa"
+          ],
+          [
+            "全局 GQA",
+            "gqa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/blob/main/config.json",
+        "field": "layer_types",
+        "caption": "每 5 层滑窗接一次全局读取，末组缩为 3 层滑窗和 1 层全局读取。",
+        "ffn": "DDDMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "id": "muse-spark",
@@ -2075,7 +2486,20 @@
         "moe"
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+      "popSource": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+      "stack": {
+        "order": "00000000000000000000000000000000000000000000000000000000000000",
+        "kinds": [
+          [
+            "门控 GQA",
+            "gqa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/docs/transformers/model_doc/muse_spark",
+        "field": "语言主干 · 结构示意",
+        "caption": "模型说明披露了主干层数与门控 GQA。按统一主干示意，未核实逐层差异。"
+      }
     },
     {
       "id": "nemotron-3-5-super-vl",
@@ -2154,7 +2578,28 @@
       ],
       "mixUnit": "主干模块",
       "likesRounded": false,
-      "popSource": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
+      "popSource": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "stack": {
+        "order": "0101010210101010210101010210101010102101010101021010101010210101010102101010102101010101",
+        "kinds": [
+          [
+            "Mamba-2",
+            "mamba2"
+          ],
+          [
+            "MoE",
+            "moe"
+          ],
+          [
+            "GQA",
+            "gqa"
+          ]
+        ],
+        "unit": "模块",
+        "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/main/config.json",
+        "field": "layers_block_type",
+        "caption": "循环状态、专家计算和注意力各占一个模块。单独的多词元预测头不计入主干。"
+      }
     },
     {
       "id": "nemotron-3-ultra",
@@ -2234,7 +2679,28 @@
       "mixUnit": "主干模块",
       "likesRounded": false,
       "popSource": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
-      "checkpoint": 561
+      "checkpoint": 561,
+      "stack": {
+        "order": "010101021010102101010102101010102101010210101010210101010210101021010101021010101021010102101010102101010101",
+        "kinds": [
+          [
+            "Mamba-2",
+            "mamba2"
+          ],
+          [
+            "MoE",
+            "moe"
+          ],
+          [
+            "GQA",
+            "gqa"
+          ]
+        ],
+        "unit": "模块",
+        "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/blob/main/config.json",
+        "field": "layers_block_type",
+        "caption": "循环状态、专家计算和注意力各占一个模块。单独的多词元预测头不计入主干。"
+      }
     },
     {
       "id": "gemma-4-31b",
@@ -2316,7 +2782,24 @@
         ]
       ],
       "likesRounded": true,
-      "popSource": "https://huggingface.co/google/gemma-4-31B-it"
+      "popSource": "https://huggingface.co/google/gemma-4-31B-it",
+      "stack": {
+        "order": "000001000001000001000001000001000001000001000001000001000001",
+        "kinds": [
+          [
+            "SWA",
+            "swa"
+          ],
+          [
+            "全局 GQA",
+            "gqa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/google/gemma-4-31B-it/blob/main/config.json",
+        "field": "layer_types",
+        "caption": "每 5 层局部滑窗接 1 层全局注意力。"
+      }
     },
     {
       "id": "gemma-4-26b",
@@ -2400,7 +2883,24 @@
       ],
       "checkpoint": 25.75,
       "likesRounded": true,
-      "popSource": "https://huggingface.co/google/gemma-4-26B-A4B-it"
+      "popSource": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+      "stack": {
+        "order": "000001000001000001000001000001",
+        "kinds": [
+          [
+            "SWA",
+            "swa"
+          ],
+          [
+            "全局 GQA",
+            "gqa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/google/gemma-4-26B-A4B-it/blob/main/config.json",
+        "field": "layer_types",
+        "caption": "每 5 层局部滑窗接 1 层全局注意力。"
+      }
     },
     {
       "id": "olmo-3-1",
@@ -2477,7 +2977,24 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/allenai/Olmo-3.1-32B-Think"
+      "popSource": "https://huggingface.co/allenai/Olmo-3.1-32B-Think",
+      "stack": {
+        "order": "0001000100010001000100010001000100010001000100010001000100010001",
+        "kinds": [
+          [
+            "SWA",
+            "swa"
+          ],
+          [
+            "全局 GQA",
+            "gqa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/allenai/Olmo-3.1-32B-Think/blob/main/config.json",
+        "field": "layer_types",
+        "caption": "每 3 层局部滑窗接 1 层全局注意力。"
+      }
     },
     {
       "id": "gpt-oss-120b",
@@ -2559,7 +3076,24 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/api/models/openai/gpt-oss-120b"
+      "popSource": "https://huggingface.co/api/models/openai/gpt-oss-120b",
+      "stack": {
+        "order": "010101010101010101010101010101010101",
+        "kinds": [
+          [
+            "SWA",
+            "swa"
+          ],
+          [
+            "全局 GQA",
+            "gqa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/openai/gpt-oss-120b/blob/main/config.json",
+        "field": "layer_types",
+        "caption": "每 1 层局部滑窗接 1 层全局注意力。"
+      }
     },
     {
       "id": "llama-4-maverick",
@@ -2626,7 +3160,25 @@
         "moe"
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct"
+      "popSource": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+      "stack": {
+        "order": "000100010001000100010001000100010001000100010001",
+        "kinds": [
+          [
+            "分块 RoPE",
+            "gqa"
+          ],
+          [
+            "全局 NoPE",
+            "gqa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/unsloth/Llama-4-Maverick-17B-128E-Instruct/blob/main/config.json",
+        "field": "镜像配置 · no_rope_layers",
+        "caption": "按公开配置镜像绘制，每 3 层分块注意力接 1 层全局注意力。",
+        "ffn": "DMDMDMDMDMDMDMDMDMDMDMDMDMDMDMDMDMDMDMDMDMDMDMDM"
+      }
     },
     {
       "id": "hy4-flash",
@@ -2717,7 +3269,25 @@
       ],
       "indexTopK": 2048,
       "likesRounded": false,
-      "popSource": "https://huggingface.co/tencent/Hy4-flash"
+      "popSource": "https://huggingface.co/tencent/Hy4-flash",
+      "stack": {
+        "order": "001110111011101110111011101110111011101110",
+        "kinds": [
+          [
+            "IndexPool",
+            ""
+          ],
+          [
+            "SWA",
+            "swa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/tencent/Hy4-flash/blob/main/config.json",
+        "field": "layer_types",
+        "caption": "前两层检索历史，之后每 3 层局部滑窗接 1 层稀疏检索。",
+        "ffn": "DMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "id": "hydra-1-flash",
@@ -2733,20 +3303,22 @@
       "precision": "FP8-GPTQ",
       "type": "MoE",
       "highlight": "多智能体 RL + CISPO",
-      "attention": "GLM-5.3-Flash 底座",
-      "layers": null,
-      "hidden": null,
-      "heads": null,
-      "kv": null,
+      "attention": "34 KDA + 11 DSA",
+      "layers": 45,
+      "hidden": 4096,
+      "heads": 64,
+      "kv": 64,
       "experts": 288,
       "topk": 8,
-      "shared": null,
+      "shared": 1,
       "arch": [
         "hydra",
+        "kda",
+        "dsa",
         "moe"
       ],
       "summary": "同一套权重并行跑多个检索智能体，各自保留上下文，通过共享留言板交换证据。",
-      "mechanism": "Perplexity 在中国智谱的 GLM-5.3-Flash 上做异步强化学习。每个 token 从 288 个路由专家中选择 8 个。并行智能体数量与专家数量独立，不能用 8/288 乘总参数来推算激活量。发布卡未单列激活参数和可用上下文，暂留空。",
+      "mechanism": "Perplexity 在中国智谱的 GLM-5.3-Flash 上做异步强化学习。每个 token 从 288 个路由专家中选择 8 个。并行智能体数量与专家数量独立，不能用 8/288 乘总参数来推算激活量。配置中的最大位置数为 1,048,576。发布方未单列已验证的可用上下文与激活参数。",
       "inference": "WANDR 高推理档从 1 个智能体增至 4 个，平均奖励从 65.5% 升至 80.6%，论文估算的时延从 97 降至 69.3 分钟。实际部署要把每个智能体的 KV、工具调用开销与并发排队分别计量。",
       "training": "训练使用 rank 32 LoRA、CISPO 和 Top-k 分数中心化。奖励考虑关键路径时延与工具成本。发布权重已经合并并量化，继续训练前应核对底座版本和量化偏差。",
       "bench": [
@@ -2787,13 +3359,45 @@
         {
           "label": "研究运行环境",
           "url": "https://github.com/perplexityai/hydra"
+        },
+        {
+          "label": "发布权重配置",
+          "url": "https://huggingface.co/perplexity-ai/hydra-1-flash/blob/main/config.json"
         }
       ],
       "downloads": 1089,
       "likes": 208,
       "popDate": "2026-12-20",
       "likesRounded": false,
-      "popSource": "https://huggingface.co/perplexity-ai/hydra-1-flash"
+      "popSource": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "mix": [
+        [
+          "KDA",
+          34
+        ],
+        [
+          "DSA",
+          11
+        ]
+      ],
+      "stack": {
+        "order": "000100010001000100010001000100010001000100010",
+        "kinds": [
+          [
+            "KDA",
+            "kda"
+          ],
+          [
+            "DSA",
+            "dsa"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/perplexity-ai/hydra-1-flash/blob/main/config.json",
+        "field": "layer_types · linear_attn_config",
+        "caption": "每 3 层 KDA 接 1 层 DSA，完成 11 组后再以 1 层 KDA 收尾。",
+        "ffn": "DDDMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      }
     },
     {
       "id": "nemotron-decision-8b",
@@ -2845,7 +3449,20 @@
       "likes": 247,
       "popDate": "2026-12-20",
       "likesRounded": false,
-      "popSource": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+      "popSource": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "stack": {
+        "order": "0000000000000000000000000000000000",
+        "kinds": [
+          [
+            "双向 GQA",
+            "decision"
+          ]
+        ],
+        "unit": "层",
+        "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/main/config.json",
+        "field": "num_hidden_layers · model_type",
+        "caption": "所有层使用双向注意力。一次编码读取多个判定位置。"
+      }
     }
   ],
   "aa": {

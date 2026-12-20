@@ -24,6 +24,12 @@ Use `null` for unknown numeric values. Keep a measured zero. Do not fill gaps wi
 2. Update `highlights` to reference real model IDs. Add a dated entry to the front of `history` with a primary URL for each change. Preserve older entries and update `updated` only after review.
 3. Check totals and charts against the source records. Include any remaining gaps in your pull request.
 
+## Verify layer order and map placement
+
+The optional `stack` field describes the actual backbone. Cite the configuration in `source` and the controlling keys in `field`. Each digit of `order` selects a zero-based entry in `kinds`. Each entry contains a display name and a mechanism ID or an empty string. The UI numbers layers starting at 1. When known, `ffn` encodes dense (D) and mixture-of-experts (M) feed-forward paths separately. Distinguish layers, sublayers and modules with `unit`. Exclude draft heads. Never reconstruct an interleave from totals alone. Label any schematic or mirrored evidence explicitly.
+
+For a new country, add a localized name in [common.js](src/common.js) and a longitude and latitude in [plots.js](src/plots.js). Check country clusters for overlap. Run `node scripts/land.mjs` only to regenerate the geographic background. Run `node scripts/illustrate.mjs` after catalog changes. The [timeline](src/evolution.js) and [matrix](src/relations.js) compute their selections directly from the catalog.
+
 ## Add a walkthrough
 
 Add an `arch` record with three labeled steps, a paper link, LaTeX math and notes on prefill, decode, cache and tradeoffs. Escape backslashes in JSON. Implement the three visual states in [diagrams.js](src/diagrams.js), add math labels in [math.js](src/math.js) as needed, and connect at least one model. State which values are illustrative. Check labels at phone width and in dark mode.

@@ -8,7 +8,7 @@ const atlas = JSON.parse(raw)
 const logos = JSON.parse(read('src/logos.json'))
 
 // A single-file bundle also works from file://, including KaTeX fonts.
-const parts = ['diagrams', 'math', 'common', 'carousel', 'views', 'navigation', 'viewer']
+const parts = ['land', 'diagrams', 'math', 'common', 'carousel', 'plots', 'layers', 'views', 'evolution', 'relations', 'navigation', 'viewer']
 const client = `\n'use strict'\nconst logos=${JSON.stringify(logos)};\n\n` +
   parts.map(part => read(`src/${part}.js`)).join('')
 new Script(client)
@@ -20,6 +20,14 @@ assert(ids.size && ids.size === atlas.models.length)
 assert.equal(diagrams.size, atlas.arch.length)
 for (const model of atlas.models) {
   assert(/^\d{4}-\d{2}-\d{2}$/.test(model.date), model.id)
+  if (model.stack) {
+    const {order, kinds, ffn, source} = model.stack
+    assert.equal(order.length, parseInt(model.layers,10), model.id)
+    assert([...order].every(i => kinds[i]), model.id)
+    assert(kinds.every(([,id]) => !id || diagrams.has(id)), model.id)
+    assert(!ffn || (ffn.length===order.length && /^[DM]+$/.test(ffn)), model.id)
+    assert(/^https:\/\//.test(source))
+  }
   assert(model.arch.every(id => diagrams.has(id)), model.id)
 }
 for (const highlight of atlas.highlights) assert(ids.has(highlight.id), highlight.id)
@@ -33,7 +41,7 @@ const html = read('src/index.html').replace(/\{\{([^}]+)\}\}/g, (_, key) => {
     return compact.replace(/[<>&\u2028\u2029]/g,
       ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'))
   }
-  assert(['vendor/katex.min.js', 'vendor/katex-fonts.min.css', 'src/styles.css'].includes(key))
+  assert(['vendor/katex.min.js', 'vendor/katex-fonts.min.css', 'src/styles.css', 'src/evolution.css', 'src/layers.css'].includes(key))
   return read(key)
 })
 const dist = new URL('../dist/', import.meta.url)

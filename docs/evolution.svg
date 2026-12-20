@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570" font-family="Helvetica Neue,Arial,sans-serif">
+<title>OpenAtlas · Model releases by country, bubble area by total parameters, color by Intelligence Index</title>
+
+<defs><clipPath id="map-frame"><rect width="1200" height="570" rx="22"/></clipPath></defs>
+<g clip-path="url(#map-frame)">
+  <rect width="1200" height="570" fill="#06122a"/>
+  <svg x="0" y="0" width="1200" height="502" class="at-plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 460" font-family="Inter,Arial,sans-serif"><defs>
+  <radialGradient id="at-ocean" cx=".52" cy=".28" r=".78"><stop stop-color="#103868"/><stop offset="1" stop-color="#06122a"/></radialGradient>
+  <radialGradient id="at-sheen" cx=".33" cy=".2" r=".88"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".56" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#042f71" stop-opacity=".19"/></radialGradient>
+</defs>
+    <rect width="100%" height="100%" fill="url(#at-ocean)"/><path d="M100 0v460M190 0v460M280 0v460M370 0v460M460 0v460M550 0v460M640 0v460M730 0v460M820 0v460M910 0v460M1000 0v460M0 11h1100M0 101h1100M0 191h1100M0 281h1100M0 371h1100" stroke="#80b7ff" stroke-opacity=".12" stroke-dasharray="3 7" fill="none"/>
+   <path d="M305 33h56M415 33h71M270 38h1M285 38h61M360 38h146M835 38h6M275 43h16M295 43h26M355 43h136M585 43h21M835 43h16M215 48h1M265 48h1M290 48h1M295 48h21M340 48h151M595 48h6M615 48h6M185 53h1M205 53h6M225 53h1M230 53h1M245 53h11M275 53h1M370 53h121M730 53h16M830 53h6M845 53h46M965 53h11M180 58h6M380 58h111M720 58h6M810 58h66M175 63h16M200 63h6M210 63h6M220 63h1M230 63h1M245 63h11M265 63h1M285 63h6M295 63h11M390 63h91M710 63h6M760 63h6M775 63h1M795 63h141M970 63h6M10 68h6M80 68h6M200 68h36M265 68h6M285 68h51M395 68h76M480 68h1M625 68h1M630 68h6M715 68h6M755 68h11M775 68h51M1010 68h6M1025 68h61M65 73h66M145 73h46M205 73h36M255 73h6M270 73h6M295 73h6M325 73h21M390 73h1M400 73h76M605 73h46M735 73h6M755 73h11M775 73h146M1055 73h6M25 78h31M225 78h1M310 78h6M325 78h6M360 78h26M455 78h136M675 78h6M690 78h6M770 78h1M45 83h1M295 83h31M350 83h1M365 83h21M445 83h31M490 83h1M510 83h76M655 83h16M30 88h1M70 88h216M295 88h11M320 88h1M330 88h21M395 88h31M485 88h16M585 88h26M625 88h31M665 88h416M60 93h211M300 93h1M340 93h6M400 93h21M570 93h31M615 93h471M55 98h41M100 98h166M320 98h21M405 98h16M570 98h31M615 98h401M1030 98h1M1045 98h21M65 103h21M95 103h1M135 103h131M320 103h21M355 103h1M570 103h11M585 103h16M625 103h361M990 103h6M1005 103h6M1035 103h1M80 108h1M90 108h1M150 108h121M320 108h41M535 108h1M590 108h6M625 108h341M1025 108h11M70 113h1M155 113h131M320 113h46M535 113h6M575 113h6M590 113h1M615 113h346M1020 113h16M160 118h141M315 118h61M525 118h6M545 118h1M580 118h1M600 118h361M1020 118h11M165 123h136M315 123h66M525 123h6M540 123h16M565 123h406M975 123h1M1020 123h6M170 128h201M380 128h1M540 128h11M560 128h411M980 128h1M175 133h1M180 133h166M380 133h6M545 133h426M980 133h1M180 138h1M185 138h151M345 138h11M375 138h11M390 138h1M540 138h426M180 143h176M370 143h1M550 143h91M665 143h31M710 143h251M180 148h166M355 148h1M550 148h26M580 148h6M600 148h36M670 148h21M705 148h251M975 148h6M180 153h156M525 153h31M585 153h6M605 153h26M675 153h16M710 153h231M970 153h1M975 153h6M180 158h146M525 158h26M595 158h6M610 158h21M640 158h21M670 158h26M715 158h221M180 163h141M325 163h1M525 163h21M600 163h1M615 163h1M630 163h66M710 163h196M915 163h1M930 163h1M970 163h6M185 168h136M525 168h21M590 168h6M615 168h1M635 168h61M715 168h191M930 168h6M970 168h1M190 173h131M555 173h26M660 173h251M930 173h6M960 173h11M195 178h121M530 178h51M660 178h251M945 178h1M960 178h1M200 183h106M525 183h66M615 183h1M655 183h256M940 183h6M205 188h1M215 188h91M525 188h76M615 188h21M640 188h6M655 188h261M205 193h1M215 193h51M280 193h1M305 193h1M520 193h126M650 193h1M655 193h36M705 193h211M210 198h1M220 198h36M305 198h1M515 198h136M660 198h36M710 198h201M215 203h1M225 203h31M305 203h1M510 203h141M660 203h41M725 203h181M230 208h26M505 208h151M665 208h36M715 208h6M755 208h151M915 208h1M235 213h21M300 213h1M305 213h6M505 213h151M670 213h56M760 213h61M825 213h66M235 218h21M280 218h6M315 218h6M500 218h161M670 218h56M765 218h1M770 218h41M830 218h41M880 218h1M235 223h26M280 223h6M335 223h6M505 223h156M675 223h46M770 223h31M835 223h31M880 223h1M245 228h41M505 228h161M680 228h36M770 228h26M835 228h36M915 228h1M260 233h1M270 233h11M505 233h161M680 233h26M775 233h16M835 233h1M845 233h26M910 233h6M275 238h26M500 238h171M680 238h16M775 238h16M845 238h31M915 238h1M290 243h6M500 243h176M775 243h16M850 243h1M855 243h21M295 248h1M325 248h11M340 248h1M505 248h176M695 248h6M780 248h6M860 248h16M925 248h1M300 253h1M315 253h1M325 253h6M340 253h26M510 253h191M780 253h6M865 253h1M905 253h1M320 258h51M515 258h181M790 258h6M850 258h1M920 258h1M925 258h1M320 263h56M385 263h1M520 263h31M565 263h131M855 263h1M900 263h1M925 263h1M320 268h71M570 268h1M580 268h111M840 268h1M855 268h6M895 268h6M320 273h76M580 273h106M845 273h6M855 273h6M885 273h16M315 278h86M580 278h101M850 278h6M880 278h26M915 278h1M935 278h1M310 283h91M580 283h96M855 283h6M880 283h21M910 283h1M950 283h1M315 288h101M580 288h91M855 288h6M885 288h11M910 288h6M960 288h6M310 293h126M585 293h81M860 293h6M895 293h1M910 293h1M915 293h1M950 293h1M955 293h26M310 298h131M590 298h76M865 298h1M965 298h21M1000 298h1M1015 298h1M315 303h131M590 303h76M870 303h16M970 303h21M315 308h126M590 308h76M925 308h1M975 308h6M990 308h6M320 313h116M595 313h76M1035 313h1M320 318h116M595 318h76M945 318h16M325 323h106M590 323h81M695 323h6M930 323h1M940 323h16M975 323h6M330 328h101M590 328h81M690 328h6M925 328h31M975 328h11M340 333h91M590 333h71M685 333h11M920 333h46M975 333h11M340 338h91M590 338h66M685 338h11M915 338h71M340 343h86M590 343h61M685 343h11M905 343h91M1045 343h1M340 348h81M595 348h61M680 348h11M895 348h101M1000 348h1M1050 348h1M340 353h71M595 353h61M685 353h6M895 353h106M340 358h66M595 358h51M895 358h111M340 363h61M600 363h46M895 363h111M340 368h61M600 368h46M895 368h116M340 373h56M605 373h36M900 373h106M340 378h51M605 378h31M900 378h26M955 378h51M335 383h36M380 383h6M605 383h1M610 383h6M900 383h6M965 383h36M335 388h41M970 388h31M330 393h46M970 393h26M1075 393h1M335 398h26M1075 398h6M330 403h31M335 408h21M990 408h1M1065 408h6M335 413h16M1060 413h6M330 418h16M1050 418h11M330 423h21M325 428h21M760 428h1M325 433h16M330 438h11M335 443h1M340 443h6" fill="none" stroke="#578bca" stroke-opacity=".57" stroke-linecap="round" stroke-width="3.1" stroke-dasharray=".1 4.9"/><g transform="translate(250 167)">
+      <path d="M0 71.25V119" stroke="#94c4ff" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <g transform="translate(0 135)" class="at-label">
+        <rect x="-54" y="-18" width="108" height="36" rx="18" fill="#071b37" stroke="#4985cd"/>
+        <text y="6" text-anchor="middle" fill="#e8f5ff" font-size="17" font-weight="600">US  ·  14</text>
+      </g><g class="at-dot" transform="translate(-3.72 4.4)" style="color:#53ebb0">
+    <circle r="31.46" fill="transparent"/>
+    <circle class="at-halo" r="31.46" stroke="#53ebb0" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="29.46" fill="#53ebb0" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="29.46" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20">35</text></g>
+  </g><g class="at-dot" transform="translate(55.92 4.4)" style="color:#8192ac">
+    <circle r="27.37" fill="transparent"/>
+    <circle class="at-halo" r="27.37" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="25.37" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="25.37" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20"></text></g>
+  </g><g class="at-dot" transform="translate(-59.64 4.4)" style="color:#50acff">
+    <circle r="23.65" fill="transparent"/>
+    <circle class="at-halo" r="23.65" stroke="#50acff" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="21.65" fill="#50acff" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="21.65" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20">28</text></g>
+  </g><g class="at-dot" transform="translate(-37.27 -39.31)" style="color:#8192ac">
+    <circle r="22.83" fill="transparent"/>
+    <circle class="at-halo" r="22.83" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="20.83" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="20.83" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20"></text></g>
+  </g><g class="at-dot" transform="translate(29.24 47.37)" style="color:#9587ff">
+    <circle r="21.89" fill="transparent"/>
+    <circle class="at-halo" r="21.89" stroke="#9587ff" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="19.89" fill="#9587ff" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="19.89" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20">15</text></g>
+  </g><g class="at-dot" transform="translate(-35.4 45.68)" style="color:#8192ac">
+    <circle r="19.76" fill="transparent"/>
+    <circle class="at-halo" r="19.76" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="17.76" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="17.76" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20"></text></g>
+  </g><g class="at-dot" transform="translate(26.82 -35.41)" style="color:#8192ac">
+    <circle r="17.91" fill="transparent"/>
+    <circle class="at-halo" r="17.91" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="15.91" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="15.91" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20"></text></g>
+  </g><g class="at-dot" transform="translate(-1.31 -47.06)" style="color:#9587ff">
+    <circle r="11.73" fill="transparent"/>
+    <circle class="at-halo" r="11.73" stroke="#9587ff" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="9.73" fill="#9587ff" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="9.73" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"></g>
+  </g><g class="at-dot" transform="translate(-3.89 56.25)" style="color:#8192ac">
+    <circle r="11.61" fill="transparent"/>
+    <circle class="at-halo" r="11.61" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="9.61" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="9.61" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"></g>
+  </g><g class="at-dot" transform="translate(-63.96 37.18)" style="color:#8192ac">
+    <circle r="9" fill="transparent"/>
+    <circle class="at-halo" r="7.02" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="5.02" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="5.02" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"></g>
+  </g><g class="at-dot" transform="translate(55.92 -32.38)" style="color:#8192ac">
+    <circle r="9" fill="transparent"/>
+    <circle class="at-halo" r="6.92" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="4.92" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="4.92" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"></g>
+  </g><g class="at-dot" transform="translate(-68.2 -27.53)" style="color:#9587ff">
+    <circle r="9" fill="transparent"/>
+    <circle class="at-halo" r="6.56" stroke="#9587ff" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="4.56" fill="#9587ff" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="4.56" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"></g>
+  </g><g class="at-dot" transform="translate(60.72 40.87)" style="color:#8192ac">
+    <circle r="9" fill="transparent"/>
+    <circle class="at-halo" r="6.46" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="4.46" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="4.46" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"></g>
+  </g><g class="at-dot" transform="translate(16.37 -60.65)" style="color:#8192ac">
+    <circle r="9" fill="transparent"/>
+    <circle class="at-halo" r="4.59" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="2.59" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="2.59" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"></g>
+  </g></g><g transform="translate(556 143)">
+      <path d="M0 22.25V75" stroke="#94c4ff" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <g transform="translate(0 91)" class="at-label">
+        <rect x="-54" y="-18" width="108" height="36" rx="18" fill="#071b37" stroke="#4985cd"/>
+        <text y="6" text-anchor="middle" fill="#e8f5ff" font-size="17" font-weight="600">FR  ·  2</text>
+      </g><g class="at-dot" transform="translate(-11.07 0)" style="color:#53ebb0">
+    <circle r="20.25" fill="transparent"/>
+    <circle class="at-halo" r="20.25" stroke="#53ebb0" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="18.25" fill="#53ebb0" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="18.25" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20">37</text></g>
+  </g><g class="at-dot" transform="translate(20.65 0)" style="color:#20d2dd">
+    <circle r="10.67" fill="transparent"/>
+    <circle class="at-halo" r="10.67" stroke="#20d2dd" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="8.67" fill="#20d2dd" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="8.67" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"></g>
+  </g></g><g transform="translate(862 176)">
+      <path d="M0 106.78V117.78" stroke="#94c4ff" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <g transform="translate(0 133.78)" class="at-label">
+        <rect x="-54" y="-18" width="108" height="36" rx="18" fill="#071b37" stroke="#4985cd"/>
+        <text y="6" text-anchor="middle" fill="#e8f5ff" font-size="17" font-weight="600">CN  ·  16</text>
+      </g><g class="at-dot" transform="translate(-11.47 1.79)" style="color:#ffc35b">
+    <circle r="49" fill="transparent"/>
+    <circle class="at-halo" r="49" stroke="#ffc35b" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="47" fill="#ffc35b" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="47" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20">43</text></g>
+  </g><g class="at-dot" transform="translate(87.34 1.79)" style="color:#8192ac">
+    <circle r="49" fill="transparent"/>
+    <circle class="at-halo" r="49" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="47" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="47" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20"></text></g>
+  </g><g class="at-dot" transform="translate(-98.81 1.79)" style="color:#8192ac">
+    <circle r="37.53" fill="transparent"/>
+    <circle class="at-halo" r="37.53" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="35.53" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="35.53" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20"></text></g>
+  </g><g class="at-dot" transform="translate(-60.28 -61.82)" style="color:#8192ac">
+    <circle r="30.37" fill="transparent"/>
+    <circle class="at-halo" r="30.37" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="28.37" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="28.37" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20"></text></g>
+  </g><g class="at-dot" transform="translate(35.07 62.45)" style="color:#20d2dd">
+    <circle r="26.65" fill="transparent"/>
+    <circle class="at-halo" r="26.65" stroke="#20d2dd" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="24.65" fill="#20d2dd" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="24.65" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20">32</text></g>
+  </g><g class="at-dot" transform="translate(-57.76 62.11)" style="color:#8192ac">
+    <circle r="26.23" fill="transparent"/>
+    <circle class="at-halo" r="26.23" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="24.23" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="24.23" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20"></text></g>
+  </g><g class="at-dot" transform="translate(34.08 -57.57)" style="color:#8192ac">
+    <circle r="25.01" fill="transparent"/>
+    <circle class="at-halo" r="25.01" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="23.01" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="23.01" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20"></text></g>
+  </g><g class="at-dot" transform="translate(-11.56 81.76)" style="color:#50acff">
+    <circle r="23.02" fill="transparent"/>
+    <circle class="at-halo" r="23.02" stroke="#50acff" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="21.02" fill="#50acff" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="21.02" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20">29</text></g>
+  </g><g class="at-dot" transform="translate(-8.09 -81.91)" style="color:#53ebb0">
+    <circle r="22.87" fill="transparent"/>
+    <circle class="at-halo" r="22.87" stroke="#53ebb0" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="20.87" fill="#53ebb0" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="20.87" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20">38</text></g>
+  </g><g class="at-dot" transform="translate(-106.47 60)" style="color:#8192ac">
+    <circle r="20.38" fill="transparent"/>
+    <circle class="at-halo" r="20.38" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="18.38" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="18.38" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20"></text></g>
+  </g><g class="at-dot" transform="translate(-114.01 -54.93)" style="color:#8192ac">
+    <circle r="20.38" fill="transparent"/>
+    <circle class="at-halo" r="20.38" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="18.38" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="18.38" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="7" font-size="20"></text></g>
+  </g><g class="at-dot" transform="translate(78.5 -65.33)" style="color:#50acff">
+    <circle r="17.89" fill="transparent"/>
+    <circle class="at-halo" r="17.89" stroke="#50acff" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="15.89" fill="#50acff" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="15.89" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="6.97" font-size="19.93">26</text></g>
+  </g><g class="at-dot" transform="translate(78.86 66.22)" style="color:#50acff">
+    <circle r="15.17" fill="transparent"/>
+    <circle class="at-halo" r="15.17" stroke="#50acff" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="13.17" fill="#50acff" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="13.17" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"><text y="5.78" font-size="16.52">22</text></g>
+  </g><g class="at-dot" transform="translate(-41.52 94.17)" style="color:#8192ac">
+    <circle r="9" fill="transparent"/>
+    <circle class="at-halo" r="8.15" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="6.15" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="6.15" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"></g>
+  </g><g class="at-dot" transform="translate(23.09 -90.27)" style="color:#50acff">
+    <circle r="9" fill="transparent"/>
+    <circle class="at-halo" r="7.25" stroke="#50acff" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="5.25" fill="#50acff" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="5.25" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"></g>
+  </g><g class="at-dot" transform="translate(21.27 95.76)" style="color:#8192ac">
+    <circle r="9" fill="transparent"/>
+    <circle class="at-halo" r="6.62" stroke="#8192ac" stroke-width="3" fill="none" opacity="0"/>
+    <circle class="at-disc" r="4.62" fill="#8192ac" stroke="#fff" stroke-opacity=".32" stroke-width="1"/>
+    <circle r="4.62" fill="url(#at-sheen)" pointer-events="none"/>
+    <g fill="#061936" font-weight="700" pointer-events="none" text-anchor="middle"></g>
+  </g></g></svg>
+  <text x="40" y="541" fill="white" font-weight="600" font-size="20">AA Index v5.1</text>
+  <g transform="translate(252 534)"><circle r="8" fill="#9587ff"/><text x="16" y="6" fill="#d2e4ff" font-size="18">&lt; 20</text></g><g transform="translate(400 534)"><circle r="8" fill="#50acff"/><text x="16" y="6" fill="#d2e4ff" font-size="18">20–29</text></g><g transform="translate(548 534)"><circle r="8" fill="#20d2dd"/><text x="16" y="6" fill="#d2e4ff" font-size="18">30–34</text></g><g transform="translate(696 534)"><circle r="8" fill="#53ebb0"/><text x="16" y="6" fill="#d2e4ff" font-size="18">35–39</text></g><g transform="translate(844 534)"><circle r="8" fill="#ffc35b"/><text x="16" y="6" fill="#d2e4ff" font-size="18">≥ 40</text></g><g transform="translate(992 534)"><circle r="8" fill="#8192ac"/><text x="16" y="6" fill="#d2e4ff" font-size="18">No score</text></g>
+</g>
+</svg>

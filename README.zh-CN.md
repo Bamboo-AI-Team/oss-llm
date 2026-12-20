@@ -6,6 +6,14 @@
 
 OpenAtlas 帮助推理和训练工程师筛选模型。2026 年 12 月 20 日版收录了 32 张模型卡、15 组架构图解，以及 18 条 Artificial Analysis v5.1 同版评测记录。
 
+## 回放发布历程
+
+[![世界地图按发布国聚类，气泡面积表示参数量，颜色表示同版智能指数](docs/evolution.svg)](https://oss-llm.zhuyue.io/#evolution/map)
+
+拖动[世界地图](https://oss-llm.zhuyue.io/#evolution/map)的时间轴，或者点击播放。按发布日期依次出现的是本库收录的模型，颜色对应当前同一版本的智能指数。灰色表示没有匹配到分数。
+
+[参数气泡](https://oss-llm.zhuyue.io/#evolution/size)可切换总量与激活量。[指标对比](https://oss-llm.zhuyue.io/#evolution/bars)可查看最大上下文、总参数、激活参数和层数。[架构关系](https://oss-llm.zhuyue.io/#evolution/links)支持多选机制求交集，点击模型查看标签相似度。在[逐层图](https://oss-llm.zhuyue.io/#model/kimi-k31-pro)中选中第 92、93 层，查看连续的两层 Gated DSA。
+
 ## 从一次选型开始
 
 1. 在[模型库](https://oss-llm.zhuyue.io/#home)按发布日期浏览，筛选国家和架构。选择最多四个模型，进入[横向对比](https://oss-llm.zhuyue.io/#compare)。

@@ -35,7 +35,7 @@
       <path d="M-148 -5 L-10 -71 Q0 -76 10 -71 L148 -5 Q158 0 148 5 L10 71 Q0 76 -10 71 L-148 5 Q-158 0 -148 -5Z" transform="scale(.96)" fill="none" stroke="#59cfff" stroke-width=".9" opacity=".86"/>
       <path d="M-148 -5 L-10 -71 Q0 -76 10 -71 L148 -5 Q158 0 148 5 L10 71 Q0 76 -10 71 L-148 5 Q-158 0 -148 -5Z" transform="scale(.89)" fill="none" stroke="#a3f3ff" stroke-dasharray="1 4" opacity=".65"/>
       <g transform="matrix(.63 .30 -.63 .30 0 0)" fill="none" stroke="#90dbff" stroke-width="1" opacity="0.65"><path d="M-114 -112h228 M-112 -114v228" /><path d="M-114 -98h228 M-98 -114v228" /><path d="M-114 -84h228 M-84 -114v228" /><path d="M-114 -70h228 M-70 -114v228" /><path d="M-114 -56h228 M-56 -114v228" /><path d="M-114 -42h228 M-42 -114v228" /><path d="M-114 -28h228 M-28 -114v228" /><path d="M-114 -14h228 M-14 -114v228" /><path d="M-114 0h228 M0 -114v228" /><path d="M-114 14h228 M14 -114v228" /><path d="M-114 28h228 M28 -114v228" /><path d="M-114 42h228 M42 -114v228" /><path d="M-114 56h228 M56 -114v228" /><path d="M-114 70h228 M70 -114v228" /><path d="M-114 84h228 M84 -114v228" /><path d="M-114 98h228 M98 -114v228" /><path d="M-114 112h228 M112 -114v228" /></g>
-      
+
       <path d="M-146 6L-10 71Q0 76 10 71L146 6" fill="none" stroke="#6eeaff" stroke-width="3.5" filter="url(#soft)"/>
       <path d="M-146 6L-10 71Q0 76 10 71L146 6" fill="none" stroke="#ecffff" stroke-width="1.4"/>
     </g><g transform="translate(376 169)">
@@ -47,7 +47,7 @@
       <path d="M-148 -5 L-10 -71 Q0 -76 10 -71 L148 -5 Q158 0 148 5 L10 71 Q0 76 -10 71 L-148 5 Q-158 0 -148 -5Z" transform="scale(.96)" fill="none" stroke="#59cfff" stroke-width=".9" opacity=".86"/>
       <path d="M-148 -5 L-10 -71 Q0 -76 10 -71 L148 -5 Q158 0 148 5 L10 71 Q0 76 -10 71 L-148 5 Q-158 0 -148 -5Z" transform="scale(.89)" fill="none" stroke="#a3f3ff" stroke-dasharray="1 4" opacity=".65"/>
       <g transform="matrix(.63 .30 -.63 .30 0 0)" fill="none" stroke="#90dbff" stroke-width="1" opacity="0.65"><path d="M-114 -112h228 M-112 -114v228" /><path d="M-114 -98h228 M-98 -114v228" /><path d="M-114 -84h228 M-84 -114v228" /><path d="M-114 -70h228 M-70 -114v228" /><path d="M-114 -56h228 M-56 -114v228" /><path d="M-114 -42h228 M-42 -114v228" /><path d="M-114 -28h228 M-28 -114v228" /><path d="M-114 -14h228 M-14 -114v228" /><path d="M-114 0h228 M0 -114v228" /><path d="M-114 14h228 M14 -114v228" /><path d="M-114 28h228 M28 -114v228" /><path d="M-114 42h228 M42 -114v228" /><path d="M-114 56h228 M56 -114v228" /><path d="M-114 70h228 M70 -114v228" /><path d="M-114 84h228 M84 -114v228" /><path d="M-114 98h228 M98 -114v228" /><path d="M-114 112h228 M112 -114v228" /></g>
-      
+
       <path d="M-146 6L-10 71Q0 76 10 71L146 6" fill="none" stroke="#6eeaff" stroke-width="3.5" filter="url(#soft)"/>
       <path d="M-146 6L-10 71Q0 76 10 71L146 6" fill="none" stroke="#ecffff" stroke-width="1.4"/>
     </g><g transform="translate(376 134)">
@@ -59,7 +59,7 @@
       <path d="M-148 -5 L-10 -71 Q0 -76 10 -71 L148 -5 Q158 0 148 5 L10 71 Q0 76 -10 71 L-148 5 Q-158 0 -148 -5Z" transform="scale(.96)" fill="none" stroke="#59cfff" stroke-width=".9" opacity=".86"/>
       <path d="M-148 -5 L-10 -71 Q0 -76 10 -71 L148 -5 Q158 0 148 5 L10 71 Q0 76 -10 71 L-148 5 Q-158 0 -148 -5Z" transform="scale(.89)" fill="none" stroke="#a3f3ff" stroke-dasharray="1 4" opacity=".65"/>
       <g transform="matrix(.63 .30 -.63 .30 0 0)" fill="none" stroke="#90dbff" stroke-width="1" opacity="0.65"><path d="M-114 -112h228 M-112 -114v228" /><path d="M-114 -98h228 M-98 -114v228" /><path d="M-114 -84h228 M-84 -114v228" /><path d="M-114 -70h228 M-70 -114v228" /><path d="M-114 -56h228 M-56 -114v228" /><path d="M-114 -42h228 M-42 -114v228" /><path d="M-114 -28h228 M-28 -114v228" /><path d="M-114 -14h228 M-14 -114v228" /><path d="M-114 0h228 M0 -114v228" /><path d="M-114 14h228 M14 -114v228" /><path d="M-114 28h228 M28 -114v228" /><path d="M-114 42h228 M42 -114v228" /><path d="M-114 56h228 M56 -114v228" /><path d="M-114 70h228 M70 -114v228" /><path d="M-114 84h228 M84 -114v228" /><path d="M-114 98h228 M98 -114v228" /><path d="M-114 112h228 M112 -114v228" /></g>
-      
+
       <path d="M-146 6L-10 71Q0 76 10 71L146 6" fill="none" stroke="#6eeaff" stroke-width="3.5" filter="url(#soft)"/>
       <path d="M-146 6L-10 71Q0 76 10 71L146 6" fill="none" stroke="#ecffff" stroke-width="1.4"/>
     </g><g class="floating"><g transform="translate(376 93)">
