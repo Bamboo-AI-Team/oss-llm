@@ -7,19 +7,19 @@ function relatedModels(base,ms){
     return {m,common,ratio:common.length/new Set([...base.arch,...m.arch]).size}
   }).filter(p=>p.common.length).sort((a,b)=>b.ratio-a.ratio||byRelease(a.m,b.m)).slice(0,3)
   return `<div class="at-simhead"><a href="#model/${safe(base.id)}">${safe(base.name)} ${ic('next',14)}</a>
-    <span>相近模型 · Jaccard 标签重合度</span></div>
-    <div class="at-neighbors">${nearest.map(({m,common,ratio})=>`<a href="#model/${safe(m.id)}"><strong>${safe(m.name)}</strong><b>${Math.round(100*ratio)}%</b><span>${common.map(id=>safe(getA(id).name)).join(' · ')}</span><i><b style="width:${ratio*100}%"></b></i></a>`).join('')||'<p>当前范围内没有共享标签的其他模型。</p>'}</div>
-    <p class="at-note">重合度取共同标签数占两者全部去重标签数的比例。它只反映已收录的组件，不能推断训练谱系或性能。</p>`
+    <span>${msg("相近模型 · Jaccard 标签重合度")}</span></div>
+    <div class="at-neighbors">${nearest.map(({m,common,ratio})=>`<a href="#model/${safe(m.id)}"><strong>${safe(m.name)}</strong><b>${Math.round(100*ratio)}%</b><span>${common.map(id=>safe(getA(id).name)).join(' · ')}</span><i><b style="width:${ratio*100}%"></b></i></a>`).join('')||msg('<p>当前范围内没有共享标签的其他模型。</p>')}</div>
+    <p class="at-note">${msg("重合度取共同标签数占两者全部去重标签数的比例。它只反映已收录的组件，不能推断训练谱系或性能。")}</p>`
 }
 function architectureMatrix(all,ms){
   const counts=arch.map(a=>({...a,count:all.filter(m=>m.arch.includes(a.id)).length}))
   const cols=counts.filter(a=>a.count||evo.tags.includes(a.id))
-  const filters=`<div class="at-filtertags"><button data-at="clear-tags" aria-pressed="${!evo.tags.length}">全部机制</button>${cols.map(a=>`<button ${chartID(a.id,'tag')} aria-pressed="${evo.tags.includes(a.id)}">${safe(a.name)} <b>${a.count}</b></button>`).join('')}</div>`
-  const matrix=`<div class="at-matrix" tabindex="0" role="region" aria-label="模型与架构组件矩阵">
-    <table><thead><tr><th>模型 · ${ms.length}</th>${cols.map(a=>`<th><a href="#arch/${a.id}" title="${safe(a.full)}">${safe(a.name)}</a></th>`).join('')}</tr></thead>
-    <tbody>${ms.map(m=>`<tr><th><button ${chartID(m.id)} title="查看相近模型">${safe(m.name)}</button></th>
+  const filters=`<div class="at-filtertags"><button data-at="clear-tags" aria-pressed="${!evo.tags.length}">${msg("全部机制")}</button>${cols.map(a=>`<button ${chartID(a.id,'tag')} aria-pressed="${evo.tags.includes(a.id)}">${safe(a.name)} <b>${a.count}</b></button>`).join('')}</div>`
+  const matrix=`<div class="at-matrix" tabindex="0" role="region" aria-label="${msg("模型与架构组件矩阵")}">
+    <table><thead><tr><th>${msg("模型 · ")}${ms.length}</th>${cols.map(a=>`<th><a href="#arch/${a.id}" title="${safe(a.full)}">${safe(a.name)}</a></th>`).join('')}</tr></thead>
+    <tbody>${ms.map(m=>`<tr><th><button ${chartID(m.id)} title="${msg("查看相近模型")}">${safe(m.name)}</button></th>
       ${cols.map((a,i)=>`<td>${m.arch.includes(a.id)?`<a href="#arch/${a.id}" aria-label="${safe(m.name)} · ${safe(a.name)}" title="${safe(a.full)}" style="--at-color:${tagPalette[i%tagPalette.length]}">${ic('check',14)}</a>`:'<i></i>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-  return `<section class="at-rel"><h3>架构共现 <span>${ms.length} 个模型</span></h3><p>多选机制，找出同时使用它们的模型。点模型名查看相似度，点色块查看机制图解。</p>
+  return `<section class="at-rel"><h3>${msg("架构共现 ")}<span>${ms.length}${msg(" 个模型")}</span></h3><p>${msg("多选机制，找出同时使用它们的模型。点模型名查看相似度，点色块查看机制图解。")}</p>
     ${filters}${ms.length?`<div id="at-related"></div>${matrix}`:emptyAtlas()}</section>`
 }
 

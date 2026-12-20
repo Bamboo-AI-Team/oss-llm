@@ -1,4 +1,5 @@
 const tagTarget = {
+  'Multi-agent RL':'hydra','Bidirectional attention':'decision','Parallel decisions':'decision',
   'Gated DSA':'dsa','Gated MLA':'mla','DeltaNet':'gdn','LatentMoE':'moe',
   'HCA':'csa','CSA':'csa','双向注意力':'decision','并行判定':'decision',
   '多智能体 RL':'hydra','IndexCache':'dsa','IndexShare':'dsa'
@@ -25,8 +26,12 @@ function stackType(m,index){
   const kind=+stack.order[index]
   const [name,id]=stack.kinds[kind]
   const ff=stack.ffn?.[index]
-  const detail=ff==='D'?'稠密 FFN':ff==='M'?`MoE · ${m.topk} / ${m.experts}`:''
+  const detail=ff==='D'?msg('稠密 FFN'):ff==='M'?`MoE · ${m.topk} / ${m.experts}`:''
   return {name,id,kind,detail}
+}
+function layerNumber(s,index){
+  const unit=s.unit==='layers'?'Layer':s.unit==='sublayers'?'Sublayer':'Module'
+  return bilingual(`第 ${index+1} ${s.unit}`,`${unit} ${index+1}`)
 }
 function stackBoard(m) {
   const s=m.stack
@@ -40,22 +45,23 @@ function stackBoard(m) {
   }).join('')
   const cells=[...s.order].map((_,i)=>{
     const {name,kind,detail}=stackType(m,i)
-    const text=`第 ${i+1} ${s.unit} · ${name}${detail?' · '+detail:''}`
+    const text=`${layerNumber(s,i)} · ${name}${detail?' · '+detail:''}`
     return `<button data-level="${i}" aria-label="${safe(text)}" title="${safe(text)}" aria-pressed="${i===0}" tabindex="${i===0?'0':'-1'}" style="--cell:${blockColors[kind]}">${i+1}${s.ffn?`<i class="ff-${s.ffn[i]}"></i>`:''}</button>`
   }).join('')
-  return `<section class="stackboard" aria-label="逐层架构">
+  return `<section class="stackboard" aria-label="${msg("逐层架构")}">
     <div class="stack-main">
-      <div class="stack-title"><h2>${n} ${s.unit} <span>${safe(m.highlight)}</span></h2><a href="${safe(s.source)}" target="_blank" rel="noopener noreferrer" title="${safe(s.field)}">${s.field.startsWith('镜像')?'配置镜像':s.field.includes('示意')?'模型说明':'权重配置'} ↗</a></div>
+      <div class="stack-title"><h2>${n} ${s.unit} <span>${safe(m.highlight)}</span></h2><a href="${safe(s.source)}" target="_blank" rel="noopener noreferrer" title="${safe(s.field)}">${s.field.startsWith(msg('镜像'))?msg('配置镜像'):s.field.includes(msg('示意'))?msg('模型说明'):msg('权重配置')} ↗</a></div>
       <p>${safe(s.caption)}</p>
       <div class="stack-legend">${labels}</div>
-      <div class="stack-grid" role="group" aria-label="按计算顺序排列，方向键切换层">${cells}</div>
-      <div class="stack-under">${s.ffn?'<span><i class="ff-D"></i>稠密 FFN</span><span><i class="ff-M"></i>MoE</span>':''}
-      <span>从左到右 · 逐行读取</span></div>
+      <div class="stack-grid" role="group" aria-label="${msg("按计算顺序排列，方向键切换层")}">${cells}</div>
+      <div class="stack-under">${s.ffn?msg('<span><i class="ff-D"></i>稠密 FFN</span><span><i class="ff-M"></i>MoE</span>'):''}
+      <span>${msg("从左到右 · 逐行读取")}</span></div>
     </div>
     <div class="stack-probe">
-      <div class="stack-jump"><button data-jump="-1" aria-label="上一层">${ic('prev')}</button>
-      <b id="layer-title"></b><button data-jump="1" aria-label="下一层">${ic('next')}</button></div>
+      <div class="stack-jump"><button data-jump="-1" aria-label="${msg("上一层")}">${ic('prev')}</button>
+      <b id="layer-title"></b><button data-jump="1" aria-label="${msg("下一层")}">${ic('next')}</button></div>
       <div id="layer-exhibit"></div>
+      <button class="walk-layer" data-view="pipeline" data-from-layer>${ic('play',15)}${bilingual('从此层展开架构','Explore from this layer')}</button>
     </div>
   </section>`
 }
@@ -70,12 +76,12 @@ function selectLayer(m,index,focus=false){
   slot.tabIndex=0
   slot.setAttribute('aria-pressed','true')
   if(focus)slot.focus({preventScroll:true})
-  $('#layer-title').textContent=`第 ${n+1} ${s.unit} · ${name}`
+  $('#layer-title').textContent=`${layerNumber(s,n)} · ${name}`
   const a=getA(id)
-  const route=detail||((s.unit==='层'&&m.type==='Dense')?'Dense FFN':s.unit==='层'?'序列混合':s.unit)
-  const notes=`<div class="stack-end"><span>${safe(route)}</span>${a?`<a href="#arch/${id}">${safe(a.name)} 图解 ${ic('next',13)}</a>`:`<button data-component="${m.id}">结构说明 ${ic('next',13)}</button>`}</div>`
-  $('#layer-exhibit').innerHTML=(a?`<button class="stack-demo" data-demo="${id}" aria-label="播放 ${safe(a.name)} 机制图">${processSVG(id,1)}<span>${ic('play',14)}</span></button>`:
-    `<button class="layer-plain" data-view="pipeline"><span>输入</span>${ic('next')}<b>${safe(name)}</b>${ic('next')}<span>输出</span></button>`)+notes
+  const route=detail||((s.unit===msg('层')&&m.type==='Dense')?'Dense FFN':s.unit===msg('层')?msg('序列混合'):s.unit)
+  const notes=`<div class="stack-end"><span>${safe(route)}</span>${a?`<a href="#arch/${id}">${safe(a.name)}${msg(" 图解 ")}${ic('next',13)}</a>`:`<button data-component="${m.id}">${msg("结构说明 ")}${ic('next',13)}</button>`}</div>`
+  $('#layer-exhibit').innerHTML=(a?`<button class="stack-demo" data-demo="${id}" aria-label="${msg("播放 ")}${safe(a.name)}${msg(" 机制图")}">${processSVG(id,1)}<span>${ic('play',14)}</span></button>`:
+    `<button class="layer-plain" data-view="pipeline"><span>${msg("输入")}</span>${ic('next')}<b>${safe(name)}</b>${ic('next')}<span>${msg("输出")}</span></button>`)+notes
 }
 main.addEventListener('click',e=>{
   const button=e.target.closest('[data-level],[data-jump],[data-demo],[data-component]')

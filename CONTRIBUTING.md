@@ -34,6 +34,13 @@ For a new country, add a localized name in [common.js](src/common.js) and a long
 
 Add an `arch` record with three labeled steps, a paper link, LaTeX math and notes on prefill, decode, cache and tradeoffs. Escape backslashes in JSON. Implement the three visual states in [diagrams.js](src/diagrams.js), add math labels in [math.js](src/math.js) as needed, and connect at least one model. State which values are illustrative. Check labels at phone width and in dark mode.
 
+## Bilingual data and model walkthroughs
+
+- Keep the Chinese source records in `src/data.json` and match new Chinese strings exactly in `src/en.json`. Translate the meaning and preserve caveats, units, URLs and all numeric values. Run `npm test` to check both languages.
+- Store verified submodule dimensions under `stack.config` using the original field names and link the checkpoint in `stack.source`. Keep input arrays zero-based if the original configuration uses that convention. The interface displays one-based layer numbers.
+- Use `src/backbone.js` for model-specific operations. Keep illustrative expert choices distinct from observed data. Compare both memory columns after changing inference precision.
+- The standalone file embeds escaped `script#atlas-data` and `script#atlas-en` elements. Build from the updated source and sync the same output to all distribution channels.
+
 ## Check your change
 
 ```sh

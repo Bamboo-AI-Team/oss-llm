@@ -8,12 +8,15 @@ function controls(action,label,icon){
  return `<button data-tool="${action}" aria-label="${label}" title="${label}">${ic(icon,21)}</button>`
 }
 function openPlayer(list,num=0){
+ stopPosters()
  frames=list;frameNo=num;lastTap=null
- viewer.innerHTML=`<div class="vhead"><div><small id="viewIndex"></small><h2 id="viewTitle"></h2></div>${controls('close','关闭','x')}</div>
- <div class="stage"><div class="canvas"></div></div>
+ viewer.classList.toggle('walkthrough',!!list[0].tab)
+ const chapters=list[0].tab?`<div class="bp-chapters">${list.map((f,i)=>`<button data-chapter="${i}">${safe(f.tab)}</button>`).join('')}</div>`:''
+ viewer.innerHTML=`<div class="vhead"><div><small id="viewIndex"></small><h2 id="viewTitle"></h2></div>${controls('close',msg('关闭'),'x')}</div>
+ ${chapters}<div class="stage"><div class="canvas"></div></div>
  <div class="vnotes"><div id="viewNote"></div><div id="viewMath"></div></div>
- <div class="vtools">${list.length>1?controls('prev','上一步','prev'):''}${controls('play','播放','play')}${list.length>1?controls('next','下一步','next'):''}
- <i></i>${controls('out','缩小','minus')}<button data-tool="reset" title="恢复原始大小" aria-label="恢复原始大小">100%</button>${controls('in','放大','plus')}</div>`
+ <div class="vtools">${list.length>1?controls('prev',msg('上一步'),'prev'):''}${controls('play',msg('播放'),'play')}${list.length>1?controls('next',msg('下一步'),'next'):''}
+ <i></i>${controls('out',msg('缩小'),'minus')}<button data-tool="reset" title="${msg("恢复原始大小")}" aria-label="${msg("恢复原始大小")}">100%</button>${controls('in',msg('放大'),'plus')}</div>`
  stage=$('#viewer .stage');canvas=$('#viewer .canvas')
  viewer.showModal()
  viewer.querySelector('button').focus({preventScroll:true})
@@ -28,7 +31,7 @@ function play(value){
  viewer.classList.toggle('paused',!value)
  const btn=viewer.querySelector('[data-tool="play"]')
  btn.innerHTML=ic(value?'pause':'play',21)
- btn.title=value?'暂停':'播放';btn.setAttribute('aria-label',btn.title)
+ btn.title=value?msg('暂停'):msg('播放');btn.setAttribute('aria-label',btn.title)
  if(value&&frames.length>1)clock=setTimeout(()=>showFrame(1,true),frames[frameNo].duration||5400)
 }
 function showFrame(dir,autoplay=false){
@@ -38,6 +41,17 @@ function showFrame(dir,autoplay=false){
  $('#viewTitle').textContent=f.title
  $('#viewNote').innerHTML=inlineMath(f.note||'')
  $('#viewMath').innerHTML=f.math?displayMath(f.math):''
+ if(f.tab){
+   const link=f.guide?`<a href="#arch/${f.guide}" class="external">${safe(getA(f.guide).name)} · ${msg('架构图谱')} ↗</a>`:''
+   $('#viewNote').insertAdjacentHTML('beforeend',' '+link)
+   $$('#viewer [data-chapter]').forEach((btn,i)=>{
+     btn.setAttribute('aria-pressed',String(i===frameNo))
+     if(i===frameNo){
+       const bar=btn.parentElement
+       bar.scrollLeft=btn.offsetLeft-(bar.clientWidth-btn.offsetWidth)/2
+     }
+   })
+ }
  $('#viewer .vnotes').scrollTop=0
  canvas.innerHTML=f.html
  stage.classList.toggle('poster',!!f.poster)
@@ -101,6 +115,9 @@ function touchEnd(e){
 const commands={close:()=>viewer.close(),prev:()=>showFrame(-1),next:()=>showFrame(1),play:()=>play(!playing),in:()=>zoomAt(scale*1.5),out:()=>zoomAt(scale/1.5),reset:()=>pose(1,0,0)}
 viewer.addEventListener('click',e=>{
  const tool=e.target.closest('button')?.dataset.tool
+ const chapter=e.target.closest('[data-chapter]')
+ if(chapter)return showFrame(Number(chapter.dataset.chapter)-frameNo)
+ if(e.target.closest('a[href^="#arch/"]'))viewer.close()
  if(tool)commands[tool]()
  if(e.target===viewer)viewer.close()
 })
@@ -108,19 +125,11 @@ viewer.addEventListener('keydown',e=>{
  const cmd={ArrowLeft:'prev',ArrowRight:'next','+':'in','=':'in','-':'out','0':'reset'}[e.key]
  if(cmd){e.preventDefault();commands[cmd]()}
 })
-viewer.addEventListener('close',()=>{if(viewer.open)return;clearTimeout(clock);fingers.clear();frames=[];viewer.replaceChildren()})
+viewer.addEventListener('close',()=>{if(viewer.open)return;clearTimeout(clock);fingers.clear();frames=[];viewer.replaceChildren();schedulePosters()})
 window.addEventListener('resize',()=>{if(viewer.open)pose(scale,tx,ty)})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&viewer.open)play(false)})
 function explain(a,start){
- openPlayer(a.steps.map((step,i)=>({type:a.name+' · 机制演示',title:step.label,html:processSVG(a.id,i),note:step.detail,math:a.math})),start)
-}
-function modelFrames(m){
- const moe=m.type==='MoE'
- const rows=[['输入',m.hidden?m.hidden+' 维':'独立上下文'],['序列混合',m.attention],[moe?'专家路由':'前馈网络',moe?(m.topk||'—')+' / '+(m.experts||'—'):'Dense']]
- return rows.map(([title,value],i)=>({
- type:m.name+' · 主干计算',title,html:`<div class="flowchart">${rows.map(([k,v],j)=>`<div class="${i===j?'lit':''}">${k}<strong>${inlineMath(v)}</strong></div>`).join('')}</div>`,
- note:[m.hidden?'每个 token 用 '+fmt(m.hidden)+' 维的隐藏向量表示。':m.summary,m.mechanism,moe?'每个 token 选择 '+(m.topk??'未披露数量的')+' 个路由专家。'+m.inference:'每个 token 都会经过该层的稠密前馈网络。'+m.inference][i]
- }))
+ openPlayer(a.steps.map((step,i)=>({type:a.name+msg(' · 机制演示'),title:step.label,html:processSVG(a.id,i),note:step.detail,math:a.math})),start)
 }
 function chartFrames(target){
  const group=target.closest('.module,#dialOut,.tablebox')||target.parentElement
@@ -129,9 +138,9 @@ function chartFrames(target){
   const copy=el.cloneNode(true)
   copy.querySelectorAll('a').forEach(a=>a.replaceWith(a.textContent))
   const rect=el.closest('tr')
-  const title=rect?.querySelector('.rankname div')?.firstChild?.textContent||group.querySelector('h3')?.textContent||'指标对比'
+  const title=rect?.querySelector('.rankname div')?.firstChild?.textContent||group.querySelector('h3')?.textContent||msg('指标对比')
   const legend=group.querySelector('.legend')?.outerHTML||''
-  return {type:'数据图表',title,html:`<div class="chartview">${legend}${copy.outerHTML}</div>`,note:el.closest('#dialOut')?.querySelector('.note')?.textContent||''}
+  return {type:msg('数据图表'),title,html:`<div class="chartview">${legend}${copy.outerHTML}</div>`,note:el.closest('#dialOut')?.querySelector('.note')?.textContent||''}
  })
 }
 main.addEventListener('click',e=>{
@@ -140,14 +149,19 @@ main.addEventListener('click',e=>{
  if(ctrl){goSlide(slide+Number(ctrl.dataset.dir));return}
  const trigger=t.closest('[data-view]'),kind=trigger?.dataset.view
  if(hero&&(kind==='hero'||!t.closest('button,a,.carousel'))){
-  openPlayer(highlights.map((h,i)=>({type:'本周焦点',title:h.title,html:art(i,'full'+i),note:h.text,poster:true,duration:7000})),slide)
- }else if(kind==='pipeline')openPlayer(modelFrames(getM(current().id)))
+  openPlayer(highlights.map((h,i)=>({type:msg('本周焦点'),title:h.title,html:art(i,'full'+i),note:h.text,poster:true,duration:posterInterval})),slide)
+ }else if(kind==='pipeline'){
+   const level=Number($('[data-level][aria-pressed=true]')?.dataset.level)
+   const list=modelFrames(getM(current().id),trigger.hasAttribute('data-from-layer')?level:-1)
+   const start=trigger.hasAttribute('data-from-layer')?list.findIndex(f=>f.positions.includes(level)):0
+   openPlayer(list,Math.max(0,start))
+ }
  else if(kind==='mix'){
   const m=getM(current().id)
-  openPlayer(m.mix.map(([name,n],i)=>({type:m.name+' · 层数占比',title:name+' · '+n+' 层',html:`<div class="mixview" data-part="${i}">${trigger.innerHTML}</div>`,note:'该类型占 '+(100*n/m.mix.reduce((s,r)=>s+r[1],0)).toFixed(1)+'%。',math:'\\frac{'+n+'}{'+m.mix.reduce((s,r)=>s+r[1],0)+'}'})))
+  openPlayer(m.mix.map(([name,n],i)=>({type:m.name+msg(' · 层数占比'),title:name+' · '+n+msg(' 层'),html:`<div class="mixview" data-part="${i}">${trigger.innerHTML}</div>`,note:msg('该类型占 ')+(100*n/m.mix.reduce((s,r)=>s+r[1],0)).toFixed(1)+'%。',math:'\\frac{'+n+'}{'+m.mix.reduce((s,r)=>s+r[1],0)+'}'})))
  }else if(kind==='logo'){
   e.preventDefault();e.stopPropagation()
-  openPlayer([{type:'模型标志',title:trigger.dataset.title,html:`<div class="logoview">${trigger.innerHTML}</div>`,note:'双击或双指缩放，放大后可拖动查看。'}])
+  openPlayer([{type:msg('模型标志'),title:trigger.dataset.title,html:`<div class="logoview">${trigger.innerHTML}</div>`,note:msg('双击或双指缩放，放大后可拖动查看。')}])
  }else if(t.closest('.diagram')&&!t.matches('.diagram > span')){
   explain(getA(current().id)||arch[0],+t.closest('.diagram').dataset.step)
  }else if(!t.closest('a,button')&&t.closest('.rankbar,.meter,.taskrow,.rankscore')){

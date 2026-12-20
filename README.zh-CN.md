@@ -6,6 +6,10 @@
 
 OpenAtlas 帮助推理和训练工程师筛选模型。2026 年 12 月 20 日版收录了 32 张模型卡、15 组架构图解，以及 18 条 Artificial Analysis v5.1 同版评测记录。
 
+首次打开时按浏览器偏好选择中文或英文。顶栏可随时切换，偏好保存在当前浏览器。离线版也包含两种语言。首页海报每 2 秒自动切换，可以暂停、滑动或点开放大。
+
+在 [DeepSeek V4.1 Flash](https://oss-llm.zhuyue.io/#model/deepseek-v41-flash) 中选中一层，点击「从此层展开架构」，可直接查看 CSA2 的全局 KV 来源与 Engram 条件记忆。推理和全参训练的显存估算并排显示，调整推理位宽不会改变训练预算。
+
 ## 回放发布历程
 
 [![世界地图按发布国聚类，气泡面积表示参数量，颜色表示同版智能指数](docs/evolution.svg)](https://oss-llm.zhuyue.io/#evolution/map)

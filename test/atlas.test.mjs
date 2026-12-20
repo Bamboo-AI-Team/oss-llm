@@ -10,7 +10,7 @@ const data=JSON.parse($('#atlas-data').textContent)
 const location={hash:''}, localStorage=new Map()
 $('#panel').showModal=function(){this.open=true}
 $('#panel').close=function(){this.open=false}
-const env={document, window:{addEventListener(){},scrollTo(){},innerWidth:1440},performance,scrollY:0, location,history:{},localStorage:{getItem:k=>localStorage.get(k),setItem:(k,v)=>localStorage.set(k,v)},setTimeout(fn,time){env.timer=fn;return fn},clearTimeout(id){if(id===env.timer)env.timer=null},console}
+const env={document, window:{navigator:{languages:["zh-CN"]},addEventListener(){},scrollTo(){},innerWidth:1440},performance,scrollY:0, location,history:{},localStorage:{getItem:k=>localStorage.get(k),setItem:(k,v)=>localStorage.set(k,v)},setTimeout(fn,time){env.delay=time;env.timer=fn;return fn},clearTimeout(id){if(id===env.timer)env.timer=null},console}
 Object.defineProperty(document,'compatMode',{value:'CSS1Compat'})
 const context=vm.createContext(env)
 const run=t=>vm.runInContext(t,context)
@@ -68,7 +68,7 @@ changeRange('#budget','0');assert($('#budgetOut .rankname'))
 changeRange('#budget',$('#budget').getAttribute('max'));assert.equal(all('#budgetOut .rankname').length,2)
 for(const id of ['kda','dsa','gdn','swa','gqa','moe','qsa']){route('#arch/'+id);const el=$('#contextDial');changeRange('#contextDial',el.getAttribute('max'));check();assert($('#dialOut').textContent.length>60)}
 route('#model/kimi-k31-pro')
-for (const input of ['#cap','#kind']){const el=$(input);el.querySelectorAll('option').forEach(option=>option.removeAttribute('selected'));el.querySelectorAll('option')[1].setAttribute('selected','');el.dispatchEvent(new window.Event('change',{bubbles:true}))}
+for (const input of ['#cap','#bits']){const el=$(input);el.querySelectorAll('option').forEach(option=>option.removeAttribute('selected'));el.querySelectorAll('option')[1].setAttribute('selected','');el.dispatchEvent(new window.Event('change',{bubbles:true}))}
 check()
 assert($('#calcResult').textContent.includes('41,723.3'));console.log('Additional budget, complexity and memory tests passed')
 
@@ -200,3 +200,95 @@ route('#compare')
 assert.equal(all('.at-short .at-bars').length,4)
 assert.equal(all('.at-short .at-bar').length,12)
 console.log('Verified maps, dates, comparisons, architecture matrix and layer diagrams')
+
+assert.equal(run('preferredLanguage(null,{languages:["zh-Hant","en"]})'),'zh')
+assert.equal(run('preferredLanguage(null,{language:"en-US"})'),'en')
+assert.equal(run('preferredLanguage(null,{languages:["de","zh-SG"]})'),'zh')
+assert.equal(run('preferredLanguage(null,{languages:["fr"]})'),'en')
+assert.equal(run('preferredLanguage("zh",{language:"en"})'),'zh')
+function checkEnglish(node=$('#main')){
+ const residual=(node.textContent+' '+[...node.querySelectorAll('[aria-label],[title],[placeholder]')].map(el=>['aria-label','title','placeholder'].map(k=>el.getAttribute(k)).join(' ')).join(' ')).match(/.{0,10}[\p{Script=Han}].{0,15}|undefined|NaN|\[object Object\]/gu)
+ assert(!residual,location.hash+' '+residual?.slice(0,5))
+}
+click('[data-lang=en]')
+assert.equal(document.documentElement.getAttribute('lang'),'en')
+assert.equal(JSON.parse(localStorage.get('oa.language')),'en')
+assert.equal(all('.at-short .at-bar').length,12)
+checkEnglish()
+for(const path of ['home','evolution/map','evolution/size','evolution/bars','evolution/links','rank','log',...data.arch.map(a=>'arch/'+a.id)]){
+ route('#'+path);check();checkEnglish()
+}
+route('#home');click('[data-action=filter]');checkEnglish($('#panel'));click('[data-action=close]')
+route('#evolution/map')
+changeRange('#at-range',$('#at-range').getAttribute('min'))
+const day=run('evo.day')
+for(const lang of ['zh','en']){
+ click('[data-lang='+lang+']')
+ assert.equal(day,run('evo.day'));assert.equal(location.hash,'#evolution/map')
+}
+let totalFrames=0
+for(const m of data.models){
+ route('#model/'+m.id)
+ checkEnglish()
+ assert.equal(all('.costlane').length,2)
+ assert.equal($('#kind'),null)
+ const train=$('.costlane.train').textContent
+ const infer=$('.costlane.infer').textContent
+ const opts=all('#bits option')
+ opts.forEach(o=>o.removeAttribute('selected'))
+ opts[0].setAttribute('selected','')
+ $('#bits').dispatchEvent(new window.Event('change',{bubbles:true}))
+ assert.equal($('.costlane.train').textContent,train)
+ assert.notEqual($('.costlane.infer').textContent,infer)
+ click('.pipeline')
+ assert(run('frames.length')>=4)
+ for(let i=0;i<run('frames.length');i++){
+   click('[data-chapter="'+i+'"]')
+   checkEnglish(v)
+   assert.equal(all('.bp-strip i').length,m.stack.order.length)
+   assert.equal(all('.bp-node').length,3)
+   totalFrames++
+ }
+ click('[data-tool=close]')
+}
+route('#model/kimi-k31-pro')
+click('[data-level="92"]')
+click('[data-lang=zh]')
+assert.equal($('[data-level][aria-pressed=true]').dataset.level,'92')
+click('.walk-layer')
+assert($('#viewTitle').textContent.includes('Gated DSA'))
+assert($('.blueprint').textContent.includes('2,048'))
+assert.equal(all('.bp-strip i.hit').length,24)
+click('[data-tool=close]')
+assert.equal(JSON.parse(localStorage.get('oa.language')),'zh')
+assert.deepEqual(JSON.parse($('#atlas-data').textContent),data)
+console.log('Verified locale persistence, selected layer, inference and training, English content and',totalFrames,'model chapters')
+
+
+route('#home')
+click('[data-slide="0"]')
+assert.equal(env.delay,2000)
+for(let i=1;i<=data.highlights.length;i++){
+  env.timer()
+  assert.equal(run('slide'),i%data.highlights.length)
+  assert.equal(env.delay,2000)
+}
+click('#posterAuto')
+assert.equal(run('posterTimer'),null)
+click('[data-dir="1"]')
+assert.equal(run('posterTimer'),null)
+click('#posterAuto')
+assert.equal(env.delay,2000)
+click('.hero [data-view=hero]')
+assert.equal(run('posterTimer'),null)
+assert.equal(run('frames[0].duration'),2000)
+click('[data-tool=close]')
+assert.equal(env.delay,2000)
+route('#model/deepseek-v41-flash')
+assert.equal(run('posterTimer'),null)
+assert($('.infer.costlane').textContent.includes('710.6 GiB'))
+click('.pipeline')
+assert.equal(run("frames.find(f=>f.tab==='CSA2').positions.join(',')"),'2,8,14,20')
+assert.equal(run("frames.find(f=>f.tab==='Engram').positions.join(',')"),'1,14')
+click('[data-tool=close]')
+console.log('Two-second poster loop, pause, resume, expanded posters and DeepSeek memory paths passed')

@@ -111,37 +111,37 @@ function processSVG(id,step) {
 }
 function architecture(a){
  const members=models.filter(m=>m.arch.includes(a.id))
- main.innerHTML=`<div class="pagehead"><h1>架构图谱</h1><p>从一次 token 计算，理解长上下文、显存和通信开销。</p></div>
+ main.innerHTML=`<div class="pagehead"><h1>${msg("架构图谱")}</h1><p>${msg("从一次 token 计算，理解长上下文、显存和通信开销。")}</p></div>
  <div class="archgrid"><aside class="cardbox sidenav">${arch.map(item=>`<a href="#arch/${item.id}" class="${a.id===item.id?'current':''}">${safe(item.name)} <span>${models.filter(m=>m.arch.includes(item.id)).length}</span></a>`).join('')}</aside>
- <div class="col"><section class="cardbox module"><div class="eyetitle">${safe(a.full)}</div><h2>${safe(a.name)}</h2><p>${safe(a.title)}</p><div class="diagrams">${a.steps.map((s,i)=>`<button class="diagram" aria-label="播放并放大 ${safe(s.label)}" data-step="${i}" aria-pressed="${i===steps}">${processSVG(a.id,i)}<i class="zoommark">${ic("expand",15)}</i><span>${safe(s.label)}</span></button>`).join('')}</div>
+ <div class="col"><section class="cardbox module"><div class="eyetitle">${safe(a.full)}</div><h2>${safe(a.name)}</h2><p>${safe(a.title)}</p><div class="diagrams">${a.steps.map((s,i)=>`<button class="diagram" aria-label="${msg("播放并放大 ")}${safe(s.label)}" data-step="${i}" aria-pressed="${i===steps}">${processSVG(a.id,i)}<i class="zoommark">${ic("expand",15)}</i><span>${safe(s.label)}</span></button>`).join('')}</div>
  <div class="stepnote" aria-live="polite">${inlineMath(a.steps[steps].detail)}</div><div class="math">${displayMath(a.math)}</div></section>
- <section class="cardbox module"><h3>${ic('chart')}复杂度与工程取舍</h3><div class="estimate">${val(a.id==='decision'?'单次读取':'预填充',complexity(a.prefill))}${val(a.id==='decision'?'生成方式':'每步解码',complexity(a.decode))}${val('历史状态',complexity(a.cache))}</div><p class="note">${inlineMath(a.notes)}</p><p>${inlineMath(a.tradeoff)}</p>${ext(a.url,'原论文与技术说明')}</section>
- ${contextLab(a)}<section class="cardbox module"><h3>采用相关机制的模型</h3><div class="linkset">${members.map(m=>`<a href="#model/${m.id}" class="chiplink">${logo(m,20)}${safe(m.name)}</a>`).join('')}</div></section></div></div>`
+ <section class="cardbox module"><h3>${ic('chart')}${msg("复杂度与工程取舍")}</h3><div class="estimate">${val(a.id==='decision'?msg('单次读取'):msg('预填充'),complexity(a.prefill))}${val(a.id==='decision'?msg('生成方式'):msg('每步解码'),complexity(a.decode))}${val(msg('历史状态'),complexity(a.cache))}</div><p class="note">${inlineMath(a.notes)}</p><p>${inlineMath(a.tradeoff)}</p>${ext(a.url,msg('原论文与技术说明'))}</section>
+ ${contextLab(a)}<section class="cardbox module"><h3>${msg("采用相关机制的模型")}</h3><div class="linkset">${members.map(m=>`<a href="#model/${m.id}" class="chiplink">${logo(m,20)}${safe(m.name)}</a>`).join('')}</div></section></div></div>`
  labChange(a)
 }
 
 function composition(m){
  if(!m.mix)return ''
  const total=m.mix.reduce((n,[,count])=>n+count,0)
- return `<div class="composition" role="button" tabindex="0" aria-label="放大查看各层占比" data-view="mix"><div class="mixbar" aria-hidden="true">${m.mix.map(([,n],i)=>`<i style="flex:${n}"></i>`).join('')}</div><div class="legend">${m.mix.map(([kind,count])=>`<span>${safe(kind)} ${tex('\\times '+count)}</span>`).join('')}</div><small>按数量汇总 ${total} 个${m.mixUnit||'注意力层'}，色条表示占比。</small></div>`
+ return `<div class="composition" role="button" tabindex="0" aria-label="${msg("放大查看各层占比")}" data-view="mix"><div class="mixbar" aria-hidden="true">${m.mix.map(([,n],i)=>`<i style="flex:${n}"></i>`).join('')}</div><div class="legend">${m.mix.map(([kind,count])=>`<span>${safe(kind)} ${tex('\\times '+count)}</span>`).join('')}</div><small>${msg("按数量汇总 ")}${total}${msg(" 个")}${m.mixUnit||msg('注意力层')}${msg("，色条表示占比。")}</small></div>`
 }
 function contextLab(a){
  if(!['kda','dsa','qsa','swa','gqa','gdn','moe'].includes(a.id))return ''
  const moe=a.id==='moe'
- return `<section class="cardbox module"><h3>${ic('calc')}${moe?'路由比例实验':'长上下文实验'}</h3><label class="lablabel">${moe?'每个 token 选中的专家数':'可见历史长度'}<strong id="dialNum"></strong><input type="range" id="contextDial" min="${moe?0:10}" max="${moe?8:20}" value="${moe?4:17}" step="1"></label><div id="dialOut" aria-live="polite"></div></section>`
+ return `<section class="cardbox module"><h3>${ic('calc')}${moe?msg('路由比例实验'):msg('长上下文实验')}</h3><label class="lablabel">${moe?msg('每个 token 选中的专家数'):msg('可见历史长度')}<strong id="dialNum"></strong><input type="range" id="contextDial" min="${moe?0:10}" max="${moe?8:20}" value="${moe?4:17}" step="1"></label><div id="dialOut" aria-live="polite"></div></section>`
 }
 function labChange(a){
  if(!$('#contextDial'))return
  const n=2**Number($('#contextDial').value),moe=a.id==='moe'
  $('#dialNum').textContent=moe?n:ctx(n)+' tokens'
  const examples={
-   kda:['逐位置 KV',n*2*128,'递推矩阵',128*128,'单头 K 和 V 各 128 维，均为 BF16。只比较核心状态，短卷积、额外门控、累加精度和混合层另计。','bytes'],
-   gdn:['逐位置 KV',n*2*128,'递推矩阵',128*128,'单头 K 和 V 各 128 维，均为 BF16。标量遗忘门不会改变递推矩阵大小，未计卷积等附加状态。','bytes'],
-   dsa:['全量注意力',n,'主注意力',Math.min(n,2048),'以 DeepSeek V3.2 为例。每次解码的主注意力最多选择 2,048 个位置，索引器仍要扫描 '+fmt(n)+' 个位置。这里比较读取位置数，不能直接换算为加速比。','positions'],
-   qsa:['全量注意力',n,'主注意力',Math.min(n,2048),'按 Qwen4 的 4 个位置一组估计。需扫描 '+fmt(n/4)+' 个分组索引，主注意力选取至多 512 组。这里的序列长度恰好能被 4 整除。','positions'],
-   swa:['全量注意力',n,'局部滑窗',Math.min(1024,n),'假设窗口大小为 1,024，统计单个局部层的 KV 位置数。混合模型的全局层仍会累积完整历史。','positions'],
-   gqa:['普通多头 · 32 头',n*2*32*128,'分组查询 · 8 组',n*2*8*128,'示例为 32 个查询头、8 组 KV、头宽 128，按单层单序列 BF16 缓存计算，不计分页和并行复制。','bytes'],
-   moe:['可选专家',896,'每步路由',n,'以 Kimi K3.1 Pro 的 896 个路由专家为例，默认选中 16 个。另有 2 个共享专家。此比例只描述路由专家，无法直接推算整网激活参数。','experts']
+   kda:[msg('逐位置 KV'),n*2*128,msg('递推矩阵'),128*128,msg('单头 K 和 V 各 128 维，均为 BF16。只比较核心状态，短卷积、额外门控、累加精度和混合层另计。'),'bytes'],
+   gdn:[msg('逐位置 KV'),n*2*128,msg('递推矩阵'),128*128,msg('单头 K 和 V 各 128 维，均为 BF16。标量遗忘门不会改变递推矩阵大小，未计卷积等附加状态。'),'bytes'],
+   dsa:[msg('全量注意力'),n,msg('主注意力'),Math.min(n,2048),msg('以 DeepSeek V3.2 为例。每次解码的主注意力最多选择 2,048 个位置，索引器仍要扫描 ')+fmt(n)+msg(' 个位置。这里比较读取位置数，不能直接换算为加速比。'),'positions'],
+   qsa:[msg('全量注意力'),n,msg('主注意力'),Math.min(n,2048),msg('按 Qwen4 的 4 个位置一组估计。需扫描 ')+fmt(n/4)+msg(' 个分组索引，主注意力选取至多 512 组。这里的序列长度恰好能被 4 整除。'),'positions'],
+   swa:[msg('全量注意力'),n,msg('局部滑窗'),Math.min(1024,n),msg('假设窗口大小为 1,024，统计单个局部层的 KV 位置数。混合模型的全局层仍会累积完整历史。'),'positions'],
+   gqa:[msg('普通多头 · 32 头'),n*2*32*128,msg('分组查询 · 8 组'),n*2*8*128,msg('示例为 32 个查询头、8 组 KV、头宽 128，按单层单序列 BF16 缓存计算，不计分页和并行复制。'),'bytes'],
+   moe:[msg('可选专家'),896,msg('每步路由'),n,msg('以 Kimi K3.1 Pro 的 896 个路由专家为例，默认选中 16 个。另有 2 个共享专家。此比例只描述路由专家，无法直接推算整网激活参数。'),'experts']
  }
  const [n1,v1,n2,v2,desc,unit]=examples[a.id]
  const show=x=>unit==='bytes'?(x*2>=1048576?fmt(x*2/1048576)+' MiB':fmt(x*2/1024)+' KiB'):fmt(x)
@@ -151,7 +151,7 @@ function budgetLab(){
  const list=aa.models.filter(m=>m.cost>=0).sort((a,b)=>a.cost-b.cost)
  const costs=[...new Set(list.map(m=>m.cost))]
  const idx=Math.max(0,costs.filter(c=>c<=1).length-1)
- return `<section class="cardbox module priceLab"><h3>${ic('calc')}同等预算下，谁的智能指数最高？</h3><label class="lablabel">每项任务的 API 预算上限 <strong id="budgetNum"></strong><input id="budget" type="range" min="0" max="${costs.length-1}" step="1" value="${idx}"></label><div id="budgetOut" aria-live="polite"></div><p class="note">滑块按收录模型的平均任务费用分档。价格采用 AA 的 API 评测口径，不包含自托管成本。</p></section>`
+ return `<section class="cardbox module priceLab"><h3>${ic('calc')}${msg("同等预算下，谁的智能指数最高？")}</h3><label class="lablabel">${msg("每项任务的 API 预算上限 ")}<strong id="budgetNum"></strong><input id="budget" type="range" min="0" max="${costs.length-1}" step="1" value="${idx}"></label><div id="budgetOut" aria-live="polite"></div><p class="note">${msg("滑块按收录模型的平均任务费用分档。价格采用 AA 的 API 评测口径，不包含自托管成本。")}</p></section>`
 }
 function budgetResult(){
  const sorted=aa.models.filter(m=>m.cost>=0).sort((a,b)=>b.score-a.score||a.cost-b.cost)
@@ -160,7 +160,7 @@ function budgetResult(){
  const pool=sorted.filter(m=>m.cost<=limit)
  $('#budgetOut').innerHTML=[true,false].map(open=>{
  const m=pool.find(r=>r.open===open)
- return `<div class="budgetcard"><span>${open?'开放权重':'闭源旗舰'}</span>${m?`<div class="rankname">${logo(m,25)}${ext(m.url,m.name,'benchlink')}</div><b>${m.score} 分</b> · ${money(m.cost)} / 任务`:'<p>所选预算内暂无收录模型</p>'}</div>`
+ return `<div class="budgetcard"><span>${open?msg('开放权重'):msg('闭源旗舰')}</span>${m?`<div class="rankname">${logo(m,25)}${ext(m.url,m.name,'benchlink')}</div><b>${m.score}${msg(" 分")}</b> · ${money(m.cost)}${msg(" / 任务")}`:msg('<p>所选预算内暂无收录模型</p>')}</div>`
  }).join('')
 }
 

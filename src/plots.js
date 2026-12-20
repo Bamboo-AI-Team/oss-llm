@@ -8,17 +8,18 @@ const atlasInk = m => {
   const s = score(m)?.score
   return s == null ? missingInk : atlasScale.filter(row => row[0] <= s).at(-1)?.[2] || missingInk
 }
-const atlasLegend = () => `<div class="at-key"><b>AA v${safe(aa.version)}</b>${[...atlasScale,[null,'暂无评分',missingInk]].map(([,label,ink])=>`<span><i style="background:${ink}"></i>${label}</span>`).join('')}</div>`
+const atlasLegend = () => `<div class="at-key"><b>AA v${safe(aa.version)}</b>${[...atlasScale,[null,msg('暂无评分'),missingInk]].map(([,label,ink])=>`<span><i style="background:${ink}"></i>${label}</span>`).join('')}</div>`
 
 // Geographic anchors represent countries, not offices or data centers.
 const atlasCenters = {US:[-100,38], FR:[2,46], CN:[104,35]}
-const metricLabels = {context:'最大上下文',total:'总参数',active:'激活参数',layers:'总层数'}
+const makeMetricLabels=()=>({context:msg('最大上下文'),total:msg('总参数'),active:msg('激活参数'),layers:msg('总层数')})
+let metricLabels=makeMetricLabels()
 const metricNumber = (m, key) => Number.isFinite(m[key]) ? m[key] : null
 const metricText = (m, key) => m[key] == null ? '—' : key === 'layers'
-  ? safe(m.layers)+(typeof m.layers === 'number'?' 层':'')
+  ? safe(m.layers)+(typeof m.layers === 'number'?' '+(m.stack?.unit||msg('层')):'')
   : key === 'context' ? ctx(m.context) : params(m[key])
 const highFirst = key => (a,b) => (metricNumber(b,key)??-1)-(metricNumber(a,key)??-1) || b.date.localeCompare(a.date)
-const atlasUnit = key => key === 'context' ? 'tokens' : key === 'layers' ? '层' : '参数'
+const atlasUnit = key => key === 'context' ? 'tokens' : key === 'layers' ? msg('层') : msg('参数')
 const chartID = (id,action='pick') => `data-at="${action}" data-id="${safe(id)}"`
 
 function bars(ms, key, shortlist=false) {
@@ -27,16 +28,16 @@ function bars(ms, key, shortlist=false) {
   const rows = items.map(m=>{
     const n = metricNumber(m,key)
     const w = peak && n != null ? n/peak*100 : 0
-    return `<a class="at-bar" href="#model/${safe(m.id)}" aria-label="${safe(m.name)}，${metricLabels[key]} ${n==null && m[key]==null?'未披露':metricText(m,key)}">
+    return `<a class="at-bar" href="#model/${safe(m.id)}" aria-label="${safe(m.name)}${bilingual("，",", ")}${metricLabels[key]} ${n==null && m[key]==null?msg('未披露'):metricText(m,key)}">
       <span>${safe(m.name)}</span><i class="${n==null?'na':''}"><b style="width:${w}%"></b></i>
       <strong title="${n!=null && key==='context'?fmt(n)+' tokens':metricText(m,key)}">${metricText(m,key)}</strong></a>`
   }).join('')
   const notes = []
-  if (key==='context') notes.push('按 token 计，1K 为 1,024，1M 为 1,048,576。')
-  if (key==='active') notes.push('采用模型卡的单 token 激活量，预填充与解码不同时取解码值。')
-  if (items.some(m=>m[key]!=null && metricNumber(m,key)==null)) notes.push('子层与完整层的定义不同，仅列原值，不参与长度排名。')
-  if (items.some(m=>m[key]==null)) notes.push('横线表示未核实。')
-  return `<section class="at-bars" data-metric="${key}"><div class="at-axis"><h3>${metricLabels[key]}</h3><span>${peak?'0 – '+(key==='context'?fmt(peak)+' tokens':key==='layers'?peak+' 层':params(peak)):'无可比数据'}</span></div>${rows}
+  if (key==='context') notes.push(msg('按 token 计，1K 为 1,024，1M 为 1,048,576。'))
+  if (key==='active') notes.push(msg('采用模型卡的单 token 激活量，预填充与解码不同时取解码值。'))
+  if (items.some(m=>m[key]!=null && metricNumber(m,key)==null)) notes.push(msg('子层与完整层的定义不同，仅列原值，不参与长度排名。'))
+  if (items.some(m=>m[key]==null)) notes.push(msg('横线表示未核实。'))
+  return `<section class="at-bars" data-metric="${key}"><div class="at-axis"><h3>${metricLabels[key]}</h3><span>${peak?'0 – '+(key==='context'?fmt(peak)+' tokens':key==='layers'?peak+msg(' 层'):params(peak)):msg('无可比数据')}</span></div>${rows}
     ${notes.length?`<p class="at-note">${notes.join('')}</p>`:''}</section>`
 }
 function shortlistPlots(ms) {
@@ -79,7 +80,7 @@ const shortModel = m=>pretty(m).replace(/ (0813|1214)$/,'').replace('DeepSeek ',
 const fix2 = n=>Number(n.toFixed(2))
 function bubbleNode(m,x,y,r,key,withLabels=false) {
   const fill=atlasInk(m), s=score(m)?.score
-  const title=`${safe(m.name)} · ${metricText(m,key)} · ${s==null?'暂无评分':'AA '+s}`
+  const title=`${safe(m.name)} · ${metricText(m,key)} · ${s==null?msg('暂无评分'):'AA '+s}`
   const label=shortModel(m)
   const showName=withLabels&&r>34&&label.length<r*.24
   const content = showName?`<text y="-3" font-size="${fix2(Math.min(21,r*.28,r*2.5/label.length))}">${safe(label)}</text>`:''
@@ -120,7 +121,7 @@ function mapPlot(ms,key) {
         <text y="6" text-anchor="middle" fill="#e8f5ff" font-size="17" font-weight="600">${code}  ·  ${group.length}</text>
       </g>${pack.map(p=>bubbleNode(p.m,p.x,p.y,p.r,key)).join('')}</g>`
   }
-  return atlasBase(1100,460,shapes,'按发布国家分组的模型气泡地图')
+  return atlasBase(1100,460,shapes,msg('按发布国家分组的模型气泡地图'))
 }
 
 // Keep each row centered. Layout uses explicit radii, never a minimum data value.
@@ -147,5 +148,5 @@ function sizePlot(ms,key,narrow=false) {
     }
     y+=2*mid
   }
-  return atlasBase(width,y+20,nodes,'按参数量从大到小排列的模型气泡')
+  return atlasBase(width,y+20,nodes,msg('按参数量从大到小排列的模型气泡'))
 }

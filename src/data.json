@@ -29,6 +29,25 @@
   "history": [
     {
       "date": "2026-12-20",
+      "title": "中英文切换、分层架构播放与显存对照",
+      "items": [
+        {
+          "text": "首页海报每两秒自动切换，浏览器语言决定首次显示的界面与模型说明。",
+          "url": "https://github.com/Bamboo-AI-Team/oss-llm/blob/main/src/carousel.js"
+        },
+        {
+          "text": "从模型层序图进入内部结构，查看 DeepSeek V4.1 Flash 的 KV 来源、索引重算和 Engram 所在层。",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/config.json",
+          "id": "deepseek-v41-flash"
+        },
+        {
+          "text": "推理权重与全参 AdamW 训练状态在相同单卡容量下并排估算。",
+          "url": "https://github.com/Bamboo-AI-Team/oss-llm/blob/main/src/views.js"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
       "title": "新增发布地图、参数对比和模型层序图",
       "items": [
         {
@@ -270,6 +289,28 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro",
       "stack": {
+        "config": {
+          "vocab_size": 163840,
+          "num_key_value_heads": 96,
+          "kv_lora_rank": 512,
+          "v_head_dim": 128,
+          "qk_rope_head_dim": 64,
+          "intermediate_size": 33792,
+          "moe_intermediate_size": 3072,
+          "attn_res_block_size": 12,
+          "routed_expert_hidden_size": 3584,
+          "topk_group": 1,
+          "linear_attn_config": {
+            "num_heads": 96,
+            "head_dim": 128,
+            "short_conv_kernel_size": 4
+          },
+          "dsa_config": {
+            "index_topk": 2048,
+            "index_num_heads": 32,
+            "index_head_dim": 128
+          }
+        },
         "order": "000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100011",
         "kinds": [
           [
@@ -392,6 +433,23 @@
       "likesRounded": true,
       "popSource": "https://huggingface.co/moonshotai/Kimi-K3",
       "stack": {
+        "config": {
+          "vocab_size": 163840,
+          "num_key_value_heads": 96,
+          "kv_lora_rank": 512,
+          "v_head_dim": 128,
+          "qk_rope_head_dim": 64,
+          "intermediate_size": 33792,
+          "moe_intermediate_size": 3072,
+          "attn_res_block_size": 12,
+          "routed_expert_hidden_size": 3584,
+          "topk_group": 1,
+          "linear_attn_config": {
+            "num_heads": 96,
+            "head_dim": 128,
+            "short_conv_kernel_size": 4
+          }
+        },
         "order": "000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100011",
         "kinds": [
           [
@@ -514,6 +572,22 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct",
       "stack": {
+        "config": {
+          "vocab_size": 163840,
+          "head_dim": 72,
+          "num_key_value_heads": 32,
+          "kv_lora_rank": 512,
+          "v_head_dim": 128,
+          "qk_rope_head_dim": 64,
+          "intermediate_size": 9216,
+          "moe_intermediate_size": 1024,
+          "topk_group": 1,
+          "linear_attn_config": {
+            "num_heads": 32,
+            "head_dim": 128,
+            "short_conv_kernel_size": 4
+          }
+        },
         "order": "000100010001000100010001001",
         "kinds": [
           [
@@ -631,6 +705,24 @@
       "likesRounded": true,
       "popSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "stack": {
+        "config": {
+          "kv_source_layer_ids": [2, 8, 14, 20],
+          "index_source_layer_ids": [2, 8, 14, 20, 24, 28, 32, 36],
+          "engram_layer_ids": [1, 14],
+          "engram_max_ngram_size": 4,
+          "engram_n_heads": 8,
+          "engram_head_dim": 256,
+          "compress_ratios": [0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+          "vocab_size": 129280,
+          "head_dim": 512,
+          "num_key_value_heads": 1,
+          "qk_rope_head_dim": 64,
+          "index_n_heads": 32,
+          "index_topk": 512,
+          "moe_intermediate_size": 2304,
+          "sliding_window": 128,
+          "hc_mult": 4
+        },
         "order": "0000000000000000000011111111111111111111",
         "kinds": [
           [
@@ -739,6 +831,17 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
       "stack": {
+        "config": {
+          "vocab_size": 129280,
+          "head_dim": 512,
+          "num_key_value_heads": 1,
+          "qk_rope_head_dim": 64,
+          "index_n_heads": 64,
+          "index_topk": 1024,
+          "moe_intermediate_size": 3072,
+          "sliding_window": 128,
+          "hc_mult": 4
+        },
         "order": "0010101010101010101010101010101010101010101010101010101010101",
         "kinds": [
           [
@@ -852,6 +955,19 @@
       "likesRounded": true,
       "popSource": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
       "stack": {
+        "config": {
+          "vocab_size": 129280,
+          "num_key_value_heads": 128,
+          "kv_lora_rank": 512,
+          "v_head_dim": 128,
+          "qk_rope_head_dim": 64,
+          "index_n_heads": 64,
+          "index_topk": 2048,
+          "intermediate_size": 18432,
+          "moe_intermediate_size": 2048,
+          "n_group": 8,
+          "topk_group": 4
+        },
         "order": "0000000000000000000000000000000000000000000000000000000000000",
         "kinds": [
           [
@@ -964,6 +1080,20 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
       "stack": {
+        "config": {
+          "vocab_size": 248320,
+          "head_dim": 256,
+          "num_key_value_heads": 2,
+          "moe_intermediate_size": 512,
+          "linear_num_key_heads": 16,
+          "linear_num_value_heads": 32,
+          "linear_key_head_dim": 128,
+          "linear_value_head_dim": 128,
+          "linear_conv_kernel_dim": 4,
+          "indexer_n_heads": 4,
+          "indexer_budget": 2048,
+          "indexer_compress_ratio": 4
+        },
         "order": "0001000100010001000100010001000100010001",
         "kinds": [
           [
@@ -1063,6 +1193,17 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B",
       "stack": {
+        "config": {
+          "vocab_size": 248320,
+          "head_dim": 256,
+          "num_key_value_heads": 4,
+          "intermediate_size": 17408,
+          "linear_num_key_heads": 16,
+          "linear_num_value_heads": 48,
+          "linear_key_head_dim": 128,
+          "linear_value_head_dim": 128,
+          "linear_conv_kernel_dim": 4
+        },
         "order": "0001000100010001000100010001000100010001000100010001000100010001",
         "kinds": [
           [
@@ -1163,6 +1304,20 @@
       "likesRounded": true,
       "popSource": "https://huggingface.co/zai-org/GLM-5.3",
       "stack": {
+        "config": {
+          "vocab_size": 154880,
+          "head_dim": 192,
+          "num_key_value_heads": 64,
+          "kv_lora_rank": 512,
+          "v_head_dim": 256,
+          "qk_rope_head_dim": 64,
+          "index_n_heads": 32,
+          "index_topk": 2048,
+          "intermediate_size": 12288,
+          "moe_intermediate_size": 2048,
+          "n_group": 1,
+          "topk_group": 1
+        },
         "order": "000111011101110111011101110111011101110111011101110111011101110111011101110111",
         "kinds": [
           [
@@ -1269,6 +1424,24 @@
       "likesRounded": true,
       "popSource": "https://huggingface.co/zai-org/GLM-5.3-Flash",
       "stack": {
+        "config": {
+          "vocab_size": 154880,
+          "num_key_value_heads": 64,
+          "kv_lora_rank": 512,
+          "v_head_dim": 256,
+          "index_n_heads": 32,
+          "index_topk": 2048,
+          "intermediate_size": 12288,
+          "moe_intermediate_size": 2048,
+          "hc_mult": 4,
+          "n_group": 1,
+          "topk_group": 1,
+          "linear_attn_config": {
+            "num_heads": 64,
+            "head_dim": 128,
+            "short_conv_kernel_size": 4
+          }
+        },
         "order": "000100010001000100010001000100010001000100010",
         "kinds": [
           [
@@ -1367,6 +1540,18 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
       "stack": {
+        "config": {
+          "vocab_size": 200064,
+          "head_dim": 128,
+          "num_key_value_heads": 4,
+          "intermediate_size": 3072,
+          "dense_intermediate_size": 12288,
+          "sparse_attention_config": {
+            "sparse_topk_blocks": 16,
+            "sparse_block_size": 128,
+            "sparse_num_index_heads": 4
+          }
+        },
         "order": "111111111111111111111111111111111111111111111111111111111111",
         "kinds": [
           [
@@ -1476,6 +1661,18 @@
       "likesRounded": true,
       "popSource": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
       "stack": {
+        "config": {
+          "vocab_size": 200064,
+          "head_dim": 128,
+          "num_key_value_heads": 4,
+          "intermediate_size": 3072,
+          "dense_intermediate_size": 12288,
+          "sparse_attention_config": {
+            "sparse_topk_blocks": 16,
+            "sparse_block_size": 128,
+            "sparse_num_index_heads": 4
+          }
+        },
         "order": "000111111111111111111111111111111111111111111111111111111111",
         "kinds": [
           [
@@ -1581,6 +1778,18 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
       "stack": {
+        "config": {
+          "vocab_size": 152576,
+          "head_dim": 192,
+          "num_key_value_heads": 8,
+          "v_head_dim": 128,
+          "intermediate_size": 16384,
+          "moe_intermediate_size": 2048,
+          "sliding_window": 128,
+          "n_group": 1,
+          "topk_group": 1,
+          "sliding_window_size": 128
+        },
         "order": "0111111011111110111111101111111011111110111111101111111011111101111110",
         "kinds": [
           [
@@ -1686,6 +1895,28 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "stack": {
+        "config": {
+          "vocab_size": 262144,
+          "head_dim": 256,
+          "hidden_dim": 22528,
+          "n_kv_heads": 1,
+          "moe": {
+            "expert_hidden_dim": 7168,
+            "expert_latent_dim": 1536
+          },
+          "gdp": {
+            "n_qk_heads": 40,
+            "n_v_heads": 40,
+            "qk_head_dim": 128,
+            "v_head_dim": 64,
+            "conv_kernel_size": 4,
+            "num_householder": 3
+          },
+          "dsa": {
+            "n_heads": 8,
+            "topk": 2048
+          }
+        },
         "order": "03030120202012020201202020120202012020201202020120202020120202012020201202020120202012020303",
         "kinds": [
           [
@@ -1798,6 +2029,28 @@
       "likesRounded": true,
       "popSource": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "stack": {
+        "config": {
+          "vocab_size": 262144,
+          "head_dim": 256,
+          "hidden_dim": 12288,
+          "n_kv_heads": 1,
+          "moe": {
+            "expert_hidden_dim": 4096,
+            "expert_latent_dim": 768
+          },
+          "gdp": {
+            "n_qk_heads": 24,
+            "n_v_heads": 24,
+            "qk_head_dim": 128,
+            "v_head_dim": 64,
+            "conv_kernel_size": 4,
+            "num_householder": 3
+          },
+          "dsa": {
+            "n_heads": 4,
+            "topk": 2048
+          }
+        },
         "order": "030301202020120202020120202020120202020120202020120202020120202012020303",
         "kinds": [
           [
@@ -1905,6 +2158,21 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/tencent/Hy4",
       "stack": {
+        "config": {
+          "vocab_size": 120832,
+          "head_dim": 64,
+          "num_key_value_heads": 8,
+          "kv_lora_rank": 512,
+          "v_head_dim": 256,
+          "qk_rope_head_dim": 64,
+          "index_n_heads": 32,
+          "index_topk": 2048,
+          "intermediate_size": 18432,
+          "moe_intermediate_size": 2048,
+          "hc_mult": 4,
+          "n_group": 1,
+          "topk_group": 1
+        },
         "order": "001110111011101110111011101110111011101110111011101110111011101110111011101110",
         "kinds": [
           [
@@ -2009,6 +2277,19 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
       "stack": {
+        "config": {
+          "vocab_size": 157184,
+          "head_dim": 128,
+          "num_key_value_heads": 64,
+          "kv_lora_rank": 512,
+          "v_head_dim": 128,
+          "qk_rope_head_dim": 64,
+          "intermediate_size": 10240,
+          "moe_intermediate_size": 1280,
+          "short_conv_kernel_size": 4,
+          "n_group": 8,
+          "topk_group": 4
+        },
         "order": "000000010000000100000001000000010000000100000001000000010000000100000001",
         "kinds": [
           [
@@ -2109,6 +2390,14 @@
       "likesRounded": true,
       "popSource": "https://huggingface.co/Amazon-FMR/Ergo",
       "stack": {
+        "config": {
+          "vocab_size": 262144,
+          "head_dim": 128,
+          "num_key_value_heads": 8,
+          "intermediate_size": 4096,
+          "moe_intermediate_size": 4096,
+          "local_attention_window": 512
+        },
         "order": "0001000100010001000100010001000100010001000100010001000100010001",
         "kinds": [
           [
@@ -2210,6 +2499,14 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Mini",
       "stack": {
+        "config": {
+          "vocab_size": 201024,
+          "head_dim": 128,
+          "num_key_value_heads": 8,
+          "intermediate_size": 1152,
+          "n_layers_per_attn_res_block": 6,
+          "sliding_window_size": 1024
+        },
         "order": "000001000001000001000001",
         "kinds": [
           [
@@ -2308,6 +2605,14 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
       "stack": {
+        "config": {
+          "vocab_size": 201024,
+          "head_dim": 128,
+          "num_key_value_heads": 8,
+          "intermediate_size": 2304,
+          "n_layers_per_attn_res_block": 6,
+          "sliding_window_size": 1024
+        },
         "order": "000001000001000001000001000001000001000001000001",
         "kinds": [
           [
@@ -2407,6 +2712,16 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
       "stack": {
+        "config": {
+          "vocab_size": 151936,
+          "head_dim": 128,
+          "num_key_value_heads": 8,
+          "intermediate_size": 20480,
+          "moe_intermediate_size": 2560,
+          "sliding_window": 512,
+          "n_group": 8,
+          "topk_group": 4
+        },
         "order": "0000010000010000010000010000010000010000010000010001",
         "kinds": [
           [
@@ -2580,6 +2895,19 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
       "stack": {
+        "config": {
+          "vocab_size": 131072,
+          "head_dim": 128,
+          "num_key_value_heads": 2,
+          "intermediate_size": 2688,
+          "moe_intermediate_size": 2688,
+          "mamba_num_heads": 128,
+          "mamba_head_dim": 64,
+          "ssm_state_size": 128,
+          "moe_latent_size": 1024,
+          "n_group": 1,
+          "topk_group": 1
+        },
         "order": "0101010210101010210101010210101010102101010101021010101010210101010102101010102101010101",
         "kinds": [
           [
@@ -2681,6 +3009,19 @@
       "popSource": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
       "checkpoint": 561,
       "stack": {
+        "config": {
+          "vocab_size": 131072,
+          "head_dim": 128,
+          "num_key_value_heads": 2,
+          "intermediate_size": 5120,
+          "moe_intermediate_size": 5120,
+          "mamba_num_heads": 256,
+          "mamba_head_dim": 64,
+          "ssm_state_size": 128,
+          "moe_latent_size": 2048,
+          "n_group": 1,
+          "topk_group": 1
+        },
         "order": "010101021010102101010102101010102101010210101010210101010210101021010101021010101021010102101010102101010101",
         "kinds": [
           [
@@ -2784,6 +3125,15 @@
       "likesRounded": true,
       "popSource": "https://huggingface.co/google/gemma-4-31B-it",
       "stack": {
+        "config": {
+          "vocab_size": 262144,
+          "head_dim": 256,
+          "num_key_value_heads": 16,
+          "global_head_dim": 512,
+          "num_global_key_value_heads": 4,
+          "intermediate_size": 21504,
+          "sliding_window": 1024
+        },
         "order": "000001000001000001000001000001000001000001000001000001000001",
         "kinds": [
           [
@@ -2885,6 +3235,16 @@
       "likesRounded": true,
       "popSource": "https://huggingface.co/google/gemma-4-26B-A4B-it",
       "stack": {
+        "config": {
+          "vocab_size": 262144,
+          "head_dim": 256,
+          "num_key_value_heads": 8,
+          "global_head_dim": 512,
+          "num_global_key_value_heads": 2,
+          "intermediate_size": 2112,
+          "moe_intermediate_size": 704,
+          "sliding_window": 1024
+        },
         "order": "000001000001000001000001000001",
         "kinds": [
           [
@@ -2979,6 +3339,12 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/allenai/Olmo-3.1-32B-Think",
       "stack": {
+        "config": {
+          "vocab_size": 100278,
+          "num_key_value_heads": 8,
+          "intermediate_size": 27648,
+          "sliding_window": 4096
+        },
         "order": "0001000100010001000100010001000100010001000100010001000100010001",
         "kinds": [
           [
@@ -3078,6 +3444,13 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/api/models/openai/gpt-oss-120b",
       "stack": {
+        "config": {
+          "vocab_size": 201088,
+          "head_dim": 64,
+          "num_key_value_heads": 8,
+          "intermediate_size": 2880,
+          "sliding_window": 128
+        },
         "order": "010101010101010101010101010101010101",
         "kinds": [
           [
@@ -3271,6 +3644,23 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/tencent/Hy4-flash",
       "stack": {
+        "config": {
+          "vocab_size": 120832,
+          "head_dim": 64,
+          "num_key_value_heads": 32,
+          "kv_lora_rank": 512,
+          "v_head_dim": 256,
+          "qk_rope_head_dim": 64,
+          "index_n_heads": 16,
+          "index_topk": 2048,
+          "intermediate_size": 13824,
+          "moe_intermediate_size": 1536,
+          "sliding_window": 512,
+          "routed_expert_hidden_size": 1536,
+          "hc_mult": 4,
+          "n_group": 1,
+          "topk_group": 1
+        },
         "order": "001110111011101110111011101110111011101110",
         "kinds": [
           [
@@ -3381,6 +3771,24 @@
         ]
       ],
       "stack": {
+        "config": {
+          "vocab_size": 154880,
+          "num_key_value_heads": 64,
+          "kv_lora_rank": 512,
+          "v_head_dim": 256,
+          "index_n_heads": 32,
+          "index_topk": 2048,
+          "intermediate_size": 12288,
+          "moe_intermediate_size": 2048,
+          "hc_mult": 4,
+          "n_group": 1,
+          "topk_group": 1,
+          "linear_attn_config": {
+            "num_heads": 64,
+            "head_dim": 128,
+            "short_conv_kernel_size": 4
+          }
+        },
         "order": "000100010001000100010001000100010001000100010",
         "kinds": [
           [
@@ -3451,6 +3859,12 @@
       "likesRounded": false,
       "popSource": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
       "stack": {
+        "config": {
+          "vocab_size": 131072,
+          "head_dim": 128,
+          "num_key_value_heads": 8,
+          "intermediate_size": 14336
+        },
         "order": "0000000000000000000000000000000000",
         "kinds": [
           [

@@ -9,9 +9,17 @@
 
 # OpenAtlas
 
-**Which open-weight model fits your workload?** OpenAtlas brings model cards, architecture diagrams and task costs into one Chinese-language reference for inference and training engineers. Pick up to four checkpoints, compare their memory requirements, then follow the evidence back to the weights, config and paper.
+**Which open-weight model fits your workload?** OpenAtlas brings model cards, architecture diagrams and task costs into one bilingual reference for inference and training engineers. Pick up to four checkpoints, compare their memory requirements, then follow the evidence back to the weights, config and paper.
 
 The **20 December 2026** release includes **32 model cards**, **15 architecture walkthroughs** and **18 evaluations** from Artificial Analysis Intelligence Index v5.1. [See what changed →](https://oss-llm.zhuyue.io/#log)
+
+## Explore in English or Chinese
+
+OpenAtlas follows the first supported browser language and defaults to English. Switch with **中文 / EN** in the header. Your preference stays in this browser, including when you open the self-contained release offline. The home posters advance every two seconds. Pause them to read, or swipe to move between highlights.
+
+1. Open [DeepSeek V4.1 Flash](https://oss-llm.zhuyue.io/#model/deepseek-v41-flash). Choose a layer and launch **Explore from this layer**. Jump to CSA2 to find the sources of shared KV, or Engram for conditional memory.
+2. In [Kimi K3.1 Pro](https://oss-llm.zhuyue.io/#model/kimi-k31-pro), choose layer 93 and compare its retrieval path with KDA. The MoE grid highlights 16 of 896 routed experts. Positions illustrate the count. They do not represent a recorded token.
+3. Compare inference weights against BF16 full training with AdamW in the same view. Change 4, 8 or 16-bit inference precision and per-GPU capacity. Estimates are ideal sharding floors before cache, activations and communication.
 
 ## Watch the catalog grow
 

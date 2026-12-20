@@ -1,5 +1,6 @@
 function modal(title,content){
- panel.innerHTML=`<div class="dialoghead"><h2>${title}</h2><button class="icon" data-action="close" aria-label="关闭">${ic('x',22)}</button></div>${content}`
+ stopPosters()
+ panel.innerHTML=`<div class="dialoghead"><h2>${title}</h2><button class="icon" data-action="close" aria-label="${msg("关闭")}">${ic('x',22)}</button></div>${content}`
  if(!panel.open)panel.showModal()
 }
 function current(){
@@ -7,12 +8,13 @@ function current(){
  return {name:name||'home',id}
 }
 function route(){
+ stopPosters();drag=null;overAction=false
  atlasTimer()
  if(viewer.open)viewer.close();if(panel.open)panel.close()
  const {name,id}=current()
  const pg=navs[name]?name:'home'
  header(pg)
- document.title= (name==='model'&&getM(id)?getM(id).name:name==='compare'?'模型对比':navs[pg])+' · OpenAtlas'
+ document.title= (name==='model'&&getM(id)?getM(id).name:name==='compare'?msg('模型对比'):navs[pg])+' · OpenAtlas'
  steps=0
  if(name==='model'&&getM(id))modelPage(getM(id))
  else if(name==='compare')comparePage()
@@ -29,7 +31,7 @@ function route(){
 function toggleCompare(id){
  if(compare.includes(id))compare=compare.filter(k=>k!==id)
  else if(compare.length<4)compare.push(id)
- else return toast('最多对比 4 个模型，请先移除一个。')
+ else return toast(msg('最多对比 4 个模型，请先移除一个。'))
  syncCompare()
 }
 function syncCompare(){
@@ -48,13 +50,14 @@ document.addEventListener('click',e=>{
    if(b.matches('nav a,.brand'))backY=0
    if(b.hash===location.hash)window.scrollTo(0,0)
  }
+ if(d.lang)return switchLanguage(d.lang)
  if(d.action==='theme'){
    let html=document.documentElement
    html.dataset.theme=html.dataset.theme==='dark'?'light':'dark'
    storage('theme',html.dataset.theme);header(navs[current().name]?current().name:'home')
  }
  if(d.slide!=null)goSlide(+d.slide)
- if(d.action==='method')modal('关于 OpenAtlas',`<div class="method">${method()}</div>`)
+ if(d.action==='method')modal(msg('关于 OpenAtlas'),`<div class="method">${method()}</div>`)
  if(d.action==='filter')filterModal()
  if(d.action==='close')panel.close()
  if(d.action==='clearFilters'||d.filter){
@@ -68,7 +71,7 @@ document.addEventListener('click',e=>{
  if(d.layout){layout=d.layout;storage('layout',layout);home()}
  if(d.save){
    if(saved.includes(d.save)) saved=saved.filter(i=>i!==d.save)
-   else {saved.push(d.save);toast('已收藏，可在筛选中选择「只看收藏」')}
+   else {saved.push(d.save);toast(msg('已收藏，可在筛选中选择「只看收藏」'))}
    storage('saved',saved)
    if(filters.kept&&$('#results'))results()
    else b.outerHTML=saveBtn(getM(d.save))
@@ -87,7 +90,7 @@ document.addEventListener('change',e=>{
  if(id==='sort'){sortBy=value;results()}
  if(id==='rankSort'){sortRank=value;ranks()}
  if(id==='pick'&&value)toggleCompare(value)
- if(['kind','bits','cap'].includes(id))recalc()
+ if(['bits','cap'].includes(id))recalc()
 })
 document.addEventListener('keydown',e=>{
  if(viewer.open)return

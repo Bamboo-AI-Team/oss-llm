@@ -4,6 +4,7 @@ import { runInNewContext } from 'node:vm'
 const source = readFileSync('src/diagrams.js', 'utf8')
 const logo = readFileSync('src/index.html','utf8').match(/<svg viewBox="0 0 36 36"[^>]*>.*?<\/svg>/)[0]
 const { heroArt, processSVG } = runInNewContext(source + '\n;({heroArt,processSVG})', {
+  msg: s=>s,
   logoSVG: () => logo.replace('width="34" height="34"','width="1em" height="1em"'),
   mathLabel: () => ''
 })
@@ -51,6 +52,7 @@ ${dsa}`))
 const data = JSON.parse(readFileSync('src/data.json','utf8'))
 const charts = ['land','plots'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const { mapPlot, atlasScale } = runInNewContext(charts+'\n;({mapPlot,atlasScale})', {
+  msg: s=>s,
   models:data.models, pretty:m=>m.name,
   score:m=>data.aa.models.find(a=>a.id===m.id),
   safe:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),
