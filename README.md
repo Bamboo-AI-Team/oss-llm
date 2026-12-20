@@ -1,0 +1,94 @@
+[![OpenAtlas by Zhuyue AI. Explore open-weight language models for inference and training.](docs/openatlas.svg)](https://oss-llm.zhuyue.io/)
+
+<p align="center">
+  <strong><a href="https://oss-llm.zhuyue.io/">Explore OpenAtlas ↗</a></strong> &nbsp; · &nbsp;
+  <a href="https://github.com/Bamboo-AI-Team/oss-llm/releases/latest/download/OpenAtlas.html">Download offline</a> &nbsp; · &nbsp;
+  <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp;
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
+
+# OpenAtlas
+
+**Which open-weight model fits your workload?** OpenAtlas brings model cards, architecture diagrams and task costs into one Chinese-language reference for inference and training engineers. Pick up to four checkpoints, compare their memory requirements, then follow the evidence back to the weights, config and paper.
+
+The **20 December 2026** release includes **32 model cards**, **15 architecture walkthroughs** and **18 evaluations** from Artificial Analysis Intelligence Index v5.1. [See what changed →](https://oss-llm.zhuyue.io/#log)
+
+## Start with an engineering question
+
+| Question | Try this |
+| --- | --- |
+| Can I fit the weights on my GPUs? | Open [Kimi K3.1 Pro](https://oss-llm.zhuyue.io/#model/kimi-k31-pro), change precision and GPU capacity, then check how many parameters are active per token. |
+| What happens as the prefix grows? | Compare [Kimi Delta Attention](https://oss-llm.zhuyue.io/#arch/kda) and [DeepSeek Sparse Attention](https://oss-llm.zhuyue.io/#arch/dsa). Move the context slider and inspect the retained state. |
+| Which model should I benchmark first? | Filter the [catalog](https://oss-llm.zhuyue.io/#home) by country or architecture, then [compare](https://oss-llm.zhuyue.io/#compare) licenses, routing, inference and training notes side by side. |
+| Is a hosted model worth the extra cost? | Open the [leaderboard](https://oss-llm.zhuyue.io/#rank). Compare individual tasks and adjust the budget to see the strongest recorded runs within it. |
+
+## Follow one token through sparse attention
+
+[![Three stages of DeepSeek Sparse Attention. An indexer scores twelve positions. The four highest scores select the keys and values used by attention.](docs/dsa.svg)](https://oss-llm.zhuyue.io/#arch/dsa)
+
+The indexer scores the prefix. The main attention operation then reads a shortlist of keys and values. In this toy example it reads four of twelve positions. **That does not imply a threefold speedup.** The indexer, top-k selection and memory access still cost time. [Play the diagram](https://oss-llm.zhuyue.io/#arch/dsa) to explore the difference between prefill and decode.
+
+On a phone, swipe the featured models or tap a diagram to play, pause, pinch to zoom and pan. Math is typeset with bundled KaTeX. The app works offline, including fonts and diagrams. External references require a connection. Favorites, comparisons and theme preferences stay in the browser.
+
+## Run locally
+
+With **Node.js 22+**, build a single HTML file using only Node's standard library.
+
+```sh
+git clone https://github.com/Bamboo-AI-Team/oss-llm.git
+cd oss-llm
+node scripts/build.mjs
+```
+
+Open `dist/index.html` directly, or start a local development server.
+
+```sh
+npm ci
+npm test
+npm run dev
+```
+
+Tests exercise every model and architecture, sorting, filtering, the comparison tray, KaTeX, budget and memory calculators, and touch gestures. Run `node scripts/illustrate.mjs` to regenerate the README illustrations from the same drawing functions used in the app.
+
+## Query the catalog
+
+[The JSON catalog](src/data.json) is readable without running the UI. For example, list the checkpoints that use DSA, ordered by release date.
+
+```js
+// Run with node --input-type=module in the repository root.
+import { readFileSync } from 'node:fs'
+const atlas = JSON.parse(readFileSync('src/data.json', 'utf8'))
+console.table(atlas.models
+  .filter(m => m.arch.includes('dsa'))
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .map(m => ({
+    model: m.name, released: m.date, totalB: m.total,
+    activeB: m.active, contextTokens: m.context, license: m.license
+  })))
+```
+
+### Reading the numbers
+
+- **Memory.** Total parameters drive weight storage. Active parameters describe the computation path. Budget separately for KV cache, activations, workspace, sharding and optimizer state before sizing a cluster.
+- **Popularity.** Downloads cover a rolling 30-day window. Likes are a snapshot. Each card records the original [Hugging Face](https://huggingface.co/models) repository and its own observation date.
+- **Scores.** The [Artificial Analysis leaderboard](https://artificialanalysis.ai/leaderboards/models) is compared within one [index version](https://artificialanalysis.ai/methodology/intelligence-benchmarking). Check reasoning mode, task version and API cost per task. Publisher benchmarks remain on individual cards. Missing values are unknown.
+- **Licensing.** Check the original license for the exact checkpoint before serving it or training derivatives. Access to weights alone tells you little about redistribution rights.
+
+## Find your way around the source
+
+| Area | Files |
+| --- | --- |
+| Records, evidence and change history | [data.json](src/data.json) · [contribution guide](CONTRIBUTING.md) |
+| Layout and interactions | [template](src/index.html) · [styles](src/styles.css) · [views](src/views.js) · [navigation](src/navigation.js) |
+| Interactive illustrations | [SVG primitives](src/diagrams.js) · [math](src/math.js) · [carousel](src/carousel.js) · [viewer](src/viewer.js) |
+| Build and validation | [bundler](scripts/build.mjs) · [UI tests](test/atlas.test.mjs) · [CI](.github/workflows/check.yml) · [live check](scripts/verify.mjs) |
+
+### Deploy your own copy
+
+Any static host can serve `dist/`. On Cloudflare Pages, connect your fork, select the production branch, use `node scripts/build.mjs` and set the output directory to `dist`. Choose a unique project name in [wrangler.jsonc](wrangler.jsonc). All routes use hash fragments, so deep links work on static hosts. `npm run verify` checks the Zhuyue deployment against the local build. Change the URL in [the verifier](scripts/verify.mjs) for your own deployment.
+
+## Contribute
+
+[Suggest a correction](https://github.com/Bamboo-AI-Team/oss-llm/issues/new) with the checkpoint, disputed field and primary source. To add a model or mechanism, follow the [data and diagram guide](CONTRIBUTING.md). Contributions in English and Chinese are welcome.
+
+Published by [Zhuyue AI](https://zhuyue.io/) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

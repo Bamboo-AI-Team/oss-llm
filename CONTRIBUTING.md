@@ -1,0 +1,44 @@
+# Contributing to OpenAtlas
+
+Small, sourced corrections are welcome. Open an [issue](https://github.com/Bamboo-AI-Team/oss-llm/issues/new) or send a pull request. Include the exact checkpoint, the old and new values, the date you checked them, and a direct link to the evidence. Write UI copy in Simplified Chinese. English and Chinese are both welcome in discussion.
+
+## Add or update a checkpoint
+
+Edit [src/data.json](src/data.json). Use a nearby record of the same model type as a starting point. Keep stable IDs so bookmarks and links continue to work.
+
+| Fields | Meaning and evidence |
+| --- | --- |
+| `id`, `name`, `org`, `country`, `date` | Unique route slug, exact model variant, publisher, country code and public release date in YYYY-MM-DD. Check the release announcement and weight history. |
+| `hf`, `sources`, `license` | Original repository slug, labeled HTTPS links and license for this checkpoint. Include the model card, config, license and technical report when available. |
+| `total`, `active`, `context`, `precision` | Parameter counts in billions and context in tokens. Record separate prefill and decode behavior in the notes when it differs. State weight and activation formats separately. |
+| `layers`, `hidden`, `heads`, `kv`, `experts`, `topk`, `shared` | Cross-check the published configuration. Distinguish routed and shared experts. Document any discrepancy with a paper. |
+| `arch`, `highlight`, `mechanism`, `inference`, `training` | Reference existing mechanism IDs. Explain what changes for caching, kernels, communication or training. Identify assumptions behind estimates. |
+| `downloads`, `likes`, `popDate`, `popSource` | Original Hugging Face repository's rolling 30-day downloads, likes, actual observation date and evidence. Retain earlier dates if collection fails. Mark rounded values explicitly. |
+| `bench` | Record the named task, score and direct source. Keep variants, tools, reasoning settings and benchmark versions distinct. |
+
+Use `null` for unknown numeric values. Keep a measured zero. Do not fill gaps with figures from a related checkpoint. Confirm that missing fields render correctly.
+
+### Leaderboard and history
+
+1. Check `aa.version`, `aa.date`, the [methodology](https://artificialanalysis.ai/methodology/intelligence-benchmarking) and each run's mode before updating `aa.models`. A version change requires a coherent replacement of the comparison set. Compare only matching task versions. Keep task cost, time and token prices separate.
+2. Update `highlights` to reference real model IDs. Add a dated entry to the front of `history` with a primary URL for each change. Preserve older entries and update `updated` only after review.
+3. Check totals and charts against the source records. Include any remaining gaps in your pull request.
+
+## Add a walkthrough
+
+Add an `arch` record with three labeled steps, a paper link, LaTeX math and notes on prefill, decode, cache and tradeoffs. Escape backslashes in JSON. Implement the three visual states in [diagrams.js](src/diagrams.js), add math labels in [math.js](src/math.js) as needed, and connect at least one model. State which values are illustrative. Check labels at phone width and in dark mode.
+
+## Check your change
+
+```sh
+npm ci
+npm test
+npm run dev
+```
+
+- Open the affected model, check its sources, compare it with another model and exercise the memory or budget control.
+- Verify the mobile carousel, playback, pinch zoom and formula rendering. Open `dist/index.html` offline as a final check.
+- If you change the README artwork, run `node scripts/illustrate.mjs` and inspect the generated SVGs.
+- Commit the source and relevant tests. Keep generated `dist` files, credentials, browser state and account identifiers out of the repository.
+
+The bundler writes compact, escaped JSON into `script#atlas-data`. Change the source JSON and rebuild to preserve that escaping.

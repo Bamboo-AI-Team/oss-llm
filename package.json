@@ -1,0 +1,22 @@
+{
+  "name": "oss-llm",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "dev": "npm run build && wrangler pages dev dist",
+    "check": "npm test",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.161.0",
+    "linkedom": "0.18.12"
+  },
+  "license": "MIT",
+  "repository": "github:Bamboo-AI-Team/oss-llm",
+  "homepage": "https://oss-llm.zhuyue.io/"
+}

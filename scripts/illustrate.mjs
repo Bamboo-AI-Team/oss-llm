@@ -1,0 +1,48 @@
+// Reuse the web application's SVG drawing primitives so previews match the product.
+import { readFileSync, writeFileSync } from 'node:fs'
+import { runInNewContext } from 'node:vm'
+const source = readFileSync('src/diagrams.js', 'utf8')
+const logo = readFileSync('src/index.html','utf8').match(/<svg viewBox="0 0 36 36"[^>]*>.*?<\/svg>/)[0]
+const { heroArt, processSVG } = runInNewContext(source + '\n;({heroArt,processSVG})', {
+  logoSVG: () => logo.replace('width="34" height="34"','width="1em" height="1em"'),
+  mathLabel: () => ''
+})
+const shell = (title, height, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${height}" viewBox="0 0 1200 ${height}" font-family="Helvetica Neue,Arial,sans-serif">
+<title>${title}</title>
+${body}
+</svg>`
+const hero = heroArt({},0).replace('<svg ', '<svg x="520" y="4" width="835" height="360" ')
+writeFileSync('docs/openatlas.svg',shell('OpenAtlas · Open-weight LLMs for inference and training',354,`
+<defs>
+ <radialGradient id="bg" cx=".75" cy=".6" r=".72"><stop stop-color="#1553bf"/><stop offset=".49" stop-color="#0b2b68"/><stop offset="1" stop-color="#08162e"/></radialGradient>
+ <linearGradient id="shade"><stop stop-color="#08162e"/><stop offset="1" stop-color="#08162e" stop-opacity="0"/></linearGradient>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".84" fill="#89bffa" opacity=".25"/></pattern>
+ <clipPath id="rounded"><rect width="1200" height="354" rx="24"/></clipPath>
+</defs>
+<g clip-path="url(#rounded)">
+<rect width="1200" height="354" fill="url(#bg)"/>
+<rect width="1200" height="354" fill="url(#dots)"/>
+${hero}
+<rect x="510" width="202" height="354" fill="url(#shade)"/>
+<g transform="translate(62 50)">${logo}</g>
+<text x="110" y="76" font-weight="600" font-size="18" letter-spacing="3.2" fill="#bcd8ff">ZHUYUE AI</text>
+<text x="59" y="180" font-weight="700" font-size="88" letter-spacing="-4.1" fill="#ffffff">OpenAtlas</text>
+<text x="64" y="235" font-size="28" fill="#e0eeff">Open-weight language models</text>
+<text x="64" y="278" font-size="25" fill="#8fbbff">Architecture, inference &amp; training</text>
+</g>`))
+const panels = [
+ ['Index the prefix','Score historical positions'],
+ ['Select top-k','Keep the highest scores'],
+ ['Sparse attention','Read selected keys and values']
+]
+const dsa = panels.map(([title, detail], i) => `<g transform="translate(${24 + i*390} 84)">
+ <rect width="372" height="284" rx="16" fill="#fff" stroke="#d9e4f1"/>
+ <text x="24" y="40" font-size="24" font-weight="600" fill="#142752">${title}</text>
+ <text x="24" y="69" font-size="18" fill="#506788">${detail}</text>
+ ${processSVG('dsa',i).replace('<svg ', '<svg x="22" y="79" width="328" height="194" ')}
+</g>`).join('')
+writeFileSync('docs/dsa.svg',shell('DeepSeek Sparse Attention, illustrated with four candidates selected from twelve',392,`
+<rect width="1200" height="392" fill="#f3f7ff" rx="22"/>
+<text x="30" y="52" font-size="30" font-weight="700" fill="#142752">DeepSeek Sparse Attention</text>
+<text x="1167" y="50" text-anchor="end" font-size="19" fill="#466188">Illustration · 12 positions · k = 4</text>
+${dsa}`))
