@@ -29,33 +29,15 @@
   "history": [
     {
       "date": "2026-12-20",
-      "title": "中英文切换、分层架构播放与显存对照",
+      "title": "四款模型的注意力层与缓存机制",
       "items": [
         {
-          "text": "首页海报每两秒自动切换，浏览器语言决定首次显示的界面与模型说明。",
-          "url": "https://github.com/Bamboo-AI-Team/oss-llm/blob/main/src/carousel.js"
-        },
-        {
-          "text": "从模型层序图进入内部结构，查看 DeepSeek V4.1 Flash 的 KV 来源、索引重算和 Engram 所在层。",
+          "text": "补充 DeepSeek V4.1 Flash 1214 的跨层 KV 共享、索引重算和 Engram 层分布。",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/config.json",
           "id": "deepseek-v41-flash"
         },
         {
-          "text": "推理权重与全参 AdamW 训练状态在相同单卡容量下并排估算。",
-          "url": "https://github.com/Bamboo-AI-Team/oss-llm/blob/main/src/views.js"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-20",
-      "title": "新增发布地图、参数对比和模型层序图",
-      "items": [
-        {
-          "text": "按发布日回放各国模型。气泡面积编码总参数或激活参数，颜色取当前同版智能指数。可切换到指标柱状图和架构共现矩阵。",
-          "url": "https://github.com/Bamboo-AI-Team/oss-llm/blob/main/src/plots.js"
-        },
-        {
-          "text": "对照逐层配置绘制主干。Kimi K3.1 Pro 最后两层连续使用 Gated DSA。",
+          "text": "Kimi K3.1 Pro 的 93 层中，69 层使用 KDA，24 层使用 Gated DSA，最后两层均为 Gated DSA。",
           "id": "kimi-k31-pro",
           "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/config.json"
         },
@@ -69,31 +51,33 @@
           "id": "hydra-1-flash",
           "url": "https://huggingface.co/perplexity-ai/hydra-1-flash/blob/main/config.json"
         }
-      ]
+      ],
+      "kind": "content"
     },
     {
       "date": "2026-12-20",
-      "title": "新增两种部署场景，复核 32 个原始仓库",
+      "title": "Hydra 1 Flash、Nemotron 3.5 Decision 与评测数据更新",
       "items": [
         {
-          "text": "12 月 16 日，Perplexity 发布 Hydra 1 Flash。新增共享权重、多路上下文的计算与缓存图解。",
+          "text": "Perplexity 于 12 月 16 日发布 Hydra 1 Flash。多个智能体共享模型权重，各自维护独立上下文。",
           "id": "hydra-1-flash",
           "url": "https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf"
         },
         {
-          "text": "12 月 15 日，NVIDIA 发布 Nemotron 3.5 Decision。新增独立读取和打包读取的掩码对比，BF16 版不引用 NVFP4 成绩。",
+          "text": "NVIDIA 于 12 月 15 日发布 Nemotron 3.5 Decision。BF16 和 NVFP4 使用不同的权重精度，评测成绩分开记录。",
           "id": "nemotron-decision-8b",
           "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
         },
         {
-          "text": "根据 AA v5.1 的 18 条同版记录复核成本和耗时。分任务视图改为直接对照开放与闭源各自的第一名。",
+          "text": "复核了 18 条 Artificial Analysis 智能指数 v5.1 记录中的任务成本与耗时。",
           "url": "https://artificialanalysis.ai/leaderboards/models"
         },
         {
-          "text": "12 月 20 日重新采集全部模型的下载量与点赞。每张详情卡附仓库来源和采集日。MiniMax M4 官方仓库仍标记为待发布。",
+          "text": "更新了 32 个权重仓库的近 30 天下载量和累计点赞数。MiniMax M4 的官方仓库仍将权重标为待发布。",
           "url": "https://github.com/MiniMax-AI/MiniMax-M4"
         }
-      ]
+      ],
+      "kind": "content"
     },
     {
       "date": "2026-12-19",
@@ -107,7 +91,8 @@
           "text": "MiniMax M4 已发布技术报告，官方仍将权重标为待发布。暂留在观察名单。",
           "url": "https://github.com/MiniMax-AI/MiniMax-M4"
         }
-      ]
+      ],
+      "kind": "content"
     },
     {
       "date": "2026-12-18",
@@ -117,7 +102,8 @@
           "text": "Artificial Analysis 引入 FrontierPhysics，并更新 AutomationBench-AA 与 GDP.pdf。不同版本的综合分无法直接比较。",
           "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
         }
-      ]
+      ],
+      "kind": "content"
     },
     {
       "date": "2026-12-17",
@@ -131,7 +117,8 @@
           "text": "Nano 将激活参数降至 6.7B，两款都需核实托管服务许可。",
           "id": "mistral-5-nano"
         }
-      ]
+      ],
+      "kind": "content"
     },
     {
       "date": "2026-12-14",
@@ -141,7 +128,8 @@
           "text": "1214 版本延续因果编码器与解码器设计。部署时可分别测量预填充吞吐、工具等待时间和并行调用完成率。",
           "id": "deepseek-v41-flash"
         }
-      ]
+      ],
+      "kind": "content"
     },
     {
       "date": "2026-12-07",
@@ -151,7 +139,8 @@
           "text": "Ling 3.2 Flash 在 63 层 KDA 之间穿插 9 层门控 MLA。",
           "id": "ling-3-2-flash"
         }
-      ]
+      ],
+      "kind": "content"
     },
     {
       "date": "2026-12-04",
@@ -161,7 +150,8 @@
           "text": "QSA 对四个位置的索引键取平均，一次选择最多 512 组。部署需额外预算 n-gram 嵌入。",
           "id": "qwen4-35b"
         }
-      ]
+      ],
+      "kind": "content"
     },
     {
       "date": "2026-12-01",
@@ -171,7 +161,8 @@
           "text": "为代码任务设计的 1.1T MoE，以三层滑窗加一层全局注意力的方式组织长上下文。",
           "id": "ergo"
         }
-      ]
+      ],
+      "kind": "content"
     }
   ],
   "models": [

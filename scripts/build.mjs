@@ -8,7 +8,7 @@ const atlas = JSON.parse(raw)
 const logos = JSON.parse(read('src/logos.json'))
 
 // A single-file bundle also works from file://, including KaTeX fonts.
-const parts = ['land', 'diagrams', 'math', 'i18n', 'common', 'carousel', 'plots', 'layers', 'views', 'evolution', 'relations', 'navigation', 'backbone', 'viewer']
+const parts = ['land', 'diagrams', 'math', 'i18n', 'common', 'terms', 'carousel', 'plots', 'layers', 'views', 'trending', 'evolution', 'relations', 'navigation', 'backbone', 'viewer']
 const client = `\n'use strict'\nconst logos=${JSON.stringify(logos)};\n\n` +
   parts.map(part => read(`src/${part}.js`)).join('')
 new Script(client)
@@ -34,8 +34,11 @@ for (const highlight of atlas.highlights) assert(ids.has(highlight.id), highligh
 
 const html = read('src/index.html').replace(/\{\{([^}]+)\}\}/g, (_, key) => {
   if (key === 'app') return client
-  if (key === 'src/en.json') {
-    return JSON.stringify(JSON.parse(read(key))).replace(/[<>&\u2028\u2029]/g,
+  if (['src/en.json', 'src/trending.json', 'bamboo-terms'].includes(key)) {
+    // Optionally embed Bamboo's public export in a portable build.
+    const input = key !== 'bamboo-terms' ? read(key) : process.env.OPENATLAS_TERMS_FILE
+      ? readFileSync(process.env.OPENATLAS_TERMS_FILE, 'utf8') : '{"cards":[]}'
+    return JSON.stringify(JSON.parse(input)).replace(/[<>&\u2028\u2029]/g,
       ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'))
   }
   if (key === 'src/data.json') {
@@ -45,7 +48,7 @@ const html = read('src/index.html').replace(/\{\{([^}]+)\}\}/g, (_, key) => {
     return compact.replace(/[<>&\u2028\u2029]/g,
       ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'))
   }
-  assert(['vendor/katex.min.js', 'vendor/katex-fonts.min.css', 'src/styles.css', 'src/evolution.css', 'src/layers.css', 'src/detail.css'].includes(key))
+  assert(['vendor/katex.min.js', 'vendor/katex-fonts.min.css', 'src/styles.css', 'src/evolution.css', 'src/layers.css', 'src/detail.css', 'src/trending.css', 'src/terms.css'].includes(key))
   return read(key)
 })
 const dist = new URL('../dist/', import.meta.url)

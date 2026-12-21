@@ -11,7 +11,9 @@
 <style>{{src/styles.css}}
 {{src/evolution.css}}
 {{src/layers.css}}
-{{src/detail.css}}</style>
+{{src/detail.css}}
+{{src/trending.css}}
+{{src/terms.css}}</style>
 </head>
 <body>
 <header><div class="wrap top"><a class="brand" href="#home" aria-label="OpenAtlas 首页"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path fill="#235af6" d="M1 11 18 2l17 9-17 9z"/><path fill="#4683ff" d="m1 18 4-2.1 13 6.9 13-6.9 4 2.1-17 9z"/><path fill="#80acff" d="m1 25 4-2.1 13 6.9 13-6.9 4 2.1-17 9z"/></svg>OpenAtlas</a><nav></nav><div id="tools"></div></div></header>
@@ -19,6 +21,8 @@
 <footer class="wrap" id="footer"></footer>
 <div id="tray"></div><dialog id="panel"></dialog><div id="toast" role="status"></div>
 <script id="atlas-data" type="application/json">{{src/data.json}}</script>
+<script id="atlas-terms" type="application/json">{{bamboo-terms}}</script>
+<script id="atlas-trending" type="application/json">{{src/trending.json}}</script>
 <script id="atlas-en" type="application/json">{{src/en.json}}</script>
 <!-- KaTeX 0.16.47
 The MIT License (MIT)

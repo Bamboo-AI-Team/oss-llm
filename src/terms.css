@@ -1,0 +1,17 @@
+.term-ref{color:inherit;background:none;text-decoration:underline dotted;text-decoration-color:var(--blue);text-decoration-thickness:1.5px;text-underline-offset:3px;font:inherit;text-align:inherit}
+.term-ref:hover,.term-ref[aria-expanded=true]{color:var(--blue);text-decoration-style:solid}
+.hero .term-ref{--blue:#b9efff}
+#term-card{position:fixed;z-index:30;background:var(--paper);color:var(--ink);width:min(388px,calc(100vw - 24px));max-height:calc(100dvh - 28px);overflow:auto;border:1px solid var(--line);border-radius:17px;box-shadow:0 15px 58px #00133833,0 3px 10px #00123810;padding:15px 20px 20px;overflow-wrap:anywhere}
+.term-bar,.term-links,.term-links a{display:flex;align-items:center;gap:7px}
+.term-bar{color:var(--muted);font-size:.82rem;font-weight:580;margin-bottom:7px}
+.term-bar>.ic{color:light-dark(#168265,#69d8ad)}
+.term-bar button{margin-left:auto;margin-right:-8px}
+#term-card h3{font-size:1.2rem}
+#term-card small{color:var(--muted)}
+.term-copy{max-height:min(310px,44dvh);overflow:auto;overscroll-behavior:contain;font-size:.945rem;line-height:1.72;color:var(--body);margin:12px 0 18px}
+.term-copy .katex{font-size:1.07em}
+.term-copy code{background:var(--soft);font-size:.92em;padding:1px 4px}
+.term-links{flex-wrap:wrap;gap:10px 16px;font-weight:600;color:var(--blue);font-size:.85rem}
+.term-links a:first-child{padding:9px 13px;border-radius:9px;background:#087356;color:#fff}
+.term-links a:hover{text-decoration:underline}
+@media(max-width:560px){#term-card{inset:auto 12px max(12px,env(safe-area-inset-bottom))!important;width:auto;padding:14px 18px 18px}}

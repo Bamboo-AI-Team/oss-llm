@@ -31,6 +31,26 @@ click('[data-action="theme"]');assert.equal(document.documentElement.dataset.the
 click('[data-layout="list"]');assert.equal(all('tbody tr').length,data.models.length)
 click('[data-layout="grid"]')
 click('[data-action="filter"]')
+const companies=[...new Set(data.models.map(m=>m.org))]
+const companyButtons=()=>all('[data-filter="company"]').filter(b=>b.dataset.value)
+assert.deepEqual(companyButtons().map(b=>b.dataset.value).sort(),companies.slice().sort())
+for(const company of companies){
+ const button=companyButtons().find(b=>b.dataset.value===company)
+ assert(button.querySelector('[aria-hidden="true"] svg'))
+ assert.equal(button.lastElementChild.textContent,company)
+ button.click()
+ assert.equal($('[data-filter="company"][aria-pressed="true"]').dataset.value,company)
+ assert.deepEqual(all('.card .cover').map(a=>a.getAttribute('href')).sort(),
+   data.models.filter(m=>m.org===company).map(m=>'#model/'+m.id).sort())
+ assert($('#chips [data-remove="company"] .company-mark svg'))
+}
+click('[data-filter="company"][data-value="Google"]')
+click('[data-filter="country"][data-value="CN"]')
+assert($('#results .empty'))
+click('[data-action="close"]')
+click('[data-remove="company"]')
+assert.equal(all('.card').length,data.models.filter(m=>m.country==='CN').length)
+click('[data-action="filter"]')
 click('[data-filter="country"][data-value="US"]');assert.equal(all('.card').length,data.models.filter(m=>m.country==='US').length)
 click('[data-filter="type"][data-value="Dense"]');assert.equal(all('.card').length,data.models.filter(m=>m.country==='US'&&m.type==='Dense').length)
 click('[data-action="clearFilters"]');click('[data-action="close"]')
@@ -215,7 +235,7 @@ assert.equal(document.documentElement.getAttribute('lang'),'en')
 assert.equal(JSON.parse(localStorage.get('oa.language')),'en')
 assert.equal(all('.at-short .at-bar').length,12)
 checkEnglish()
-for(const path of ['home','evolution/map','evolution/size','evolution/bars','evolution/links','rank','log',...data.arch.map(a=>'arch/'+a.id)]){
+for(const path of ['home','evolution/map','evolution/size','evolution/bars','evolution/links','rank','log','trending',...data.arch.map(a=>'arch/'+a.id)]){
  route('#'+path);check();checkEnglish()
 }
 route('#home');click('[data-action=filter]');checkEnglish($('#panel'));click('[data-action=close]')
@@ -267,23 +287,23 @@ console.log('Verified locale persistence, selected layer, inference and training
 
 route('#home')
 click('[data-slide="0"]')
-assert.equal(env.delay,2000)
+assert.equal(env.delay,3000)
 for(let i=1;i<=data.highlights.length;i++){
   env.timer()
   assert.equal(run('slide'),i%data.highlights.length)
-  assert.equal(env.delay,2000)
+  assert.equal(env.delay,3000)
 }
 click('#posterAuto')
 assert.equal(run('posterTimer'),null)
 click('[data-dir="1"]')
 assert.equal(run('posterTimer'),null)
 click('#posterAuto')
-assert.equal(env.delay,2000)
+assert.equal(env.delay,3000)
 click('.hero [data-view=hero]')
 assert.equal(run('posterTimer'),null)
-assert.equal(run('frames[0].duration'),2000)
+assert.equal(run('frames[0].duration'),3000)
 click('[data-tool=close]')
-assert.equal(env.delay,2000)
+assert.equal(env.delay,3000)
 route('#model/deepseek-v41-flash')
 assert.equal(run('posterTimer'),null)
 assert($('.infer.costlane').textContent.includes('710.6 GiB'))
@@ -291,4 +311,115 @@ click('.pipeline')
 assert.equal(run("frames.find(f=>f.tab==='CSA2').positions.join(',')"),'2,8,14,20')
 assert.equal(run("frames.find(f=>f.tab==='Engram').positions.join(',')"),'1,14')
 click('[data-tool=close]')
-console.log('Two-second poster loop, pause, resume, expanded posters and DeepSeek memory paths passed')
+console.log('Three-second poster loop, pause, resume, expanded posters and DeepSeek memory paths passed')
+
+route('#model/kimi-k31-pro')
+assert.match($('.costlane.train small').textContent,/估算假设.*AdamW/)
+assert.match($('.optimizer-note').textContent,/Muon/)
+assert.equal($('.optimizer-note a').getAttribute('href'),'https://arxiv.org/pdf/2607.24653#page=10')
+
+run("updates.push({kind:'dev',title:'Developer note'},{title:'Unclassified note'})")
+route('#log')
+assert.equal(all('.logdate').length,data.history.filter(item=>item.kind==='content').length)
+assert.doesNotMatch($('#main').textContent,/Developer note|Unclassified note|海报轮播|双语视图/)
+run('updates.splice(-2)')
+
+const briefs=JSON.parse($('#atlas-trending').textContent)
+assert(briefs.every(item=>run('isBrief('+JSON.stringify(item)+')')))
+route('#trending')
+assert.equal($('.trend-sub a').getAttribute('href'),'https://bamboo-ai.study/me#email-preferences')
+assert.equal(all('.brief').length,9)
+click('.trend-load')
+assert.equal(all('.brief').length,briefs.length)
+for(const item of briefs){
+  route('#trending/'+item.id);check()
+  assert.equal(all('.brief').length,1)
+  assert.equal($('.brief h2').textContent,item.zh.title)
+  assert.equal(all('.brief-links [target=_blank]').length,item.sources.length)
+}
+for(const topic of new Set(briefs.map(b=>b.category))){
+  route('#trending/'+topic)
+  assert.equal(all('.brief').length,briefs.filter(b=>b.category===topic).length)
+  assert(all('.brief').every(b=>b.dataset.topic===topic))
+}
+const live={...briefs[0],id:'live-update',signal:'120 likes'}
+env.AbortSignal=AbortSignal
+env.location.protocol='https:'
+env.fetch=async path=>{
+  assert.equal(path,'/api/trending')
+  return Response.json({issues:[{stories:[live]}],checkedAt:'2026-12-21T15:00:00Z'})
+}
+route('#trending/live-update')
+route('#log')
+await run('trendPending')
+assert($('.logdate'))
+route('#trending/live-update')
+assert.equal(all('.brief').length,1)
+assert.equal($('.brief h2 a').getAttribute('href'),'#trending/live-update')
+assert.match($('#trendFreshness').textContent,/21/)
+run('lastTrendFetch=0')
+env.fetch=async()=>Response.json({issues:[{stories:[{...live,id:'not-safe',sources:[{label:'Unsafe',url:'javascript:alert(1)'}]}]}]})
+route('#trending')
+await run('trendPending')
+assert.match($('#trendFreshness').textContent,/无法刷新/)
+assert.equal($('.brief h2 a').getAttribute('href'),'#trending/live-update')
+delete env.location.protocol
+console.log('Trending filters, source links, deep links, stale requests, quiet fallback and content-only updates passed')
+
+const supplied=JSON.parse($('#atlas-terms').textContent).cards
+const testCards=[
+  {en:'Kimi Delta Attention',zh:'Kimi Delta 注意力',aliases:['KDA'],topicSlug:'kimi-delta-attention',descriptionEn:'Example KDA definition',descriptionZh:'KDA 释义示例'},
+  {en:'DeepSeek Sparse Attention',zh:'DeepSeek 稀疏注意力',aliases:['DSA'],topicSlug:'attention-variants',descriptionEn:'Example DSA definition',descriptionZh:'DSA 释义示例'}
+]
+if(!supplied.length)run('installTerms('+JSON.stringify({cards:testCards})+')')
+for(const lang of ['zh','en']){
+  route('#model/kimi-k31-pro')
+  click('[data-lang='+lang+']')
+  for(const sample of testCards){
+    const key=sample.aliases[0].toLowerCase()
+    const card=supplied.length?supplied.find(c=>c.aliases.includes(sample.aliases[0])):sample
+    const selector='[data-term="'+key+'"]'
+    const tag='.profile a.tag'+selector
+    click(tag)
+    assert(!$('#term-card').hidden)
+    assert.equal($('#term-title').textContent,card[lang])
+    assert.equal($('.term-links a').getAttribute('href'),'https://bamboo-ai.study/d/ai/topic/'+sample.topicSlug+'?lang='+lang)
+    assert.equal($('.term-links a:last-child').getAttribute('href'),'#arch/'+key)
+    assert($('.term-copy').textContent.includes(card[lang==='zh'?'descriptionZh':'descriptionEn'].split(/[$`]/)[0]))
+    click('[data-term-close]')
+    assert($('#term-card').hidden)
+    assert.equal($(tag).getAttribute('aria-expanded'),'false')
+    route('#arch/'+key)
+    click('h2 .term-ref'+selector)
+    assert.equal(all('.term-links a').length,1)
+    route('#model/kimi-k31-pro')
+    assert($('#term-card').hidden)
+  }
+}
+if(supplied.some(c=>c.aliases.includes('Muon'))){
+  route('#model/kimi-k31-pro')
+  for(const [key,slug] of [['muon','muon-optimizer'],['adamw','adam-optimizer']]){
+    click('.train.advice [data-term='+key+']')
+    assert.equal($('.term-links a').getAttribute('href'),'https://bamboo-ai.study/d/ai/topic/'+slug+'?lang=en')
+    click('[data-term-close]')
+  }
+  route('#model/hydra-1-flash')
+  assert(!$('#main [data-term=perplexity]'))
+}
+route('#home')
+assert($('.card a.tag[data-term]'))
+click('[data-layout=list]')
+assert($('tr a.tag[data-term]'))
+click('[data-layout=grid]')
+click('.card a.tag[data-term]')
+assert.equal(run('posterTimer'),null)
+click('[data-term-close]')
+assert.equal(env.delay,3000)
+run("installTerms({cards:[{...termMap.get('kda'),aliases:['KDA'],descriptionEn:'A <b>literal</b> example'}]})")
+route('#model/kimi-k31-pro')
+assert(!$('.profile [data-term=dsa]'))
+click('.profile [data-term=kda]')
+assert(!$('.term-copy b'))
+assert.match($('.term-copy').textContent,/<b>literal/)
+assert(!run("termPattern.test('xKDA1')"))
+console.log('Verified bilingual technical terms, original topic links, architecture navigation and poster pause')

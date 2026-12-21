@@ -21,7 +21,7 @@ Use `null` for unknown numeric values. Keep a measured zero. Do not fill gaps wi
 ### Leaderboard and history
 
 1. Check `aa.version`, `aa.date`, the [methodology](https://artificialanalysis.ai/methodology/intelligence-benchmarking) and each run's mode before updating `aa.models`. A version change requires a coherent replacement of the comparison set. Compare only matching task versions. Keep task cost, time and token prices separate.
-2. Update `highlights` to reference real model IDs. Add a dated entry to the front of `history` with a primary URL for each change. Preserve older entries and update `updated` only after review.
+2. Update `highlights` to reference real model IDs. Use `history` only for model releases, researched architecture details, benchmarks and data corrections. Mark these entries `"kind": "content"` and include a date and primary sources. Keep software changes in GitHub releases. Preserve older entries and update `updated` only after review.
 3. Check totals and charts against the source records. Include any remaining gaps in your pull request.
 
 ## Verify layer order and map placement
