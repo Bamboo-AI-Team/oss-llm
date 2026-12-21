@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "openatlas-trending",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-03",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "oss-llm.zhuyue.io/api/trending", "zone_name": "zhuyue.io" },
+    { "pattern": "oss-llm.zhuyue.io/api/terms", "zone_name": "zhuyue.io" }
+  ],
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "NEWSROOM", "class_name": "Newsroom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Newsroom"] }],
+  "triggers": { "crons": ["0 15,16 * * *"] },
+  "observability": { "enabled": true }
+}

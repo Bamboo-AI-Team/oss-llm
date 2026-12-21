@@ -8,6 +8,7 @@ function current(){
  return {name:name||'home',id}
 }
 function route(){
+ closeTerm()
  stopPosters();drag=null;overAction=false
  atlasTimer()
  if(viewer.open)viewer.close();if(panel.open)panel.close()
@@ -18,12 +19,14 @@ function route(){
  steps=0
  if(name==='model'&&getM(id))modelPage(getM(id))
  else if(name==='compare')comparePage()
+ else if(name==='trending')trendingPage(id)
  else if(name==='rank')ranks()
  else if(name==='arch')architecture(getA(id)||arch[0])
  else if(name==='evolution')evolutionPage(id)
  else if(name==='log')logPage()
  else home()
  tray()
+ annotateTerms()
  window.scrollTo(0,name==='home'?backY:0)
  const active=$('.sidenav .current')
  if(active&&window.innerWidth<800)active.parentNode.scrollLeft=active.offsetLeft-45
@@ -36,7 +39,7 @@ function toggleCompare(id){
 }
 function syncCompare(){
  storage('compare',compare)
- if(current().name==='compare')comparePage()
+ if(current().name==='compare'){comparePage();annotateTerms()}
  else $$('.addcompare').forEach(e=>e.outerHTML=compareBtn(getM(e.dataset.compare)))
  tray()
 }
@@ -82,6 +85,7 @@ document.addEventListener('click',e=>{
  if(d.step!=null){
    steps=+d.step;$$('[data-step]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.step===steps)))
    $('.stepnote').innerHTML=inlineMath((getA(current().id)||arch[0]).steps[steps].detail)
+   annotateTerms()
  }
 })
 document.addEventListener('input',e=>{if(e.target.id==='contextDial')labChange(getA(current().id)||arch[0]);if(e.target.id==='budget')budgetResult();if(e.target.type==='search'){query=e.target.value;results()}})

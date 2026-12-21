@@ -74,7 +74,7 @@ main.addEventListener('keydown',e=>{
 })
 
 // One timer per visible carousel. Reset the dwell time after any user input.
-const posterInterval=2000
+const posterInterval=3000
 let posterTimer=null,autoPosters=!reduced(),overAction=false
 function stopPosters(){
  clearTimeout(posterTimer)
@@ -88,7 +88,7 @@ function schedulePosters(){
  ctl.title=label
  ctl.setAttribute('aria-label',label)
  ctl.innerHTML=ic(autoPosters?'pause':'play',16)
- if(!autoPosters||highlights.length<2||document.hidden||drag||overAction||panel.open||viewer.open)return
+ if(!autoPosters||highlights.length<2||document.hidden||drag||overAction||panel.open||viewer.open||activeTerm)return
  if(document.activeElement?.closest?.('.heroactions,.watch'))return
  posterTimer=setTimeout(()=>{
    if(!document.hidden&&!panel.open&&!viewer.open&&$('.hero'))goSlide(slide+1)

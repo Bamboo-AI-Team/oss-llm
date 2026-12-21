@@ -10,6 +10,10 @@ const makeCountry=()=>({CN:msg('中国'),US:msg('美国'),FR:msg('法国')})
 let country=makeCountry()
 const flag=c=>`<span aria-hidden="true" class="flag">${({CN:'🇨🇳',US:'🇺🇸',FR:'🇫🇷'})[c]||''}</span>${safe(country[c]||c)}`
 const icons={
+ trend:'<path d="m2 17 7-7 4 4 9-10M14 4h8v8"/>',
+ mail:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>',
+ people:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m-1-17a4 4 0 0 1 0 8m3 2a5 5 0 0 1 4 5v2"/>',
+ arrowout:'<path d="M5 19 19 5M6 5h13v13"/>',
  expand:'<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>',
  minus:'<path d="M5 12h14"/>',
  play:'<path d="M7 4v16l13-8z" fill="currentColor"/>',
@@ -62,7 +66,7 @@ const main=$('#main'),panel=$('#panel')
 let notice
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(notice);notice=setTimeout(()=>t.classList.remove('on'),2600)}
 document.documentElement.dataset.theme=storage('theme')||'light'
-const makeNavs=()=>({home:msg('模型总览'),evolution:msg('模型演化'),rank:msg('智能榜单'),arch:msg('架构图谱'),log:msg('更新日志')})
+const makeNavs=()=>({home:msg('模型总览'),trending:bilingual('热门动态','Trending'),evolution:msg('模型演化'),rank:msg('智能榜单'),arch:msg('架构图谱'),log:msg('更新日志')})
 let navs=makeNavs()
 function header(page){
  $('nav').innerHTML=Object.entries(navs).map(([p,t])=>`<a href="#${p}" ${page===p?'aria-current="page"':''}>${t}</a>`).join('')

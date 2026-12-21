@@ -43,6 +43,17 @@ html:lang(en) .heroactions{gap:14px}
   html:lang(en) .at-tabs a{font-size:.72rem}
   html:lang(en) .card .nums .val>span{font-size:.7rem}
 }
+/* Company names stay visible beside their marks in the picker and active filters. */
+.filters button[data-filter=company],#chips button[data-remove=company]{
+ display:inline-flex;align-items:center;gap:7px;vertical-align:middle;max-width:100%;overflow-wrap:anywhere
+}
+.filters button[data-filter=company]{min-height:38px;padding:6px 11px}
+.company-mark{flex:none;display:grid;place-items:center;width:22px;height:22px;color:#172035;background:white;border-radius:5px}
+.company-mark svg{width:18px;height:18px}
+.company-mark svg[font-family]{width:22px;height:22px}
+@media(max-width:560px){
+ .filters button[data-filter=company]{min-height:40px;padding:6px 9px;font-size:.83rem;gap:6px}
+}
 /* Matched memory estimates */
 .capacity{margin-top:var(--gap)}
 .capacity-head,.costnums{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}

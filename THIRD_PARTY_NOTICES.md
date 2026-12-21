@@ -4,6 +4,7 @@ The standalone HTML carries both license texts in [the template](src/index.html)
 
 * [KaTeX](https://github.com/KaTeX/KaTeX) powers math rendering. The script, CSS and embedded fonts are in [vendor](vendor).
 * [Lobe Icons](https://github.com/lobehub/lobe-icons) supplies provider icons in [src/logos.json](src/logos.json). Names and trademarks belong to their owners.
+* The [Amazon](https://github.com/simple-icons/simple-icons/blob/13.0.0/icons/amazon.svg) and [Xiaomi](https://github.com/simple-icons/simple-icons/blob/develop/icons/xiaomi.svg) marks come from Simple Icons ([CC0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md)). The Thinking Machines wordmark is typeset in SVG. Trademarks remain with their owners.
 
 Model weights are external. Each model's license governs its use. The [catalog](src/data.json) links to original repositories, publications, model cards, and evaluation sources including [Artificial Analysis](https://artificialanalysis.ai/) and [Hugging Face](https://huggingface.co/). The project license covers original OpenAtlas code and documentation. Third-party materials retain their own terms.
 

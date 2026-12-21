@@ -7,16 +7,41 @@ function home(){
  <div class="switch">${['grid','list'].map((v,i)=>`<button data-layout="${v}" class="icon ${layout===v?'selected':''}" aria-label="${i?msg('表格'):msg('卡片')}${msg("视图")}" aria-pressed="${layout===v}">${ic(v)}</button>`).join('')}</div></div></div>
  <div id="chips"></div><div id="results"></div></section>`
  results()
+ annotateTerms($('.hero'))
  schedulePosters()
 }
-const makeFilterOpts=()=>({country:[msg('发布国家'),country],type:[msg('模型结构'),{MoE:'MoE',Dense:'Dense'}],size:[msg('激活参数'),{s:'≤ 10B',m:msg('10B – 40B（含）'),l:'> 40B'}],arch:[msg('架构机制'),Object.fromEntries(arch.map(a=>[a.id,a.name]))],context:[msg('上下文'),{m:'≥ 1M',k:'≥ 256K'}],license:[msg('权重许可'),{common:msg('MIT 或 Apache 2.0'),other:msg('其他许可')}],kept:[msg('收藏'),{yes:msg('只看收藏')}]})
+// The catalog uses model-family marks, but the filter identifies the publisher.
+const companyMarks={
+ Alibaba:'alibaba-color',Amazon:'amazon',Google:'google-color',inclusionAI:'antgroup-color',
+ 'Moonshot AI':'moonshot',Perplexity:'perplexity-color',Tencent:'tencent-color',
+ 'Thinking Machines':'thinking-machines',Xiaomi:'xiaomi-color'
+}
+const makeFilterOpts=()=>({
+ country:[msg('发布国家'),country],
+ company:[bilingual('发布公司','Company'),Object.fromEntries(
+   [...new Set(models.map(m=>m.org))].sort((a,b)=>a.localeCompare(b,'en')).map(org=>[org,org]))],
+ type:[msg('模型结构'),{MoE:'MoE',Dense:'Dense'}],
+ size:[msg('激活参数'),{s:'≤ 10B',m:msg('10B – 40B（含）'),l:'> 40B'}],
+ arch:[msg('架构机制'),Object.fromEntries(arch.map(a=>[a.id,a.name]))],
+ context:[msg('上下文'),{m:'≥ 1M',k:'≥ 256K'}],
+ license:[msg('权重许可'),{common:msg('MIT 或 Apache 2.0'),other:msg('其他许可')}],
+ kept:[msg('收藏'),{yes:msg('只看收藏')}]
+})
 let filterOpts=makeFilterOpts()
+function filterLabel(key,value,label,scope){
+ if(key!=='company'||!value)return safe(label)
+ const mark=logos[companyMarks[value]]||logoSVG({org:value})
+ // Prefix SVG gradient IDs so a filtered-out card cannot hide a company's mark.
+ const svg=mark.replace(/(id="|url\(#|href="#)([\w-]+)/g,'$1'+scope+'-$2')
+ return `<span class="company-mark" aria-hidden="true">${svg}</span><span>${safe(label)}</span>`
+}
 function filterModal(){
- modal(msg('筛选模型'),`<div class="filters">${Object.entries(filterOpts).map(([key,[label,options]])=>`<fieldset><legend>${label}</legend>${Object.entries({'':msg('全部'),...options}).map(([v,t])=>`<button data-filter="${key}" data-value="${safe(v)}" aria-pressed="${(filters[key]||'')===v}">${safe(t)}</button>`).join('')}</fieldset>`).join('')}</div><div class="dialogfoot"><button data-action="clearFilters">${msg("清除条件")}</button><button class="btn primary" data-action="close">${msg("查看 ")}${matches().length}${msg(" 个模型")}</button></div>`)
+ modal(msg('筛选模型'),`<div class="filters">${Object.entries(filterOpts).map(([key,[label,options]])=>`<fieldset><legend>${label}</legend>${Object.entries({'':msg('全部'),...options}).map(([v,t])=>`<button data-filter="${key}" data-value="${safe(v)}" aria-pressed="${(filters[key]||'')===v}">${filterLabel(key,v,t,'filter')}</button>`).join('')}</fieldset>`).join('')}</div><div class="dialogfoot"><button data-action="clearFilters">${msg("清除条件")}</button><button class="btn primary" data-action="close">${msg("查看 ")}${matches().length}${msg(" 个模型")}</button></div>`)
 }
 function matches(){
  const f=filters, exactOrg=models.find(m=>m.org.toLowerCase()===query.toLowerCase().trim())?.org
  return models.filter(m=>{
+   if(f.company && m.org!==f.company)return false
    if(exactOrg && m.org!==exactOrg)return false
    const s=[m.name,m.hf,m.org,m.attention,m.type,m.highlight,country[m.country],m.license,m.summary,...m.arch.map(a=>getA(a)?.full)].join(' ').toLowerCase().replace(/[. _-]/g,'')
    return (!f.country||m.country===f.country)&&(!f.type||m.type===f.type)&&(!f.arch||m.arch.includes(f.arch))&&(!f.size||m.active!=null&&(m.active<=10?'s':m.active<=40?'m':'l')===f.size)&&(!f.kept||saved.includes(m.id))&&(!f.context||m.context>=(f.context==='m'?1048576:262144))&&(!f.license||(/^MIT|Apache/i.test(m.license)?'common':'other')===f.license)&&query.toLowerCase().trim().split(/\s+/).every(w=>s.includes(w.replace(/[. _-]/g,'')))
@@ -40,9 +65,10 @@ function modelTable(items){
 function results(){
  const list=matches()
  $('#count').textContent=list.length
- $('#chips').innerHTML=Object.entries(filters).map(([k,v])=>`<button data-remove="${k}">${safe(filterOpts[k][1][v])} ${ic('x',15)}</button>`).join('')
+ $('#chips').innerHTML=Object.entries(filters).map(([k,v])=>`<button data-remove="${k}">${filterLabel(k,v,filterOpts[k][1][v],'chip')} ${ic('x',15)}</button>`).join('')
  $('#filter').classList.toggle('blue',!!Object.keys(filters).length)
  $('#results').innerHTML=list.length?(layout==='grid'?`<div class="cards">${list.map(card).join('')}</div>`:modelTable(list)):`<div class="empty">${ic('search',30)}<h3>${msg("没有符合条件的模型")}</h3><button class="btn" data-action="reset">${msg("重置筛选与搜索")}</button></div>`
+ annotateTerms($('#results'))
 }
 
 const makeSpecs=()=>([
@@ -70,6 +96,15 @@ function calc(m) {
  <p class="note">${bilingual('卡数按理想均匀分片向上取整，未计复制、分片约束与运行时开销。实际部署还需要留出余量。','GPU counts assume perfect sharding rounded up. Allow headroom for replication, sharding constraints and runtime overhead.')}${m.id==='qwen4-35b'?msg('已包括约 20B n-gram 嵌入与 2B MTP。'):''}</p>
  </section>`
 }
+function optimizerNote(id){
+ const k3=id==='kimi-k3',pro=id==='kimi-k31-pro'
+ if(!k3&&!pro)return ''
+ const report=ext('https://arxiv.org/pdf/2607.24653#page=10',bilingual('K3 技术报告 §2.5','K3 report §2.5'))
+ const source=ext('https://www.kimi.ai/blog/kimi-k3-1-pro',bilingual('K3.1 Pro 技术博客','K3.1 Pro technical blog'))
+ const evidence=bilingual('Kimi K3 的矩阵参数使用 Muon，Q、K、V 投影按注意力头分别更新。','Kimi K3 uses Muon for matrix weights and Per-Head Muon for Q, K and V projections.')
+ const qualifier=pro?bilingual('K3.1 Pro 的官方说明未列出各阶段使用的优化器。','Moonshot does not specify the optimizer for each K3.1 Pro training stage.'):''
+ return `<p class="note optimizer-note">${evidence} ${qualifier} ${report}${pro?' · '+source:''}</p>`
+}
 function recalc(){
  const el=$('#calcResult')
  if(!el)return
@@ -81,7 +116,7 @@ function recalc(){
    const parts=train?[[2,msg('权重显存')],[2,bilingual('梯度','Gradients')],[4,bilingual('主权重','Master copy')],[8,bilingual('一阶与二阶矩','Moments')]]:[[bytes,bilingual('统一位宽权重','Weights at selected precision')]]
    const title=train?bilingual('全参训练','Full training'):msg('推理部署')
    return `<div class="costlane ${train?'train':'infer'}">
-    <h4>${ic(train?'layers':'chip',17)} ${title}</h4><small>${train?'BF16 · AdamW':bits+' bit · '+bilingual('仅权重','weights only')}</small>
+    <h4>${ic(train?'layers':'chip',17)} ${title}</h4><small>${train?bilingual('估算假设 · BF16 + AdamW','Assumes BF16 + AdamW'):bits+' bit · '+bilingual('仅权重','weights only')}</small>
     <div class="costnums"><strong>${fmt(+gib.toFixed(1))} GiB</strong><b>${bilingual('至少 ','Min. ')}${fmt(Math.ceil(gib/cap))} ${bilingual('张卡','GPU'+(gib>cap?'s':''))}</b></div>
     <div class="costbar" aria-hidden="true">${parts.map(([size,label],i)=>`<i title="${safe(label)} · ${size} B" style="width:${100*size/16}%;--i:${i}"></i>`).join('')}</div>
     <small>${bytes} B / ${bilingual('参数','parameter')}</small></div>`
@@ -89,8 +124,10 @@ function recalc(){
  const detail=(train)=>`<div class="advice ${train?'train':'infer'}">
   <h4>${train?msg('训练与微调'):msg('推理部署')}</h4>
   <p>${safe(train?m.training:m.inference)}</p>
-  <p class="note">${train?bilingual('每参数计 BF16 权重 2 B、梯度 2 B、FP32 主权重 4 B、两份动量共 8 B。另需激活、通信和工作区。','Per parameter, allow 2 B for BF16 weights, 2 B for gradients, 4 B for FP32 master weights and 8 B for Adam moments. Activations, communication and workspace are extra.'):bilingual('按统一位宽计入所有权重。还需预留缓存、量化元数据、激活和工作区。','Includes all weights at one precision. Budget separately for caches, quantization metadata, activations and workspace.')}</p></div>`
+  ${train?optimizerNote(m.id):''}
+  <p class="note">${train?bilingual('统一按 AdamW 估算，每参数含 BF16 权重 2 B、梯度 2 B、FP32 主权重 4 B 和一阶、二阶矩共 8 B。另需激活、通信和工作区。','The AdamW estimate includes 2 B per parameter for BF16 weights, 2 B for gradients, 4 B for FP32 master weights and 8 B for Adam moments. Activations, communication and workspace are extra.'):bilingual('按统一位宽计入所有权重。还需预留缓存、量化元数据、激活和工作区。','Includes all weights at one precision. Budget separately for caches, quantization metadata, activations and workspace.')}</p></div>`
  el.innerHTML=`<div class="costpair">${lane(false)}${lane(true)}</div><div class="advicepair">${detail(false)}${detail(true)}</div>`
+ annotateTerms(el)
 }
 
 function modelPage(m){
@@ -144,8 +181,8 @@ function ranks(){
 }
 function logPage(){
  main.innerHTML=`<div class="pagehead"><h1>${msg("更新日志")}</h1><p>${msg("最近核对于 ")}${date(updated)}${msg(" · 以美国太平洋时间记录")}</p></div><div class="detailgrid"><div class="col">
- ${updates.map(u=>`<div class="cardbox module"><div class="logdate">${date(u.date)}</div><h2>${safe(u.title)}</h2>${u.items.map(n=>`<p>${safe(n.text)} ${n.id?`<a href="#model/${n.id}" class="external">${safe(getM(n.id).name)}</a> ${n.url?ext(n.url,msg('原始资料')):''}`:n.url?ext(n.url,msg('查看来源')):''}</p>`).join('')}</div>`).join('')}</div>
- <aside class="cardbox module"><h3>${msg("最近发布")}</h3>${[...models].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,9).map(m=>`<a class="related" href="#model/${m.id}">${logo(m,22)}${safe(pretty(m))}<time>${date(m.date).slice(5)}</time></a>`).join('')}</aside></div><div class="cardbox module method">${method()}</div>`
+ ${updates.filter(u=>u.kind==='content').map(u=>`<div class="cardbox module"><div class="logdate">${date(u.date)}</div><h2>${safe(u.title)}</h2>${u.items.map(n=>`<p>${safe(n.text)} ${n.id?`<a href="#model/${n.id}" class="external">${safe(getM(n.id).name)}</a> ${n.url?ext(n.url,msg('原始资料')):''}`:n.url?ext(n.url,msg('查看来源')):''}</p>`).join('')}</div>`).join('')}</div>
+ <aside class="cardbox module"><h3>${msg("最近发布")}</h3>${[...models].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,9).map(m=>`<a class="related" href="#model/${m.id}">${logo(m,22)}${safe(pretty(m))}<time>${date(m.date).slice(5)}</time></a>`).join('')}</aside></div>`
 }
 function method(){return `<h3>${msg("数据口径与来源")}</h3><h4>${msg("收录条件")}</h4><p>${msg("优先收录已发布可下载权重的通用语言或多模态模型，保留有代表性的历史版本。国家按发布机构归属标注。日期优先使用权重发布日期，部分版本采用官方首次发布日。自定义开放权重协议可能限制模型托管、衍生训练或商业用途，具体以模型卡原文为准。")}</p><h4>${msg("总参数与激活参数")}</h4><p>${msg("采用模型团队公布的主干或权重仓库规模。附加模块、视觉塔、共享专家和重复层的计数方式存在差异，详情中单列已知差异。激活量按单个 token 计，分阶段模型在卡片上显示解码值。上下文以 token 计，1,024 记作 1K，1,048,576 记作 1M。")}</p><h4>${msg("智能指数")}</h4><p>${msg("使用 ")}${ext(aa.source,'Artificial Analysis v'+aa.version)}${msg("。只匹配相应版本，未经确认的分数用「—」表示。独立评测的托管模型与发布权重在推理配置上可能不同。其他单项成绩附原始链接，不参与排序。")}${ext(aa.methodology,msg('评测方法'))}</p><h4>${msg("热度")}</h4><p>${msg("采用 Hugging Face 对应仓库近 30 天的下载次数和累计点赞数，部分点赞数为页面近似值。下载包含自动拉取，无法推断独立用户或真实调用量。新模型可能尚未经历完整统计窗口。")}${ext('https://huggingface.co/docs/hub/models-download-stats',msg('下载统计口径'))}</p><h4>${msg("本地偏好")}</h4><p>${msg("收藏、对比、语言、视图和明暗偏好仅保存在当前浏览器。模型图标取自 ")}${ext('https://github.com/lobehub/lobe-icons','Lobe Icons')}${msg("，各品牌标识归所属机构。")}</p>`}
 

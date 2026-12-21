@@ -63,6 +63,7 @@ function switchLanguage(next){
   if($('#calcResult'))recalc()
   if($('#budget'))budgetResult()
   if($('#contextDial'))labChange(getA(current().id)||arch[0])
+  annotateTerms()
   if(running && $('#at-play'))startEvolution()
   $('[data-lang="'+locale+'"]').focus({preventScroll:true})
   window.scrollTo(0,y)

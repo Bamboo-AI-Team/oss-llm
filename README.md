@@ -15,11 +15,17 @@ The **20 December 2026** release includes **32 model cards**, **15 architecture 
 
 ## Explore in English or Chinese
 
-OpenAtlas follows the first supported browser language and defaults to English. Switch with **中文 / EN** in the header. Your preference stays in this browser, including when you open the self-contained release offline. The home posters advance every two seconds. Pause them to read, or swipe to move between highlights.
+OpenAtlas follows the first supported browser language and defaults to English. Switch with **中文 / EN** in the header. Your preference stays in this browser, including when you open the self-contained release offline. The home posters advance every three seconds. Pause them to read, or swipe to move between highlights.
 
 1. Open [DeepSeek V4.1 Flash](https://oss-llm.zhuyue.io/#model/deepseek-v41-flash). Choose a layer and launch **Explore from this layer**. Jump to CSA2 to find the sources of shared KV, or Engram for conditional memory.
 2. In [Kimi K3.1 Pro](https://oss-llm.zhuyue.io/#model/kimi-k31-pro), choose layer 93 and compare its retrieval path with KDA. The MoE grid highlights 16 of 896 routed experts. Positions illustrate the count. They do not represent a recorded token.
 3. Compare inference weights against BF16 full training with AdamW in the same view. Change 4, 8 or 16-bit inference precision and per-GPU capacity. Estimates are ideal sharding floors before cache, activations and communication.
+
+## Follow the open model community
+
+[Trending](https://oss-llm.zhuyue.io/#trending) groups important releases, algorithms, architectures, people and tools. Each bilingual story explains why it matters and links to the original sources. Use Bamboo AI account preferences to opt into the news-day digest. [Deployment and editorial criteria](docs/trending.md)
+
+Filter models by company using the publisher marks and names. Select a highlighted term such as KDA or DSA to read its Bamboo AI glossary entry and open the related lesson. The BF16 and AdamW combination in the calculator is a shared budgeting assumption. See the Kimi cards for the optimizer evidence.
 
 ## Watch the catalog grow
 
