@@ -4,7 +4,7 @@
 
 [访问网站](https://oss-llm.zhuyue.io/) · [下载离线版](https://github.com/Bamboo-AI-Team/oss-llm/releases/latest/download/OpenAtlas.html) · [English](README.md) · [参与贡献](CONTRIBUTING.md)
 
-OpenAtlas 帮助推理和训练工程师筛选模型。2026 年 12 月 20 日版收录了 32 张模型卡、15 组架构图解，以及 18 条 Artificial Analysis v5.1 同版评测记录。
+OpenAtlas 帮助推理和训练工程师筛选模型。2026 年 12 月 25 日版收录了 35 张模型卡、18 组架构图解，以及 21 条 Artificial Analysis v5.1.1 同版评测记录。
 
 首次打开时按浏览器偏好选择中文或英文。顶栏可随时切换，偏好保存在当前浏览器。离线版也包含两种语言。首页海报每 3 秒自动切换，可以暂停、滑动或点开放大。
 

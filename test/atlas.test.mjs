@@ -423,3 +423,51 @@ assert(!$('.term-copy b'))
 assert.match($('.term-copy').textContent,/<b>literal/)
 assert(!run("termPattern.test('xKDA1')"))
 console.log('Verified bilingual technical terms, original topic links, architecture navigation and poster pause')
+
+click('[data-lang=zh]')
+// A measured zero is a valid price. Missing values belong at the end of
+// ascending sorts and outside the budget slider, even for a high scorer.
+run("aa.models.push({...aa.models[0],name:'Unknown price',score:100,first:null,minutes:null,cost:null},{...aa.models[0],name:'Measured zero',score:99,first:0,minutes:0,cost:0})")
+run("rankScope='all'")
+route('#rank')
+changeRange('#budget','0')
+assert.match($('#budgetOut').textContent,/Measured zero/)
+assert.doesNotMatch($('#budgetOut').textContent,/Unknown price/)
+for(const field of ['cost','minutes','first']){
+  run("sortRank='"+field+"';ranks()")
+  const rows=all('.ranking tbody tr')
+  assert.match(rows[0].textContent,/Measured zero/)
+  assert.match(rows.at(-1).textContent,/Unknown price/)
+  assert.deepEqual([...rows.at(-1).querySelectorAll('td')].slice(4,7).map(el=>el.textContent),['—','—','—'])
+}
+run("aa.models.splice(-2);sortRank='score'")
+route('#model/ling-3-3-flash')
+assert.doesNotMatch($('#main').textContent,/null|undefined|NaN/)
+const chapter=(id,tab)=>run(`modelFrames(getM('${id}')).find(f=>f.tab==='${tab}')`)
+const group=chapter('ling-3-3-flash','Ling CSA')
+assert.equal(group.positions.map(i=>i+1).join(','),'8,16,24,32,40,48,56,64,72')
+assert.match(group.html,/Top 512/)
+const loop=chapter('glm54','Loop')
+assert.equal(loop.positions[0],26)
+assert.equal(loop.positions.at(-1),53)
+assert.equal(loop.positions.length,28)
+assert.match(loop.html,/106/)
+const draft=chapter('hy41-flash','DFly2.1')
+assert.equal(draft.positions.map(i=>i+1).join(','),'26,30,34,38,42')
+assert.equal(draft.guide,'dfly')
+assert.equal(run("getM('hy41-flash').stack.order.length"),42)
+for(const id of ['ling-csa','dfly','loop']){
+  route('#arch/'+id)
+  assert.equal(new Set(all('.diagram svg.process').map(el=>el.outerHTML)).size,3)
+  assert(!$('.katex-error'))
+}
+env.location.protocol='https:'
+for(const status of [200,404]){
+  run('lastTrendCheck=null;lastTrendFetch=0;liveBriefs=[]')
+  env.fetch=async()=>new Response('<html></html>',{status,headers:{'content-type':'text/html'}})
+  route('#trending')
+  await run('trendPending')
+  assert.match($('#trendFreshness').textContent,/收录至/)
+  assert.equal($('.brief h2').textContent,briefs[0].zh.title)
+}
+console.log('Verified missing prices, zero-cost runs, loop depth, sparse KV and static editions')

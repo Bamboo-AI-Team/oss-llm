@@ -27,10 +27,13 @@ function trendingPage(id){
   if(trendPending || Date.now()-lastTrendFetch < 300000)return
   trendPending = fetch('/api/trending',{credentials:'omit',signal:AbortSignal.timeout(10000)})
     .then(res => {
+      // Static hosts can return their index page or a 404 for this optional endpoint.
+      if(res.status===404 || (res.ok && res.headers.get('content-type')?.includes('text/html')))return null
       if(!res.ok || !res.headers.get('content-type')?.includes('application/json'))throw Error()
       return res.json()
     })
     .then(feed => {
+      if(feed===null){lastTrendFetch=Date.now();return}
       if(!Array.isArray(feed.issues) || !feed.issues.every(i => Array.isArray(i.stories) && i.stories.every(isBrief)))throw Error()
       liveBriefs = feed.issues.flatMap(issue => issue.stories)
       lastTrendCheck = Number.isFinite(Date.parse(feed.checkedAt)) ? new Date(feed.checkedAt).toISOString().slice(0,10) : null
@@ -38,7 +41,8 @@ function trendingPage(id){
       if(current().name==='trending')renderTrending(current().id)
     })
     .catch(() => {
-      if($('#trendFreshness'))$('#trendFreshness').textContent = bilingual('暂时无法刷新，显示最近保存的内容','Refresh unavailable. Showing saved stories.')
+      const status=$('#trendFreshness')
+      if(status)status.textContent=bilingual('暂时无法刷新 · ','Refresh unavailable · ')+status.textContent
     })
     .finally(() => {trendPending=null})
 }

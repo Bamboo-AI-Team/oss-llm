@@ -69,7 +69,8 @@ function backbonePanel(m,frame) {
 function modelFrames(m,selected=-1){
   const t=bilingual, s=m.stack, c=s.config||{}, d=fmt(m.hidden)
   const frames=[]
-  const residual=c.hc_mult?`mHC · ${c.hc_mult} ${t('路残差流','residual streams')}`:
+  const hyper=c.enable_ihc?'iHC':'mHC'
+  const residual=c.hc_mult?`${hyper} · ${c.hc_mult} ${t('路残差流','residual streams')}`:
     (c.attn_res_block_size||c.n_layers_per_attn_res_block)?'AttnRes · '+t('跨层读出','depth mixing'):t('残差路径 · 示意','Residual path · schematic')
   const add=(tab,title,nodes,positions,note,math='',guide='',caption='',shortcut=residual)=>{
     const f={tab,title,selected,positions,nodes,type:m.name,note,math,guide,duration:9000,
@@ -125,6 +126,13 @@ function modelFrames(m,selected=-1){
       note=reuse?t('沿用上游选出的历史位置。当前层仍会重新计算查询与注意力权重。','Reuse the upstream positions. The current layer still computes its own queries and attention weights.'):name==='IndexPool'?m.mechanism:a.steps[0].detail+' '+a.steps[2].detail
       caption=t('只读取入选的 KV，后续查询仍需要保留历史。','Gather selected KV only. Future queries still need searchable history.')
       if(reuse)math=math.split('\n').at(-1)
+    }else if(id==='ling-csa'){
+      const size=c.index_compress_ratio
+      nodes=[[t('加权池化','Weighted pool'),size+' tokens','pool'],
+        [t('按组选取','Select groups'),'Top '+fmt(c.index_topk/size),'select'],
+        [t('读取原始位置','Read positions'),fmt(c.index_topk)+t(' + 尾部',' + tail'),'read']]
+      note=a.steps[1].detail+' '+a.steps[2].detail
+      caption=c.index_n_heads+head+' · MLA rank '+c.kv_lora_rank
     }else if(id==='msa'||id==='qsa'){
       const sparse=c.sparse_attention_config
       const count=sparse?.sparse_topk_blocks||c.indexer_budget/c.indexer_compress_ratio
@@ -153,7 +161,7 @@ function modelFrames(m,selected=-1){
       const local=id==='swa',chunked=m.id==='llama-4-maverick'&&kind===0
       const kv=(!local&&c.num_global_key_value_heads)||c.num_key_value_heads||m.kv
       const hd=(!local&&c.global_head_dim)||c.head_dim
-      const q=m.id==='hy4-flash'&&local?64:m.heads
+      const q=local?(c.swa_num_attention_heads||(m.id==='hy4-flash'?64:m.heads)):m.heads
       const part=local?fmt(win)+' tokens':chunked?'8,192 tokens':t('可见历史','Visible prefix')
       nodes=[[t('投影查询','Query heads'),q+' Q','split'],[local?t('窗口掩码','Window mask'):chunked?t('分块掩码','Chunk mask'):t('因果掩码','Causal mask'),part,local||chunked?'window':'mask'],[read,Number.isFinite(kv)?kv+' KV':t('历史 KV','Cached KV'),'group']]
       caption=hd?t('注意力头宽度 ','Head width ')+hd+'  ·  '+name:name
@@ -162,6 +170,24 @@ function modelFrames(m,selected=-1){
     }
     add(tab,name+' · '+(a?.name&&!name.includes(a.name)?a.name:t('计算路径','Data flow')),nodes,pos,note,math,ref,caption)
   })
+  if(c.loop_layers){
+    const loop=getA('loop')
+    const positions=Array.from({length:c.loop_layers},(_,i)=>c.loop_prelude_layers+i)
+    const executed=c.loop_prelude_layers+c.loop_layers*c.loop_cycles+c.loop_coda_layers
+    add('Loop',loop.title,[
+      [t('共享层','Shared layers'),(positions[0]+1)+'–'+(positions.at(-1)+1)+' × '+c.loop_cycles,'depth'],
+      [t('复用首轮索引','First-pass indices'),'Top '+fmt(c.index_topk),'select'],
+      [t('本轮滑窗','Local window'),c.loop_swa_window+' tokens','window']
+    ],positions,loop.steps[2].detail,loop.math,loop.id,executed+t(' 次层计算，色带标出重复段。',' layer evaluations. The strip marks the repeated block.'))
+  }
+  if(c.dfly_target_kv_layers){
+    const sources=c.dfly_target_kv_layers
+    add('DFly2.1',t('草稿网络如何复用稀疏缓存','How the drafter shares sparse KV'),[
+      [t('主干缓存','Backbone KV'),sources.map(i=>i+1).join(' · '),'kv'],
+      [t('共享索引','Shared indices'),'Top '+fmt(c.dfly_target_index_topk),'select'],
+      [t('草稿网络','Drafter'),c.dfly_num_hidden_layers+t(' 层',' layers'),'depth']
+    ],sources,m.inference,getA('dfly').math,'dfly',t('色带仅标出主干中的缓存来源。','The strip marks cache sources in the backbone only.'))
+  }
   if(c.kv_source_layer_ids){
     const group=c.kv_source_layer_ids
     const reindex=c.index_source_layer_ids.filter(i=>!group.includes(i))
@@ -201,7 +227,7 @@ function modelFrames(m,selected=-1){
     c.hc_mult?t('多个残差流携带不同的表示。层内计算前后会在流之间混合信息，下式仅表示残差流的形状。','Multiple streams carry representations. Mixing combines them around the layer computation. The formula gives only the stream shape.'):
     t('示意残差旁路如何保留输入并合入子层更新。图中省略归一化、门控和缩放，具体顺序见原始实现。','The residual bypass preserves input while incorporating the update. Normalization, gating and scaling are omitted. See the implementation for exact ordering.')
   add(res,res+' · '+t('跨深度传递','Across depth'),[
-    [t('保留输入','Retain input'),d,'split'],[attn?'AttnRes':c.hc_mult?'mHC':t('子层变换','Sublayer'),attn?'Block · '+attn:c.hc_mult?c.hc_mult+t(' 路',' streams'):m.type,'depth'],[t('合入主干','Combine'),d,'merge']
+    [t('保留输入','Retain input'),d,'split'],[attn?'AttnRes':c.hc_mult?hyper:t('子层变换','Sublayer'),attn?'Block · '+attn:c.hc_mult?c.hc_mult+t(' 路',' streams'):m.type,'depth'],[t('合入主干','Combine'),d,'merge']
   ],[],residualNote,attn?'h=\\sum_i a_i h_i':c.hc_mult?'H\\in\\mathbb{R}^{'+c.hc_mult+'\\times '+m.hidden+'}':'h_{\\mathrm{out}}=h_{\\mathrm{in}}+F(h_{\\mathrm{in}})')
   if(m.arch.includes('hydra')){
     const a=getA('hydra')

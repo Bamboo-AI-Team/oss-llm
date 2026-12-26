@@ -11,7 +11,7 @@
 
 **Which open-weight model fits your workload?** OpenAtlas brings model cards, architecture diagrams and task costs into one bilingual reference for inference and training engineers. Pick up to four checkpoints, compare their memory requirements, then follow the evidence back to the weights, config and paper.
 
-The **20 December 2026** release includes **32 model cards**, **15 architecture walkthroughs** and **18 evaluations** from Artificial Analysis Intelligence Index v5.1. [See what changed →](https://oss-llm.zhuyue.io/#log)
+The **25 December 2026** release includes **35 model cards**, **18 architecture walkthroughs** and **21 evaluations** from Artificial Analysis Intelligence Index v5.1.1. [See what changed →](https://oss-llm.zhuyue.io/#log)
 
 ## Explore in English or Chinese
 

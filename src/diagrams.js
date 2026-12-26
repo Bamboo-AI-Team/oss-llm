@@ -59,6 +59,44 @@ function processSVG(id,step) {
  const row=(y,n,f)=>seq(n,i=>tile(16+168*i/n,y,168/n-3,16,...f(i)))
  const high=[1,3,8,9],sel=i=>high.includes(i)?blue:mist
  const state=(x,y,mode)=>mat(x,y,5,5,11,(u,v)=>mode===1?[teal,.24+.16*v]:[mode===2&&(u===2||v===1)?gold:blue,.28+.15*((u*3+v*2)%5)])
+ if(['loop','ling-csa','dfly'].includes(id)){
+   const frame=body=>`<svg viewBox="0 0 200 118" class="process" aria-hidden="true">${body}</svg>`
+   const box=(x,y,w,color,label)=>tile(x,y,w,23,color)+t(x+w/2,y+16,label,'white',11)
+   if(id==='dfly'){
+     const pairs=seq(5,i=>{
+       const x=9+37*i
+       return line(x+16,41,x+16,73,teal)+box(x,18,32,blue,26+4*i)+box(x,73,32,teal,'D'+(i+1))
+     })
+     const shared=seq(12,i=>high.includes(i)?line(21+i*14,33,21+i*14,76,blue):'')
+     const proposals=seq(5,i=>box(9+i*37,26,32,i<2?teal:i===2?gold:ink,'T'+(i+1)))
+     return frame([pairs,
+       row(15,12,i=>[sel(i)])+shared+row(77,12,i=>[high.includes(i)?teal:mist])+t(100,58,'KV',ink,11),
+       proposals+line(25,50,25,70,teal)+line(62,50,62,70,teal)+box(9,70,69,teal,'T1 + T2')+t(99,87,'×',gold,17)
+     ][step])
+   }
+   if(id==='loop'){
+     const layers=box(9,44,49,blue,'1–26')+box(68,44,64,violet,'27–54')+box(142,44,49,teal,'55–78')
+     const flow=line(58,55,68,55)+line(132,55,142,55)
+     const repeat='<path d="M120 44V29Q120 21 112 21H88Q80 21 80 29V44" stroke="'+violet+'" stroke-width="2" fill="none"/><circle cx="80" cy="41" r="3" fill="'+violet+'"/>'
+     return frame([
+       flow+layers+t(100,25,'78',ink,15)+t(100,93,'26  +  28  +  24'),
+       flow+layers+repeat+t(147,25,'× 2',violet,14)+t(100,94,'26 + 56 + 24 = 106'),
+       box(10,12,85,blue,'Top 2,048')+box(105,12,85,teal,'128 KV')+
+       line(53,35,100,65,blue)+line(147,35,100,65,teal)+box(59,65,82,violet,'softmax')+t(100,108,'KV₁  +  KV₂')
+     ][step])
+   }
+   // Each full group owns four positions. The last two are outside the budget.
+   const tokens=seq(12,i=>tile(10+14*i,12,11,16,step===0?blue:i>=4&&i<8?mist:teal,.62+.1*(i%4)))
+   const group=i=>36+56*i
+   const pool=seq(12,i=>line(15+14*i,28,group(Math.floor(i/4)),65,mist))
+   const blocks=seq(3,i=>tile(group(i)-18,65,36,16,[teal,blue,violet][i]))
+   const scores=seq(3,i=>tile(group(i)-16,83-[35,13,26][i],32,[35,13,26][i],i===1?mist:teal))
+   const reads=seq(14,i=>i>=4&&i<8?'':line(15+13*i,31,100,71,i>=12?gold:teal))
+   return frame([pool+tokens+blocks+t(93,104,'12 ÷ 4 = 3'),
+     tokens+scores+t(93,104,'Top 2 / 3'),
+     seq(14,i=>tile(10+13*i,15,10,15,i>=12?gold:i>=4&&i<8?mist:teal))+reads+box(58,70,84,blue,'8 + 2 KV')
+   ][step])
+ }
  if(id==='hydra'||id==='decision'){
    const svg=content=>`<svg viewBox="0 0 200 118" class="process" aria-hidden="true">${content}</svg>`
    const box=(x,y,w,h,c,txt)=>tile(x,y,w,h,c)+t(x+w/2,y+h/2+4,txt,'white',11)
@@ -147,14 +185,16 @@ function labChange(a){
  const show=x=>unit==='bytes'?(x*2>=1048576?fmt(x*2/1048576)+' MiB':fmt(x*2/1024)+' KiB'):fmt(x)
  $('#dialOut').innerHTML=[[n1,v1],[n2,v2]].map(([name,v],i)=>`<div class="rankbar"><div>${name}<b>${show(v)}</b></div><i><b style="width:${100*v/v1}%;background:${i?'var(--blue)':'var(--faint)'}"></b></i></div>`).join('')+`<p class="note">${desc}</p>`
 }
+// An unreported cost must not qualify as a free run.
+const pricedRuns = () => aa.models.filter(m=>Number.isFinite(m.cost) && m.cost>=0)
 function budgetLab(){
- const list=aa.models.filter(m=>m.cost>=0).sort((a,b)=>a.cost-b.cost)
+ const list=pricedRuns().sort((a,b)=>a.cost-b.cost)
  const costs=[...new Set(list.map(m=>m.cost))]
  const idx=Math.max(0,costs.filter(c=>c<=1).length-1)
- return `<section class="cardbox module priceLab"><h3>${ic('calc')}${msg("同等预算下，谁的智能指数最高？")}</h3><label class="lablabel">${msg("每项任务的 API 预算上限 ")}<strong id="budgetNum"></strong><input id="budget" type="range" min="0" max="${costs.length-1}" step="1" value="${idx}"></label><div id="budgetOut" aria-live="polite"></div><p class="note">${msg("滑块按收录模型的平均任务费用分档。价格采用 AA 的 API 评测口径，不包含自托管成本。")}</p></section>`
+ return `<section class="cardbox module priceLab"><h3>${ic('calc')}${msg("同等预算下，谁的智能指数最高？")}</h3><label class="lablabel">${msg("每项任务的 API 预算上限 ")}<strong id="budgetNum"></strong><input id="budget" type="range" min="0" max="${costs.length-1}" step="1" value="${idx}"></label><div id="budgetOut" aria-live="polite"></div><p class="note">${bilingual('仅比较有任务费用的评测。费用按 AA 每项任务的平均 API 开销计算，不含自托管成本。','Only runs with a reported cost qualify. Each step uses AA’s average API cost per task and excludes self-hosting.')}</p></section>`
 }
 function budgetResult(){
- const sorted=aa.models.filter(m=>m.cost>=0).sort((a,b)=>b.score-a.score||a.cost-b.cost)
+ const sorted=pricedRuns().sort((a,b)=>b.score-a.score||a.cost-b.cost)
  const limit=[...new Set(sorted.map(m=>m.cost))].sort((a,b)=>a-b)[Number($('#budget').value)]
  $('#budgetNum').textContent=money(limit)
  const pool=sorted.filter(m=>m.cost<=limit)
