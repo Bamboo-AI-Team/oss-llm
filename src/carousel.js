@@ -10,7 +10,7 @@ function hero(){
  <button class="watch" data-view="hero" aria-label="${msg("播放并放大 ")}${safe(h.title)}${msg(" 海报")}">${ic('expand',16)}</button>
  <div class="herotext"><div class="eyebrow">${ic('star',17)}<span>${msg(" 本周焦点 ")}</span><i></i> ${safe(h.label)}</div>
  <h1>${safe(h.title)}</h1><p>${safe(h.text)}</p>
- <div class="heroactions"><a class="btn white" href="#model/${m.id}">${msg("查看模型")}</a><a class="textbtn" href="${i===0?'#rank':'#arch/'+m.arch[0]}">${ic(i===0?'chart':'diagram',16)}${i===0?msg('对比闭源旗舰'):msg('拆解架构')}</a></div></div></div>`
+ <div class="heroactions"><a class="btn white" href="#model/${m.id}">${msg("查看模型")}</a><a class="textbtn" href="${i===0?'#rank':'#arch/'+(h.arch||m.arch[0])}">${ic(i===0?'chart':'diagram',16)}${i===0?msg('对比闭源旗舰'):msg('拆解架构')}</a></div></div></div>`
  }).join('')+`<div class="carousel"><button id="posterAuto"></button>${highlights.map((x,i)=>`<button class="dot ${slide===i?'active':''}" style="--pos:${highlights.length-1-i}" data-slide="${i}" aria-label="${safe(x.title)}" aria-pressed="${slide===i}"></button>`).join('')}<button class="round" aria-label="${msg("上一个焦点")}" data-dir="-1">${ic('prev',18)}</button><button class="round" aria-label="${msg("下一个焦点")}" data-dir="1">${ic('next',18)}</button></div>`
 }
 const wrap=(i,n)=>(i%n+n)%n

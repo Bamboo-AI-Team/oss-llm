@@ -1,5 +1,83 @@
 [
   {
+    "id": "ling-33-grouped-retrieval",
+    "date": "2026-12-25",
+    "category": "models",
+    "en": {
+      "title": "Ling 3.3 Flash searches long documents in two steps",
+      "summary": "Ling pools four positions into one index key and reads the original tokens from selected groups. The team reports 39.0% on Terminal-Bench Science 0.1, up from 19.1% for Ling 3.2 Flash.",
+      "why": "Both versions activate 25B parameters. Move evidence across a group boundary in the same document and compare recall and latency."
+    },
+    "zh": {
+      "title": "Ling 3.3 Flash 把长文档检索分成两步",
+      "summary": "模型先为每四个位置算一个索引键，再回到入选组逐个读取原文。团队报告，Terminal-Bench Science 0.1 得分从上一版的 19.1% 升至 39.0%。",
+      "why": "两版都只激活 25B 参数。可以用同一份文档，把证据从组内移到组间，观察召回率和延迟如何变化。"
+    },
+    "sources": [
+      {
+        "label": "inclusionAI",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+      },
+      {
+        "label": "CSA",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/main/modeling_bailing_moe_v3_3.py#L1010"
+      }
+    ],
+    "related": "#model/ling-3-3-flash"
+  },
+  {
+    "id": "hy41-draft-cache",
+    "date": "2026-12-24",
+    "category": "architecture",
+    "en": {
+      "title": "Five draft layers share Hy4.1 Flash’s cache",
+      "summary": "Tencent pairs each DFly2.1 draft layer with a sparse backbone layer. The drafter reads its KV and up to 2,048 selected positions.",
+      "why": "The drafter needs no separate KV cache. Measure whether accepted tokens justify the extra compute on your workload."
+    },
+    "zh": {
+      "title": "Hy4.1 Flash 的草稿网络从哪读缓存？",
+      "summary": "腾讯为 5 层 DFly2.1 草稿网络各指定一层主干来提供 KV 和稀疏索引。每层最多读取 2,048 个选中的位置。",
+      "why": "草稿网络省下了独立的 KV 缓存。上线前仍要看请求的草稿接受率能否抵消额外计算。"
+    },
+    "sources": [
+      {
+        "label": "Tencent",
+        "url": "https://huggingface.co/tencent/Hy4.1-flash#dfly21-for-speculative-decoding"
+      },
+      {
+        "label": "config.json",
+        "url": "https://huggingface.co/tencent/Hy4.1-flash/blob/main/config.json"
+      }
+    ],
+    "related": "#model/hy41-flash"
+  },
+  {
+    "id": "glm54-loop",
+    "date": "2026-12-23",
+    "category": "architecture",
+    "en": {
+      "title": "GLM-5.4 runs its middle 28 layers twice",
+      "summary": "The decoder performs 106 layer evaluations with 78 stored layers. Pass two uses the first pass’s sparse selection plus its own 128-position window.",
+      "why": "Use different counts for weight memory and decoding latency. Sizing 106 independent sets of weights would double-count the middle block."
+    },
+    "zh": {
+      "title": "GLM-5.4 让中间 28 层再跑一轮",
+      "summary": "78 层权重执行了 106 层计算。第二轮共享首轮的稀疏检索结果，另保留最近 128 个位置。",
+      "why": "规划权重显存和估算单步延迟时，用到的层数不同。按 106 层独立权重预算会重复计算中间层。"
+    },
+    "sources": [
+      {
+        "label": "Z.ai",
+        "url": "https://huggingface.co/zai-org/GLM-5.4"
+      },
+      {
+        "label": "vLLM",
+        "url": "https://vllm.ai/blog/2026-12-23-glm54-day0"
+      }
+    ],
+    "related": "#model/glm54"
+  },
+  {
     "id": "liquidlilly-full-duplex",
     "date": "2026-12-20",
     "category": "models",

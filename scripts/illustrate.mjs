@@ -48,7 +48,7 @@ writeFileSync('docs/dsa.svg',shell('DeepSeek Sparse Attention, illustrated with 
 <text x="1167" y="50" text-anchor="end" font-size="19" fill="#466188">Illustration · 12 positions · k = 4</text>
 ${dsa}`))
 
-// Export the actual country layout. Omit browser controls from the static README.
+// Link each bubble to its checkpoint when the README map opens as standalone SVG.
 const data = JSON.parse(readFileSync('src/data.json','utf8'))
 const charts = ['land','plots'].map(file=>readFileSync('src/'+file+'.js','utf8')).join('\n')
 const { mapPlot, atlasScale } = runInNewContext(charts+'\n;({mapPlot,atlasScale})', {
@@ -59,12 +59,18 @@ const { mapPlot, atlasScale } = runInNewContext(charts+'\n;({mapPlot,atlasScale}
   params:n=>n>=1000?n/1000+'T':n+'B'
 })
 const world = mapPlot(data.models,'total')
+  .replace(/<g role="button"[^>]*data-id="([a-z0-9-]+)"[^>]*>[\s\S]*?<\/g>\s*<\/g>/g, (dot,id)=>{
+    const model=data.models.find(m=>m.id===id)
+    const label=model.name+' · '+model.total+'B · '+model.date
+    return `<a href="https://oss-llm.zhuyue.io/#model/${id}"><title>${label}</title>${dot}</a>`
+  })
   .replace(/ (?:data-(?:at|id)|tabindex|role|aria-label|aria-hidden)="[^"]*"/g,'')
   .replace('<svg ', '<svg x="0" y="0" width="1200" height="502" ')
 const legend = [...atlasScale,[0,'No score','#8192ac']].map(([,label,ink],i)=>
   `<g transform="translate(${252+i*148} 534)"><circle r="8" fill="${ink}"/><text x="16" y="6" fill="#d2e4ff" font-size="18">${label.replace('<','&lt;')}</text></g>`
 ).join('')
 writeFileSync('docs/evolution.svg',shell('OpenAtlas · Model releases by country, bubble area by total parameters, color by Intelligence Index',570,`
+<style>a:hover .at-halo,a:focus .at-halo{opacity:1}</style>
 <defs><clipPath id="map-frame"><rect width="1200" height="570" rx="22"/></clipPath></defs>
 <g clip-path="url(#map-frame)">
   <rect width="1200" height="570" fill="#06122a"/>

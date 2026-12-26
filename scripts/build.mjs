@@ -30,7 +30,16 @@ for (const model of atlas.models) {
   }
   assert(model.arch.every(id => diagrams.has(id)), model.id)
 }
-for (const highlight of atlas.highlights) assert(ids.has(highlight.id), highlight.id)
+for (const highlight of atlas.highlights) {
+  const model = atlas.models.find(m=>m.id===highlight.id)
+  assert(model && (!highlight.arch || model.arch.includes(highlight.arch)), highlight.id)
+}
+for (const run of atlas.aa.models) {
+  if (run.id) assert(ids.has(run.id) && run.open, run.name)
+  for (const key of ['cost','minutes','first']) {
+    assert(run[key] === null || (Number.isFinite(run[key]) && run[key] >= 0), run.name + ' ' + key)
+  }
+}
 
 const html = read('src/index.html').replace(/\{\{([^}]+)\}\}/g, (_, key) => {
   if (key === 'app') return client
