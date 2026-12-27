@@ -170,6 +170,15 @@ function modelFrames(m,selected=-1){
     }
     add(tab,name+' · '+(a?.name&&!name.includes(a.name)?a.name:t('计算路径','Data flow')),nodes,pos,note,math,ref,caption)
   })
+  if(m.arch.includes('elr')){
+    const elr=getA('elr')
+    const positions=Array.from({length:c.n_recurrent_layers},(_,i)=>c.n_input_layers+i)
+    add('ELR',elr.title,[
+      [t('输入段','Input'),c.n_input_layers,'read'],
+      [t('共享段','Shared block'),c.n_recurrent_layers+' × 1–'+c.n_recurrent_loops,'depth'],
+      [t('输出段','Output'),c.n_output_layers,'merge']
+    ],positions,elr.steps[2].detail,elr.math,elr.id,elr.steps[1].detail)
+  }
   if(c.loop_layers){
     const loop=getA('loop')
     const positions=Array.from({length:c.loop_layers},(_,i)=>c.loop_prelude_layers+i)

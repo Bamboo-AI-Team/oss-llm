@@ -14,7 +14,7 @@ const atlasLegend = () => `<div class="at-key"><b>AA v${safe(aa.version)}</b>${[
 const atlasCenters = {US:[-100,38], FR:[2,46], CN:[104,35]}
 const makeMetricLabels=()=>({context:msg('最大上下文'),total:msg('总参数'),active:msg('激活参数'),layers:msg('总层数')})
 let metricLabels=makeMetricLabels()
-const metricNumber = (m, key) => Number.isFinite(m[key]) ? m[key] : null
+const metricNumber = (m, key) => key==='layers' && m.stack?.unit && m.stack.unit!==msg('层') ? null : Number.isFinite(m[key]) ? m[key] : null
 const metricText = (m, key) => m[key] == null ? '—' : key === 'layers'
   ? safe(m.layers)+(typeof m.layers === 'number'?' '+(m.stack?.unit||msg('层')):'')
   : key === 'context' ? ctx(m.context) : params(m[key])
@@ -35,7 +35,7 @@ function bars(ms, key, shortlist=false) {
   const notes = []
   if (key==='context') notes.push(msg('按 token 计，1K 为 1,024，1M 为 1,048,576。'))
   if (key==='active') notes.push(msg('采用模型卡的单 token 激活量，预填充与解码不同时取解码值。'))
-  if (items.some(m=>m[key]!=null && metricNumber(m,key)==null)) notes.push(msg('子层与完整层的定义不同，仅列原值，不参与长度排名。'))
+  if (items.some(m=>m[key]!=null && metricNumber(m,key)==null)) notes.push(msg('子层和模块仅列原值，不与完整层混排。'))
   if (items.some(m=>m[key]==null)) notes.push(msg('横线表示未核实。'))
   return `<section class="at-bars" data-metric="${key}"><div class="at-axis"><h3>${metricLabels[key]}</h3><span>${peak?'0 – '+(key==='context'?fmt(peak)+' tokens':key==='layers'?peak+msg(' 层'):params(peak)):msg('无可比数据')}</span></div>${rows}
     ${notes.length?`<p class="at-note">${notes.join('')}</p>`:''}</section>`
