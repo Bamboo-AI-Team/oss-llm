@@ -204,7 +204,7 @@ route('#evolution/bars');check()
 for(const key of ['context','total','active','layers']){
   use('metric',key)
   assert.equal(all('.at-bar').length,data.models.length)
-  assert.equal(all('.at-bar .na').length,data.models.filter(m=>!Number.isFinite(m[key])).length)
+  assert.equal(all('.at-bar .na').length,data.models.filter(m=>!Number.isFinite(m[key])||(key==='layers'&&['子层','模块'].includes(m.stack?.unit))).length)
   assert.equal($('.at-bar i b').style.width,'100%')
 }
 route('#evolution/links');check()
@@ -456,7 +456,12 @@ const draft=chapter('hy41-flash','DFly2.1')
 assert.equal(draft.positions.map(i=>i+1).join(','),'26,30,34,38,42')
 assert.equal(draft.guide,'dfly')
 assert.equal(run("getM('hy41-flash').stack.order.length"),42)
-for(const id of ['ling-csa','dfly','loop']){
+const recurrent=chapter('dory2-4b','ELR')
+assert.equal(recurrent.positions[0],14)
+assert.equal(recurrent.positions.at(-1),37)
+assert.equal(recurrent.positions.length,24)
+assert.equal(run("getM('dory2-4b').stack.order.slice(14,38).split('2').length-1"),3)
+for(const id of ['ling-csa','dfly','loop','elr']){
   route('#arch/'+id)
   assert.equal(new Set(all('.diagram svg.process').map(el=>el.outerHTML)).size,3)
   assert(!$('.katex-error'))

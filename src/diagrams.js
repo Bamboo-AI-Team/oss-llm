@@ -59,7 +59,7 @@ function processSVG(id,step) {
  const row=(y,n,f)=>seq(n,i=>tile(16+168*i/n,y,168/n-3,16,...f(i)))
  const high=[1,3,8,9],sel=i=>high.includes(i)?blue:mist
  const state=(x,y,mode)=>mat(x,y,5,5,11,(u,v)=>mode===1?[teal,.24+.16*v]:[mode===2&&(u===2||v===1)?gold:blue,.28+.15*((u*3+v*2)%5)])
- if(['loop','ling-csa','dfly'].includes(id)){
+ if(['loop','ling-csa','dfly','elr'].includes(id)){
    const frame=body=>`<svg viewBox="0 0 200 118" class="process" aria-hidden="true">${body}</svg>`
    const box=(x,y,w,color,label)=>tile(x,y,w,23,color)+t(x+w/2,y+16,label,'white',11)
    if(id==='dfly'){
@@ -72,6 +72,17 @@ function processSVG(id,step) {
      return frame([pairs,
        row(15,12,i=>[sel(i)])+shared+row(77,12,i=>[high.includes(i)?teal:mist])+t(100,58,'KV',ink,11),
        proposals+line(25,50,25,70,teal)+line(62,50,62,70,teal)+box(9,70,69,teal,'T1 + T2')+t(99,87,'×',gold,17)
+     ][step])
+   }
+   if(id==='elr'){
+     const ends=box(6,46,46,blue,'1–14')+box(148,46,46,teal,'39–52')
+     const core=box(62,46,76,violet,'15–38')
+     const link=line(52,57,62,57)+line(138,57,148,57)
+     const sets=(y,n)=>seq(n,i=>tile(11+i*12,y,10,15,i<3?blue:violet))
+     return frame([
+       ends+link+core+t(100,26,'52',ink,15)+t(100,93,'14 + 24 + 14'),
+       seq(4,i=>box(65,6+27*i,70,violet,'K = '+(i+1)))+ends+link+t(100,112,'124',ink,10),
+       t(100,20,'3 + 4 × 3 = 15')+sets(29,15)+t(100,71,'3 + 3 = 6')+sets(80,6)+t(156,92,'2.5×',teal,13)
      ][step])
    }
    if(id==='loop'){

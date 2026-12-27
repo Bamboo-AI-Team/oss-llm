@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "highlights": [
+    {
+      "id": "dory2-4b",
+      "arch": "elr",
+      "label": "循环推理",
+      "title": "Dory2.0 4B",
+      "text": "同样跑四轮，为什么一种缓存要存 15 份 KV，另一种只要 6 份？"
+    },
+    {
+      "id": "agent-venus-125b",
+      "arch": "moe",
+      "label": "智能体部署",
+      "title": "Agent-Venus 125B",
+      "text": "每个词元激活约 6B 参数。完整 BF16 权重约 360 GB，多卡部署还要为哪些开销留空间？"
+    },
     {
       "id": "kimi-k31-pro",
       "label": "开放权重智能指数第一",
@@ -13,21 +27,45 @@
       "label": "原生百万上下文",
       "title": "Ling 3.3 Flash",
       "text": "63 层 KDA 搭配 9 层 CSA。每四个位置合成一个索引键，主注意力如何找回原文？"
-    },
-    {
-      "id": "glm54",
-      "label": "循环计算",
-      "title": "GLM-5.4",
-      "text": "中间 28 层运行两遍，78 层权重执行 106 层计算。第二轮从哪里读取 KV？"
-    },
-    {
-      "id": "hy41-flash",
-      "label": "推测解码",
-      "title": "Hy4.1 Flash",
-      "text": "5 层草稿网络借用主干的 KV 和索引。沿着 42 层主干，找到它们各自的缓存来源。"
     }
   ],
   "history": [
+    {
+      "date": "2026-12-27",
+      "kind": "content",
+      "title": "Agent-Venus 两档权重与 Dory 2.0 循环推理",
+      "items": [
+        {
+          "text": "Agent-Venus 的 35B 与 125B 主干分别激活约 3B 和 6B。按 12 月 23 日权重提交日收录，两者许可不同。",
+          "url": "https://arxiv.org/abs/2612.39625",
+          "id": "agent-venus-35b"
+        },
+        {
+          "text": "125B 版的 48 层语言主干之外另有 MTP 预测头。完整权重约 180B 参数，显存估算按完整权重计算。",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/main/model.safetensors.index.json",
+          "id": "agent-venus-125b"
+        },
+        {
+          "text": "Dory 2.0 在 52 个模块中复用中间 24 个。图解对比逐轮缓存与末轮缓存。",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+          "id": "dory2-4b"
+        },
+        {
+          "text": "补录 12 月 18 日发布的 Cascade-3。12 月 23 日的分词器更新取消自动添加 BOS。",
+          "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/commits/main",
+          "id": "cascade-3-30b"
+        },
+        {
+          "text": "复核 AA v5.1.1 的 21 条记录，开放与闭源最高分仍差 22 分。",
+          "url": "https://artificialanalysis.ai/leaderboards/models"
+        },
+        {
+          "text": "刷新 39 个原始仓库的近 30 天下载和累计点赞。Ling 3.3 Flash 的下载量从上次记录的 0 更新为 2,934。",
+          "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+          "id": "ling-3-3-flash"
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "kind": "content",
@@ -219,9 +257,9 @@
       "experts": 896,
       "topk": 16,
       "shared": 2,
-      "downloads": 184917,
-      "likes": 2655,
-      "popDate": "2026-12-25",
+      "downloads": 178215,
+      "likes": 2687,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "GPQA Diamond",
@@ -309,7 +347,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "popSource": "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro",
       "stack": {
         "config": {
           "vocab_size": 163840,
@@ -373,9 +411,9 @@
       "experts": 896,
       "topk": 16,
       "shared": 2,
-      "downloads": 325959,
-      "likes": 11905,
-      "popDate": "2026-12-25",
+      "downloads": 310496,
+      "likes": 11911,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "GPQA Diamond",
@@ -453,7 +491,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/moonshotai/Kimi-K3",
+      "popSource": "https://huggingface.co/api/models/moonshotai/Kimi-K3",
       "stack": {
         "config": {
           "vocab_size": 163840,
@@ -512,9 +550,9 @@
       "experts": 256,
       "topk": 8,
       "shared": 1,
-      "downloads": 39812,
+      "downloads": 39882,
       "likes": 621,
-      "popDate": "2026-12-25",
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "GPQA Diamond · avg@8",
@@ -592,7 +630,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct",
+      "popSource": "https://huggingface.co/api/models/moonshotai/Kimi-Linear-48B-A3B-Instruct",
       "stack": {
         "config": {
           "vocab_size": 163840,
@@ -650,9 +688,9 @@
       "experts": 384,
       "topk": 6,
       "shared": 1,
-      "downloads": 210061,
-      "likes": 5107,
-      "popDate": "2026-12-25",
+      "downloads": 235891,
+      "likes": 5270,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "Terminal-Bench 4.1",
@@ -725,7 +763,7 @@
       ],
       "mixUnit": "主干模块",
       "likesRounded": false,
-      "popSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "popSource": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "stack": {
         "config": {
           "kv_source_layer_ids": [
@@ -842,9 +880,9 @@
       "experts": 384,
       "topk": 6,
       "shared": 1,
-      "downloads": 36979,
+      "downloads": 36543,
       "likes": 877,
-      "popDate": "2026-12-25",
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "Terminal-Bench 2.1",
@@ -909,7 +947,7 @@
         "moe"
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+      "popSource": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4-Pro-0813",
       "stack": {
         "config": {
           "vocab_size": 129280,
@@ -961,9 +999,9 @@
       "experts": 256,
       "topk": 8,
       "shared": 1,
-      "downloads": 13714879,
-      "likes": 1543,
-      "popDate": "2026-12-25",
+      "downloads": 13224596,
+      "likes": 1546,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "GPQA Diamond",
@@ -1033,7 +1071,7 @@
       ],
       "checkpoint": 685,
       "likesRounded": false,
-      "popSource": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+      "popSource": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V3.2",
       "stack": {
         "config": {
           "vocab_size": 129280,
@@ -1065,9 +1103,9 @@
     {
       "country": "CN",
       "hf": "Qwen/Qwen4-35B-A3B",
-      "downloads": 536454,
-      "likes": 11731,
-      "popDate": "2026-12-25",
+      "downloads": 567520,
+      "likes": 11906,
+      "popDate": "2026-12-27",
       "type": "MoE",
       "context": 1048576,
       "sources": [
@@ -1158,7 +1196,7 @@
       "indexTopK": "512 组 × 4",
       "vocab": "248,320（补齐后）",
       "likesRounded": false,
-      "popSource": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "popSource": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
       "stack": {
         "config": {
           "vocab_size": 248320,
@@ -1194,9 +1232,9 @@
     {
       "country": "CN",
       "hf": "Qwen/Qwen3.8-27B",
-      "downloads": 3196974,
-      "likes": 21626,
-      "popDate": "2026-12-25",
+      "downloads": 3139768,
+      "likes": 21647,
+      "popDate": "2026-12-27",
       "type": "Dense",
       "context": 262144,
       "sources": [
@@ -1271,7 +1309,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "popSource": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B",
       "stack": {
         "config": {
           "vocab_size": 248320,
@@ -1304,9 +1342,9 @@
     {
       "country": "CN",
       "hf": "zai-org/GLM-5.3",
-      "downloads": 677020,
-      "likes": 2671,
-      "popDate": "2026-12-25",
+      "downloads": 680402,
+      "likes": 2674,
+      "popDate": "2026-12-27",
       "type": "MoE",
       "context": 1048576,
       "sources": [
@@ -1382,7 +1420,7 @@
       "checkpoint": 753,
       "indexTopK": 2048,
       "likesRounded": false,
-      "popSource": "https://huggingface.co/zai-org/GLM-5.3",
+      "popSource": "https://huggingface.co/api/models/zai-org/GLM-5.3",
       "stack": {
         "config": {
           "vocab_size": 154880,
@@ -1419,9 +1457,9 @@
     {
       "country": "CN",
       "hf": "zai-org/GLM-5.3-Flash",
-      "downloads": 2534132,
-      "likes": 3347,
-      "popDate": "2026-12-25",
+      "downloads": 2314555,
+      "likes": 3349,
+      "popDate": "2026-12-27",
       "type": "MoE",
       "context": 1048576,
       "sources": [
@@ -1502,7 +1540,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+      "popSource": "https://huggingface.co/api/models/zai-org/GLM-5.3-Flash",
       "stack": {
         "config": {
           "vocab_size": 154880,
@@ -1543,9 +1581,9 @@
     {
       "country": "CN",
       "hf": "MiniMaxAI/MiniMax-M3.1-Flash",
-      "downloads": 64135,
-      "likes": 600,
-      "popDate": "2026-12-25",
+      "downloads": 61724,
+      "likes": 602,
+      "popDate": "2026-12-27",
       "type": "MoE",
       "context": 1048576,
       "sources": [
@@ -1618,7 +1656,7 @@
         "moe"
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+      "popSource": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3.1-Flash",
       "stack": {
         "config": {
           "vocab_size": 200064,
@@ -1653,9 +1691,9 @@
     {
       "country": "CN",
       "hf": "MiniMaxAI/MiniMax-M3",
-      "downloads": 112132,
-      "likes": 1336,
-      "popDate": "2026-12-25",
+      "downloads": 111313,
+      "likes": 1334,
+      "popDate": "2026-12-27",
       "type": "MoE",
       "context": 1048576,
       "sources": [
@@ -1739,7 +1777,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "popSource": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3",
       "stack": {
         "config": {
           "vocab_size": 200064,
@@ -1774,9 +1812,9 @@
     {
       "country": "CN",
       "hf": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
-      "downloads": 35935,
+      "downloads": 33846,
       "likes": 826,
-      "popDate": "2026-12-25",
+      "popDate": "2026-12-27",
       "type": "MoE",
       "context": 1048576,
       "sources": [
@@ -1856,7 +1894,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+      "popSource": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL",
       "stack": {
         "config": {
           "vocab_size": 152576,
@@ -1906,8 +1944,8 @@
       "layers": "92 子层",
       "hidden": 5632,
       "heads": "32 DSA / 40 GDP",
-      "downloads": 10702,
-      "likes": 990,
+      "downloads": 12088,
+      "likes": 1041,
       "summary": "52 个注意力层里，只有 12 层需要随上下文扩张 KV 缓存。",
       "mechanism": "40 个 Gated Delta Product（GDP）层通过递归更新固定大小的状态来保留历史信息。其余 12 个 DSA 层由 8 头索引器为每次查询筛选最多 2,048 个位置，再让 32 个查询头共享一组 KV。配置中的 92 个子层还包括前馈网络。",
       "inference": "在 4 张 B300 上关闭 NextN 后，SGLang 将 KV 从 BF16 换成 FP8，跨请求缓存容量从 664 万增到 1,164 万 token。MaaS 上线前须核查单独商业授权及内部测试例外。",
@@ -1915,7 +1953,7 @@
       "hf": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "type": "MoE",
       "context": 1048576,
-      "popDate": "2026-12-25",
+      "popDate": "2026-12-27",
       "shared": 1,
       "bench": [
         {
@@ -1973,7 +2011,7 @@
       ],
       "indexTopK": 2048,
       "likesRounded": false,
-      "popSource": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "popSource": "https://huggingface.co/api/models/mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "stack": {
         "config": {
           "vocab_size": 262144,
@@ -2040,8 +2078,8 @@
       "layers": "72 子层",
       "hidden": 3072,
       "heads": "16 DSA / 24 GDP",
-      "downloads": 47052,
-      "likes": 2781,
+      "downloads": 52407,
+      "likes": 2897,
       "summary": "每个 token 激活 6.7B 参数，单张 H100 就能启动模型。",
       "mechanism": "32 个 GDP 层把历史压入固定大小的递归状态。8 个 DSA 层用 4 头索引器筛选最多 2,048 个历史位置，共享一组 KV 进行稀疏读取。模型设有三条残差流，每个 MoE 层从 512 个专家中选 10 个，并保留 1 个共享专家。",
       "inference": "单卡运行仍需按上下文长度和并发量实测显存。复用前缀时要同时恢复 GDP 状态、索引和 KV 页。MaaS 业务需核查单独商业授权及内部测试例外。",
@@ -2049,7 +2087,7 @@
       "hf": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "type": "MoE",
       "context": 1048576,
-      "popDate": "2026-12-25",
+      "popDate": "2026-12-27",
       "shared": 1,
       "bench": [
         {
@@ -2107,7 +2145,7 @@
       ],
       "indexTopK": 2048,
       "likesRounded": false,
-      "popSource": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "popSource": "https://huggingface.co/api/models/mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "stack": {
         "config": {
           "vocab_size": 262144,
@@ -2174,8 +2212,8 @@
       "kv": "8 · MLA rank 512",
       "experts": 256,
       "topk": 8,
-      "downloads": 15629,
-      "likes": 204,
+      "downloads": 15313,
+      "likes": 205,
       "summary": "跨层复用稀疏索引，DFly2 还可直接借用主模型的 KV 缓存。",
       "mechanism": "语言主干首层使用稠密 FFN，随后 77 层采用 MoE。索引器挑选最多 2,048 个位置，IndexCache 在部分层间复用该集合。5 层 DFly2 草稿网络复用主干的索引与 KV，无需额外的草稿 KV 缓存。770B 仅计语言主干，另有 1.23B 视觉编码器、适配器和 3.3B 草稿网络。",
       "inference": "可用官方 FP8 版本，在相同并发下对照开启和关闭 DFly2 的接受率、每 token 延迟及吞吐。对外提供推理或微调服务前需核查许可第 10 条的适用门槛。",
@@ -2183,7 +2221,7 @@
       "hf": "tencent/Hy4",
       "type": "MoE",
       "context": 1048576,
-      "popDate": "2026-12-25",
+      "popDate": "2026-12-27",
       "shared": 1,
       "bench": [
         {
@@ -2236,7 +2274,7 @@
       "checkpoint": 774.5,
       "indexTopK": 2048,
       "likesRounded": false,
-      "popSource": "https://huggingface.co/tencent/Hy4",
+      "popSource": "https://huggingface.co/api/models/tencent/Hy4",
       "stack": {
         "config": {
           "vocab_size": 120832,
@@ -2289,7 +2327,7 @@
       "kv": "64 · MLA rank 512",
       "experts": 512,
       "topk": 8,
-      "downloads": 9491,
+      "downloads": 10224,
       "likes": 317,
       "summary": "每 7 层 KDA 搭配 1 层门控 MLA，兼顾长文档检索与解码效率。",
       "mechanism": "KDA 通过逐通道门控更新固定大小的状态，Gated MLA 则保留压缩后的历史 KV，供模型直接回看。72 层中，前 4 层采用稠密 FFN，其余使用 MoE。每个 token 从 8 组专家中选出 4 个候选组，再路由到 8 个专家。",
@@ -2298,7 +2336,7 @@
       "hf": "inclusionAI/Ling-3.2-flash",
       "type": "MoE",
       "context": 1048576,
-      "popDate": "2026-12-25",
+      "popDate": "2026-12-27",
       "shared": 1,
       "bench": [
         {
@@ -2355,7 +2393,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      "popSource": "https://huggingface.co/api/models/inclusionAI/Ling-3.2-flash",
       "stack": {
         "config": {
           "vocab_size": 157184,
@@ -2414,9 +2452,9 @@
       "mechanism": "每四层中，前三层用 RoPE 读取最近 512 个词元，第四层让查询直接访问全部历史，不加位置编码。首层使用稠密前馈网络，后续层按 sigmoid 分数从 256 个专家中选出 8 个，并行叠加一个共享专家的输出。",
       "inference": "主仓库的 MXFP4 权重文件约 626 GB。为 16 个全局层单独估算 KV 缓存，压测时分别记录整仓预填充和多轮补丁生成的延迟。",
       "training": "用 Transformers 微调时选择 Ergo-bf16，官方文件约 2.22 TB。分片时按总权重估算存储，并检查共享专家和路由专家的梯度分布。",
-      "downloads": 88506,
-      "likes": 3456,
-      "popDate": "2026-12-25",
+      "downloads": 91157,
+      "likes": 3457,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "DeepSWE · pass@1",
@@ -2468,7 +2506,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/Amazon-FMR/Ergo",
+      "popSource": "https://huggingface.co/api/models/Amazon-FMR/Ergo",
       "stack": {
         "config": {
           "vocab_size": 262144,
@@ -2522,9 +2560,9 @@
       "mechanism": "输入先经过 6 层，随后将同一组 12 层连续执行三次，再经过最后 6 层。单次遍历激活 3.4B 参数，按三次循环折算的每词元有效计算量约为 5.4B。每轮复用参数，但中间表示会变化。",
       "inference": "按 48 次层计算估算解码延迟。核对推理引擎是否为各轮分别保留相应的 KV 状态，防止复用权重时误用历史。",
       "training": "检查梯度能否从三轮计算正确累加到同一份参数。显存吃紧时，先对循环核心启用激活重计算，再测每步耗时。",
-      "downloads": 530740,
-      "likes": 4887,
-      "popDate": "2026-12-25",
+      "downloads": 504310,
+      "likes": 4944,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "DeepSWE v1.1",
@@ -2577,7 +2615,7 @@
       ],
       "mixUnit": "主干模块",
       "likesRounded": false,
-      "popSource": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "popSource": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Mini",
       "stack": {
         "config": {
           "vocab_size": 201024,
@@ -2630,9 +2668,9 @@
       "mechanism": "48 层被分成 8 个残差块。块内累加注意力与前馈输出，块间保留各自摘要。每个子层用可学习的查询，在同一词元位置对已有摘要和当前累加值做加权读取。序列维度另用相对位置、1,024 词元滑窗与全局注意力。该模型于 11 月 5 日发布，11 月 12 日开放权重。",
       "inference": "官方为 NVFP4 检查点建议至少 500 GB 总显存。长上下文压测应分开看 8 个全局层的 KV 增长和块摘要读取带来的带宽消耗。",
       "training": "预训练和后训练均使用 NVFP4。做低精度复现时，逐块检查残差摘要归一化与 softmax 混合权重，先在短序列上验证数值误差。",
-      "downloads": 207596,
-      "likes": 763,
-      "popDate": "2026-12-25",
+      "downloads": 197481,
+      "likes": 768,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "DeepSWE v1.1",
@@ -2683,7 +2721,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+      "popSource": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Small",
       "stack": {
         "config": {
           "vocab_size": 201024,
@@ -2736,9 +2774,9 @@
       "mechanism": "前三层为稠密前馈层，其余 49 层把 256 个专家分成 8 组。路由器保留得分最高的 4 组，再从中选择 8 个专家。43 层使用 512 词元滑窗和 RoPE，另有 9 层对全部历史计算不带位置编码的注意力。",
       "inference": "试着把同组专家放在同一通信域，记录每个词元实际跨越的设备数。比较 BF16、FP8 和 NVFP4 时固定提示模板与推理预算。",
       "training": "路由、归一化和分数截断等计算需要重点检查精度。对比组内与组间的负载偏斜，避免平均吞吐掩盖少数专家的排队。",
-      "downloads": 14435,
-      "likes": 356,
-      "popDate": "2026-12-25",
+      "downloads": 14498,
+      "likes": 357,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "GPQA Diamond",
@@ -2790,7 +2828,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+      "popSource": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B",
       "stack": {
         "config": {
           "vocab_size": 151936,
@@ -2846,9 +2884,9 @@
       "mechanism": "62 层语言主干中，128 个查询头共享 16 组键值。查询和键先归一化，注意力输出再经过门控与归一化，残差路径也有可学习的门控。每个词元选取 256 个专家中的 8 个。图像和视频帧共用感知编码器。",
       "inference": "对视频请求分别统计感知编码、首词元延迟和解码速度。作为对外模型 API 上线前，核对 Muse 许可第 3 条对特定规模服务商的单独协议要求。",
       "training": "先冻结感知编码器建立基线，再对比解冻后的跨模态收益。对齐官方分数时使用 xhigh 推理档，并记录实际生成长度。",
-      "downloads": 8991,
-      "likes": 787,
-      "popDate": "2026-12-25",
+      "downloads": 8865,
+      "likes": 789,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "GPQA Diamond",
@@ -2881,7 +2919,7 @@
         "moe"
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+      "popSource": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B",
       "stack": {
         "order": "00000000000000000000000000000000000000000000000000000000000000",
         "kinds": [
@@ -2922,9 +2960,9 @@
       "mechanism": "C-RADIO 编码图像或视频帧后，由连接层将视觉特征映射到语言空间。主干交错排列 40 个 Mamba-2、40 个 MoE 和 8 个注意力模块。Mamba-2 递推更新固定大小的状态，只有注意力模块需要保存随历史增长的 KV。",
       "inference": "分开核算视觉词元、递推状态和 KV 的显存占用。开启多词元预测后，对比草稿接受率以及高并发下每秒完成的请求数。",
       "training": "官方提供 BF16 权重用于后训练。打包长序列时验证样本边界能重置递推状态，并检查视觉词元的损失掩码。",
-      "downloads": 73750,
+      "downloads": 69006,
       "likes": 158,
-      "popDate": "2026-12-25",
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "GPQA Diamond",
@@ -2973,7 +3011,7 @@
       ],
       "mixUnit": "主干模块",
       "likesRounded": false,
-      "popSource": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "popSource": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
       "stack": {
         "config": {
           "vocab_size": 131072,
@@ -3035,9 +3073,9 @@
       "mechanism": "主干包含 48 个 Mamba-2、48 个 MoE 和 12 个注意力模块。LatentMoE 先将词元映射到较窄的空间，选中 22 个路由专家计算，再将结果投回主干维度。共享权重的多词元预测头可以生成推测解码草稿。",
       "inference": "默认配置为 262,144 词元，官方给出了扩至 1,048,576 的部署方法。开启长上下文前先测 12 个注意力模块的 KV 增长和多专家通信耗时。",
       "training": "官方预训练对多数线性层采用 NVFP4，部分投影等保留更高精度。复现异步 GRPO 时，记录每批轨迹的采样策略版本，量化权重更新滞后。",
-      "downloads": 244396,
-      "likes": 441,
-      "popDate": "2026-12-25",
+      "downloads": 218413,
+      "likes": 442,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "GPQA · 无工具",
@@ -3086,7 +3124,7 @@
       ],
       "mixUnit": "主干模块",
       "likesRounded": false,
-      "popSource": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+      "popSource": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
       "checkpoint": 561,
       "stack": {
         "config": {
@@ -3149,9 +3187,9 @@
       "mechanism": "每六层先做五次 1,024 词元滑窗注意力，再做一次全局注意力。局部层使用标准 RoPE 和 256 维注意力头。全局层用 512 维头，共用键值表示，并用 p-RoPE 在四分之一的头维度上施加旋转。",
       "inference": "为局部和全局层分别验证内核与 KV 布局，尤其留意全局层的 512 维头。30.7B 为官方语言主干参数量，图像服务还需加载约 0.55B 的视觉编码器。",
       "training": "用稠密主干建立无需专家并行的基线。切换长上下文时应分别核对两类 RoPE 参数，并用跨窗口检索任务回归验证。",
-      "downloads": 4481551,
-      "likes": 4531,
-      "popDate": "2026-12-25",
+      "downloads": 4269265,
+      "likes": 4534,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "GPQA Diamond",
@@ -3203,7 +3241,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/google/gemma-4-31B-it",
+      "popSource": "https://huggingface.co/api/models/google/gemma-4-31B-it",
       "stack": {
         "config": {
           "vocab_size": 262144,
@@ -3257,9 +3295,9 @@
       "mechanism": "30 层中有 25 层使用 1,024 词元滑窗，5 层做全局注意力。每个词元选择 8 个路由专家，并融合共享专家提供的通用表示。官方架构表列出 25.2B 总参数和 3.8B 激活参数，另列约 0.55B 视觉编码器。",
       "inference": "先测单卡驻留完整权重时的批量解码速度。小批量下，路由和专家矩阵乘的调度开销可能抵消部分激活参数优势。",
       "training": "在相同样本和序列长度下与 31B 稠密版对比。跟踪每个专家处理的词元数，并区分共享分支和路由分支的梯度范数。",
-      "downloads": 2715508,
-      "likes": 1956,
-      "popDate": "2026-12-25",
+      "downloads": 2661333,
+      "likes": 1958,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "GPQA Diamond",
@@ -3313,7 +3351,7 @@
       ],
       "checkpoint": 25.75,
       "likesRounded": false,
-      "popSource": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+      "popSource": "https://huggingface.co/api/models/google/gemma-4-26B-A4B-it",
       "stack": {
         "config": {
           "vocab_size": 262144,
@@ -3368,9 +3406,9 @@
       "mechanism": "64 层稠密主干以三层局部加一层全局的方式堆叠，局部窗口为 4,096 个词元。Ai2 继承了 Olmo 3 Think 的训练进度，延长可验证奖励强化学习，便于单独观察后训练对数学和指令遵循的影响。",
       "inference": "官方评测的生成上限为 32,768 词元。使用 65,536 词元上下文时，按实际输入长度为模型保留解题预算，并记录因截断导致的错误率。",
       "training": "从公开的 SFT、DPO 和强化学习检查点中选择起点。固定测试集和采样参数，分别比较准确率、每题生成长度和每题消耗的 GPU 时间。",
-      "downloads": 7867,
+      "downloads": 7813,
       "likes": 124,
-      "popDate": "2026-12-25",
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "GPQA",
@@ -3417,7 +3455,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/allenai/Olmo-3.1-32B-Think",
+      "popSource": "https://huggingface.co/api/models/allenai/Olmo-3.1-32B-Think",
       "stack": {
         "config": {
           "vocab_size": 100278,
@@ -3468,9 +3506,9 @@
       "mechanism": "36 层交替使用 128 词元滑窗和全局注意力。每组 8 个查询头共享一组键值，每层从 128 个专家中选取 4 个。专家权重采用分块缩放的 4 位浮点数，路由和注意力保留较高精度。",
       "inference": "80 GB 是官方给出的可运行示例。应为 KV 和工作区预留空间，再逐步增大并发。分别记录三档推理强度的生成长度与端到端延迟。",
       "training": "使用 Harmony 模板对齐训练与服务的消息通道，检查工具调用和回答的损失掩码。微调前确认框架如何加载量化专家及维护优化器状态。",
-      "downloads": 1457397,
-      "likes": 5548,
-      "popDate": "2026-12-25",
+      "downloads": 1373550,
+      "likes": 5550,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "GPQA Diamond",
@@ -3522,7 +3560,7 @@
         ]
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/openai/gpt-oss-120b",
+      "popSource": "https://huggingface.co/api/models/openai/gpt-oss-120b",
       "stack": {
         "config": {
           "vocab_size": 201088,
@@ -3574,9 +3612,9 @@
       "mechanism": "iRoPE 将带旋转位置编码的分块注意力与不带位置编码的全局注意力交错排列。图像特征在主干早期与文本融合。前馈网络交替采用稠密层和 MoE 层，共享专家处理所有词元，另一个专家由路由器逐词元选出。",
       "inference": "检查引擎是否实现 8,192 词元分块及全局层的不同掩码。按短提示、跨块检索和图文混合请求分别测首词元延迟。",
       "training": "Top-1 路由对专家负载偏斜敏感。按数据类型统计专家利用率，检查小批量图文混训时少数专家是否长时间收不到梯度。",
-      "downloads": 17468,
+      "downloads": 15853,
       "likes": 539,
-      "popDate": "2026-12-25",
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "GPQA Diamond",
@@ -3613,7 +3651,7 @@
         "moe"
       ],
       "likesRounded": false,
-      "popSource": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+      "popSource": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E-Instruct",
       "stack": {
         "order": "000100010001000100010001000100010001000100010001",
         "kinds": [
@@ -3655,9 +3693,9 @@
       "experts": 512,
       "topk": 16,
       "shared": 1,
-      "downloads": 29403,
-      "likes": 626,
-      "popDate": "2026-12-25",
+      "downloads": 28867,
+      "likes": 627,
+      "popDate": "2026-12-27",
       "bench": [
         {
           "label": "Terminal-Bench 4.1",
@@ -3722,7 +3760,7 @@
       ],
       "indexTopK": 2048,
       "likesRounded": false,
-      "popSource": "https://huggingface.co/tencent/Hy4-flash",
+      "popSource": "https://huggingface.co/api/models/tencent/Hy4-flash",
       "stack": {
         "config": {
           "vocab_size": 120832,
@@ -3835,11 +3873,11 @@
           "url": "https://huggingface.co/perplexity-ai/hydra-1-flash/blob/main/config.json"
         }
       ],
-      "downloads": 2815,
+      "downloads": 4049,
       "likes": 388,
-      "popDate": "2026-12-25",
+      "popDate": "2026-12-27",
       "likesRounded": false,
-      "popSource": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "popSource": "https://huggingface.co/api/models/perplexity-ai/hydra-1-flash",
       "mix": [
         [
           "KDA",
@@ -3933,11 +3971,11 @@
           "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16#usage"
         }
       ],
-      "downloads": 10072,
-      "likes": 383,
-      "popDate": "2026-12-25",
+      "downloads": 11518,
+      "likes": 386,
+      "popDate": "2026-12-27",
       "likesRounded": false,
-      "popSource": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "popSource": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
       "stack": {
         "config": {
           "vocab_size": 131072,
@@ -4083,11 +4121,11 @@
           9
         ]
       ],
-      "downloads": 0,
-      "likes": 218,
+      "downloads": 2934,
+      "likes": 406,
       "likesRounded": false,
-      "popDate": "2026-12-25",
-      "popSource": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+      "popDate": "2026-12-27",
+      "popSource": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash"
     },
     {
       "id": "hy41-flash",
@@ -4220,11 +4258,11 @@
           30
         ]
       ],
-      "downloads": 2967,
-      "likes": 357,
+      "downloads": 6320,
+      "likes": 432,
       "likesRounded": false,
-      "popDate": "2026-12-25",
-      "popSource": "https://huggingface.co/tencent/Hy4.1-flash"
+      "popDate": "2026-12-27",
+      "popSource": "https://huggingface.co/api/models/tencent/Hy4.1-flash"
     },
     {
       "id": "glm54",
@@ -4327,15 +4365,478 @@
         "caption": "按 78 层权重显示首轮索引。第 27 至 54 层执行两次，第二轮全部复用索引。额外的 MTP 预测头单列。",
         "ffn": "DDDMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
       },
-      "downloads": 9103,
-      "likes": 860,
+      "downloads": 14124,
+      "likes": 1005,
       "likesRounded": false,
-      "popDate": "2026-12-25",
-      "popSource": "https://huggingface.co/zai-org/GLM-5.4"
+      "popDate": "2026-12-27",
+      "popSource": "https://huggingface.co/api/models/zai-org/GLM-5.4"
+    },
+    {
+      "id": "agent-venus-35b",
+      "name": "Agent-Venus-35BA3B",
+      "country": "CN",
+      "org": "inclusionAI",
+      "date": "2026-12-23",
+      "hf": "inclusionAI/Agent-Venus-35BA3B",
+      "total": 35,
+      "active": 3,
+      "precision": "BF16",
+      "license": "Apache 2.0",
+      "type": "MoE",
+      "context": 1048576,
+      "layers": 40,
+      "hidden": 2048,
+      "heads": 16,
+      "kv": 2,
+      "experts": 256,
+      "topk": 8,
+      "shared": 1,
+      "bench": [],
+      "sources": [
+        {
+          "label": "官方模型卡",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
+        },
+        {
+          "label": "权重配置",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/blob/main/config.json"
+        },
+        {
+          "label": "提交记录",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/commits/main"
+        },
+        {
+          "label": "许可条款",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/blob/main/LICENSE"
+        },
+        {
+          "label": "权重索引",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/blob/main/model.safetensors.index.json"
+        },
+        {
+          "label": "技术报告",
+          "url": "https://arxiv.org/abs/2612.39625"
+        }
+      ],
+      "stack": {
+        "config": {
+          "head_dim": 256,
+          "indexer_budget": 2048,
+          "indexer_compress_ratio": 4,
+          "indexer_n_heads": 4,
+          "linear_conv_kernel_dim": 4,
+          "linear_key_head_dim": 128,
+          "linear_num_key_heads": 16,
+          "linear_num_value_heads": 32,
+          "linear_value_head_dim": 128,
+          "moe_intermediate_size": 512,
+          "mtp_num_hidden_layers": 1,
+          "num_key_value_heads": 2,
+          "shared_expert_intermediate_size": 512,
+          "vocab_size": 248320
+        },
+        "source": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/blob/main/config.json",
+        "order": "0001000100010001000100010001000100010001",
+        "kinds": [
+          [
+            "Gated DeltaNet",
+            "gdn"
+          ],
+          [
+            "QSA",
+            "qsa"
+          ]
+        ],
+        "unit": "层",
+        "field": "text_config.layer_types · model.safetensors.index.json",
+        "ffn": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+        "caption": "按语言主干编号。视觉编码器和单层 MTP 预测头另计。"
+      },
+      "downloads": 5713,
+      "likes": 148,
+      "likesRounded": false,
+      "popDate": "2026-12-27",
+      "popSource": "https://huggingface.co/api/models/inclusionAI/Agent-Venus-35BA3B",
+      "arch": [
+        "gdn",
+        "qsa",
+        "moe"
+      ],
+      "highlight": "QSA + Gated DeltaNet",
+      "attention": "Gated DeltaNet + QSA",
+      "checkpoint": 56.82,
+      "mix": [
+        [
+          "Gated DeltaNet",
+          30
+        ],
+        [
+          "QSA",
+          10
+        ]
+      ],
+      "indexTopK": "512 组 × 4",
+      "mechanism": "30 层递推更新状态，另有 10 层使用分组索引。每组 4 个位置，索引预算为 2,048 个位置。每层从 256 个路由专家中选 8 个，并行计算一个共享专家。",
+      "summary": "基于 Qwen4 的多模态智能体，适合评估长轨迹中的工具调用。",
+      "inference": "主干标称 35B，完整 BF16 权重约 56.82B 参数。配置上限为 1M，官方服务示例只设到 256K。先按实际截图数量压测首词延迟。",
+      "training": "按整条任务轨迹划分训练集和验证集，避免同一桌面的相邻截图跨集。分别统计完成率与越权操作率。"
+    },
+    {
+      "id": "agent-venus-125b",
+      "name": "Agent-Venus-125BA6B",
+      "country": "CN",
+      "org": "inclusionAI",
+      "date": "2026-12-23",
+      "hf": "inclusionAI/Agent-Venus-125BA6B",
+      "total": 125,
+      "active": 6,
+      "precision": "BF16",
+      "license": "Qwen Community 1.0",
+      "type": "MoE",
+      "context": 262144,
+      "layers": 48,
+      "hidden": 2560,
+      "heads": 24,
+      "kv": 2,
+      "experts": 512,
+      "topk": 10,
+      "shared": 1,
+      "bench": [],
+      "sources": [
+        {
+          "label": "官方模型卡",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B"
+        },
+        {
+          "label": "权重配置",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/main/config.json"
+        },
+        {
+          "label": "提交记录",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/commits/main"
+        },
+        {
+          "label": "许可条款",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/main/LICENSE"
+        },
+        {
+          "label": "权重索引",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/main/model.safetensors.index.json"
+        },
+        {
+          "label": "技术报告",
+          "url": "https://arxiv.org/abs/2612.39625"
+        }
+      ],
+      "stack": {
+        "config": {
+          "head_dim": 256,
+          "indexer_budget": 2048,
+          "indexer_compress_ratio": 4,
+          "indexer_n_heads": 4,
+          "linear_conv_kernel_dim": 4,
+          "linear_key_head_dim": 128,
+          "linear_num_key_heads": 16,
+          "linear_num_value_heads": 48,
+          "linear_value_head_dim": 128,
+          "moe_intermediate_size": 640,
+          "mtp_num_hidden_layers": 1,
+          "num_key_value_heads": 2,
+          "shared_expert_intermediate_size": 640,
+          "vocab_size": 248320
+        },
+        "source": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/main/config.json",
+        "order": "000100010001000100010001000100010001000100010001",
+        "kinds": [
+          [
+            "Gated DeltaNet",
+            "gdn"
+          ],
+          [
+            "QSA",
+            "qsa"
+          ]
+        ],
+        "unit": "层",
+        "field": "text_config.layer_types · model.safetensors.index.json",
+        "ffn": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+        "caption": "按语言主干编号。视觉编码器和单层 MTP 预测头另计。"
+      },
+      "downloads": 3566,
+      "likes": 127,
+      "likesRounded": false,
+      "popDate": "2026-12-27",
+      "popSource": "https://huggingface.co/api/models/inclusionAI/Agent-Venus-125BA6B",
+      "arch": [
+        "gdn",
+        "qsa",
+        "moe"
+      ],
+      "highlight": "QSA + Gated DeltaNet",
+      "attention": "Gated DeltaNet + QSA",
+      "checkpoint": 180.0,
+      "mix": [
+        [
+          "Gated DeltaNet",
+          36
+        ],
+        [
+          "QSA",
+          12
+        ]
+      ],
+      "indexTopK": "512 组 × 4",
+      "mechanism": "36 层递推更新状态，另有 12 层使用分组索引。每组 4 个位置，索引预算为 2,048 个位置。每层从 512 个路由专家中选 10 个，并行计算一个共享专家。",
+      "summary": "基于 Qwen3.8-Flash-Next 的智能体，单词元激活约 6B，完整权重约 180B。",
+      "inference": "完整 BF16 权重约 360 GB，尚未计入缓存。跨卡服务时，分别记录专家分发耗时和长轨迹下的 KV 占用。",
+      "training": "每个词元选择 10 个路由专家。按任务类型记录各专家收到的词元数，检查长工具回复是否让个别设备成为瓶颈。"
+    },
+    {
+      "id": "cascade-3-30b",
+      "name": "Nemotron Labs Cascade-3 30B A3B",
+      "country": "US",
+      "org": "NVIDIA",
+      "date": "2026-12-18",
+      "hf": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "total": 31.578,
+      "active": 3,
+      "precision": "BF16",
+      "license": "OpenMDW-1.1",
+      "type": "MoE",
+      "context": 1048576,
+      "layers": 52,
+      "hidden": 2688,
+      "heads": 32,
+      "kv": 2,
+      "experts": 128,
+      "topk": 6,
+      "shared": 1,
+      "bench": [],
+      "sources": [
+        {
+          "label": "官方模型卡",
+          "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+        },
+        {
+          "label": "权重配置",
+          "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/main/config.json"
+        },
+        {
+          "label": "提交记录",
+          "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/commits/main"
+        },
+        {
+          "label": "许可条款",
+          "url": "https://openmdw.ai/license/1-1/"
+        },
+        {
+          "label": "发布公告",
+          "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+        },
+        {
+          "label": "模型实现",
+          "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/main/modeling_nemotron_h.py"
+        }
+      ],
+      "stack": {
+        "config": {
+          "head_dim": 128,
+          "intermediate_size": 1856,
+          "mamba_head_dim": 64,
+          "mamba_num_heads": 64,
+          "moe_intermediate_size": 1856,
+          "num_key_value_heads": 2,
+          "ssm_state_size": 128,
+          "vocab_size": 131072
+        },
+        "source": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/main/config.json",
+        "order": "0101021010102101010210101021010102101010102101010101",
+        "kinds": [
+          [
+            "Mamba-2",
+            "mamba2"
+          ],
+          [
+            "MoE",
+            "moe"
+          ],
+          [
+            "GQA",
+            "gqa"
+          ]
+        ],
+        "unit": "模块",
+        "field": "hybrid_override_pattern",
+        "caption": "M、E、* 分别表示 Mamba-2、MoE、注意力，每个符号占一个模块。"
+      },
+      "downloads": 22136,
+      "likes": 1187,
+      "likesRounded": false,
+      "popDate": "2026-12-27",
+      "popSource": "https://huggingface.co/api/models/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "arch": [
+        "mamba2",
+        "moe",
+        "gqa"
+      ],
+      "highlight": "Mamba‑2 + GQA",
+      "attention": "Mamba-2 + GQA",
+      "mix": [
+        [
+          "Mamba-2",
+          23
+        ],
+        [
+          "MoE",
+          23
+        ],
+        [
+          "GQA",
+          6
+        ]
+      ],
+      "summary": "面向代码智能体的混合主干。名称中的 30B 是约数，权重索引记录约 31.58B。",
+      "mechanism": "52 个模块中有 23 个 Mamba-2、23 个 MoE 和 6 个 GQA。每次路由选择 128 个专家中的 6 个，另有一个共享专家。",
+      "inference": "仅 6 个注意力模块随序列增长保存 KV。另为 23 个 Mamba-2 模块预留状态空间。复用代码前缀时同时恢复两类缓存。",
+      "training": "12 月 23 日官方移除了自动插入的 BOS。复现实验时固定分词器版本，比较对话模板和训练样本的首个词元。",
+      "mixUnit": "模块"
+    },
+    {
+      "id": "dory2-4b",
+      "name": "Nemotron Labs Dory2.0 4B BF16",
+      "country": "US",
+      "org": "NVIDIA",
+      "date": "2026-12-22",
+      "hf": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "total": 4.116,
+      "active": null,
+      "precision": "BF16",
+      "license": "OpenMDW-1.1",
+      "type": "Dense",
+      "context": 262144,
+      "layers": 52,
+      "hidden": 3072,
+      "heads": 24,
+      "kv": 8,
+      "experts": null,
+      "topk": null,
+      "shared": null,
+      "bench": [
+        {
+          "label": "AIME25 · K=1",
+          "score": 74.8,
+          "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+        },
+        {
+          "label": "AIME25 · K=4",
+          "score": 94.6,
+          "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+        }
+      ],
+      "sources": [
+        {
+          "label": "官方模型卡",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+        },
+        {
+          "label": "权重配置",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/blob/main/config.json"
+        },
+        {
+          "label": "提交记录",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/commits/main"
+        },
+        {
+          "label": "许可条款",
+          "url": "https://openmdw.ai/license/1-1/"
+        },
+        {
+          "label": "弹性循环论文",
+          "url": "https://arxiv.org/abs/2610.12582"
+        },
+        {
+          "label": "训练方法",
+          "url": "https://research.nvidia.com/labs/nemotron/dory2.0/"
+        },
+        {
+          "label": "Safetensors",
+          "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+        }
+      ],
+      "stack": {
+        "config": {
+          "vocab_size": 131072,
+          "num_key_value_heads": 8,
+          "head_dim": 128,
+          "intermediate_size": 12288,
+          "linear_num_value_heads": 96,
+          "linear_value_head_dim": 32,
+          "linear_num_key_heads": 8,
+          "linear_key_head_dim": 64,
+          "linear_conv_kernel_dim": 4,
+          "linear_num_householder": 3,
+          "n_input_layers": 14,
+          "n_recurrent_layers": 24,
+          "n_output_layers": 14,
+          "n_recurrent_loops": 4,
+          "loop_adapter_rank": 256,
+          "loop_input_mixing": true
+        },
+        "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/blob/main/config.json",
+        "order": "0101021010102101010210101021010102101010102101010101",
+        "kinds": [
+          [
+            "GDP",
+            "gdp"
+          ],
+          [
+            "Dense",
+            ""
+          ],
+          [
+            "GQA",
+            "gqa"
+          ]
+        ],
+        "unit": "模块",
+        "field": "layer_types · n_input_layers · n_recurrent_layers · n_output_layers",
+        "caption": "第 15 至 38 个模块共享权重。Dense 表示独立前馈模块。每个模块只画一次。"
+      },
+      "downloads": 7023,
+      "likes": 280,
+      "likesRounded": false,
+      "popDate": "2026-12-27",
+      "popSource": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "arch": [
+        "elr",
+        "gdp",
+        "gqa"
+      ],
+      "highlight": "ELR + GDP + GQA",
+      "attention": "GDP + GQA",
+      "summary": "同一份 4B 权重可按请求选择 1 到 4 轮计算。",
+      "mechanism": "输入和输出各 14 个模块，中间 24 个模块反复执行。每轮混入输入段的输出，并编码当前轮次和总预算。4 轮共执行 124 次模块计算。",
+      "inference": "默认每轮分别缓存 KV。4 轮时注意力 KV 为单轮的 2.5 倍。只保留末轮 KV 可回到单轮用量，需单独验证任务精度。",
+      "training": "比较不同轮数时固定任务集，记录每道解对题目的成本。共享段的各轮梯度累积到同一份权重，激活显存仍取决于展开深度。",
+      "mixUnit": "模块",
+      "mix": [
+        [
+          "GDP",
+          23
+        ],
+        [
+          "Dense",
+          23
+        ],
+        [
+          "GQA",
+          6
+        ]
+      ]
     }
   ],
   "aa": {
-    "date": "2026-12-25",
+    "date": "2026-12-27",
     "name": "Artificial Analysis Intelligence Index",
     "version": "5.1.1",
     "source": "https://artificialanalysis.ai/leaderboards/models",
@@ -5286,6 +5787,33 @@
       "notes": "只统计每个草稿词元跨 d 个草稿层的稀疏历史读取，k 为每层选中的位置数，固定头数与宽度。主干缓存、草稿权重、临时激活和验证开销另计。",
       "tradeoff": "共享历史省去独立缓存。若验证经常在第一个词元就失败，草稿计算可能得不偿失。用同一批请求记录平均接受长度和端到端延迟。",
       "url": "https://huggingface.co/tencent/Hy4.1-flash#dfly21-for-speculative-decoding"
+    },
+    {
+      "id": "elr",
+      "name": "ELR",
+      "full": "Dory2.0 · Elastic Latent Recurrence",
+      "title": "多跑一轮，要多存多少 KV？",
+      "steps": [
+        {
+          "label": "拆开主干",
+          "detail": "52 个模块中，输入段与输出段各有 14 个。中间 24 个模块包含 3 个全注意力模块，另 3 个全注意力模块分布在循环段之外。"
+        },
+        {
+          "label": "按预算展开",
+          "detail": "循环段执行 1 到 4 轮。第 15 至 38 个模块始终使用同一组权重。每增加一轮，就多执行 24 个模块。"
+        },
+        {
+          "label": "选择缓存",
+          "detail": "四轮时，默认模式保留 3 + 4 × 3 份注意力 KV。末轮模式只保留 3 + 3 份。图中每一格表示一个模块的一份 KV。"
+        }
+      ],
+      "math": "L(K)=28+24K,\\quad 1\\le K\\le 4\nR_{\\rm KV}=\\frac{3+3K}{6}",
+      "prefill": "\\mathcal O((3+3K)n^2)",
+      "decode": "\\mathcal O((3+3K)n)",
+      "cache": "\\mathcal O((3+3K)n)\\to\\mathcal O(6n)",
+      "notes": "只计全注意力，固定头数和维度。n 为上下文长度，K 为轮数。缓存箭头从逐轮保留指向只留末轮。GDP 状态、前馈计算和临时工作区另计。",
+      "tradeoff": "缩减 KV 不会减少循环次数。比较部署方案时，同时记录每秒生成量、输出长度和解题成功率。",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
     }
   ]
 }
